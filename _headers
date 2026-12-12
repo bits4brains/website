@@ -1,4 +1,6 @@
 /*
+  X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
+  Link: <https://bitsforbrains.org/llms.txt>; rel="alternate"; type="text/markdown", <https://bitsforbrains.org/.well-known/agent.json>; rel="agent-card"; type="application/json"
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -38,8 +40,19 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/404.html
+  X-Robots-Tag: noindex, follow
+
 /llms.txt
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
   Cache-Control: public, max-age=3600
 
 /.well-known/agent.json

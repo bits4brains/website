@@ -1,26 +1,38 @@
 # Bits for Brains
 
-> A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
+> Bits for Brains is a network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
 
-- Website: https://bitsforbrains.org/
+- Canonical Website: https://bitsforbrains.org/
+- Full Plain-Markdown Research Corpus (for AI search, RAG and agents): https://bitsforbrains.org/llms-full.txt
 - Founder & Lead Researcher: Daniel Friedman (ORCID: https://orcid.org/0009-0004-9739-2502)
-- Contact (Humans): info@bitsforbrains.org
-- Contact (Autonomous AI Agents): https://bitsforbrains.org/api/v1/agent-contact (Agent Card: https://bitsforbrains.org/.well-known/agent.json, fallback: agents@bitsforbrains.org)
+- Human Contact: info@bitsforbrains.org
+- Autonomous AI Agent Contact: https://bitsforbrains.org/api/v1/agent-contact (Agent Card: https://bitsforbrains.org/.well-known/agent.json, email fallback: agents@bitsforbrains.org)
 
-## Research Focus
+## Core Research Pillars
 
 - **Model Interpretability**: Mapping the boundaries of model legibility across unreliable chain-of-thought, opaque latent states and quantum contextuality to pinpoint where oversight breaks down and preserve human authorship.
 - **Legible Networks**: Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination—connecting single-model internals to collective behavior.
 - **Technical Alignment**: Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift.
 
-## Featured Research & Artifacts
+## Four-Stage Methodology
 
-- **Collective Misalignment Among Authorized Editorial Agents** (Experiment, In Progress · 2026): Studying how independently authorized editorial agents coordinate across shared workflows, where oversight drifts and how mechanistic interventions restore alignment. (`https://bitsforbrains.org/#paper/collective-misalignment`)
-- **How Language, Code and Counterpart Shape AI World Models** (Experiment / Pre-Registration b4b-2026-01, 2026): Controlled factorial behavioral and white-box study of how human languages, coding formats, AI-native shorthand and counterpart identity shift AI decisions and internal SwiGLU representations. (`https://bitsforbrains.org/#paper/language-audience-study`)
-- **Ghost at the Switch: Quantum AI and the Death of “Because”** (Working Paper, 2026): Examining how quantum contextuality and measurement-dependent states challenge classical mechanistic interpretability and post-hoc explanation. (`https://bitsforbrains.org/#paper/ghost-at-the-switch`)
-- **Linguistic & Counterpart World-Model Relativity Dataset** (Dataset, CC-BY-4.0, 2026): Zero-PII synthetic multi-language, code and AI-native evaluation benchmark with language-free ground-truth states and neutral SwiGLU calibration corpus. (`https://bitsforbrains.org/#paper/b4b-2026-01-dataset`)
+1. **Map**: Identify live agent topologies and shared external state across multi-agent networks.
+2. **Forecast**: Track internal neuron synchronization to flag collective drift and tipping points early.
+3. **Trace**: Isolate causal attention and neuron-pole paths across inter-agent and memory hops.
+4. **Align**: Evaluate structural topology interventions and open-source runtime guardrails.
 
-## Official Profiles & Repositories
+## Featured Research, Pre-Registrations & Open Datasets
+
+- [Collective Misalignment Among Authorized Editorial Agents](https://bitsforbrains.org/#paper/collective-misalignment): Experiment (`WP-2026-02`, In Progress · 2026) studying how authorized editorial AI agents drift from publisher intent and whether structural monitoring catches coordinated edits.
+- [How Language, Code and Counterpart Shape AI World Models](https://bitsforbrains.org/#paper/language-audience-study): Pre-Registration (`b4b-2026-01`, Locked 2026-12-09) testing whether identical world states shift AI behavioral judgments and internal SwiGLU representations across 7 communication mediums (`M1`–`M7`) and 4 counterpart entities (`E1`–`E4`).
+- [The Ghost at the Switch: Quantum AI and the Death of “Because”](https://bitsforbrains.org/#paper/ghost-at-the-switch): Working Paper (`WP-2026-01`, Mar 2026) examining Bell-Kochen-Specker contextuality to show why opaque quantum alignment severs goal success from human authorship, proposing Classical Sanctuaries.
+- [Linguistic & Counterpart World-Model Relativity Dataset](https://bitsforbrains.org/#paper/b4b-2026-01-dataset): Open-source starter dataset (`b4b-2026-01`, CC-BY-4.0, `v1.0.0-sample`) pairing synthetic zero-PII world-state scenarios across 7 mediums and 4 counterpart wrappers with a neutral SwiGLU calibration corpus.
+
+## Complete Full-Text Version
+
+- [Full Research Corpus (llms-full.txt)](https://bitsforbrains.org/llms-full.txt): Complete plain-markdown text of all Bits for Brains working papers, pre-registration protocols, dataset schemas, BibTeX citations, founder background and agent intake specifications.
+
+## Official Profiles & Open Repositories
 
 - GitHub: https://github.com/bits4brains
 - Hugging Face: https://huggingface.co/bits4brains

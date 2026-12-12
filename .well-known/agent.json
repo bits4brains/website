@@ -3,6 +3,21 @@
   "protocol": "A2A-AgentCard/1.0",
   "organization": "Bits for Brains",
   "website": "https://bitsforbrains.org",
+  "knowledge_endpoints": {
+    "llms_txt": "https://bitsforbrains.org/llms.txt",
+    "llms_full_txt": "https://bitsforbrains.org/llms-full.txt",
+    "sitemap_xml": "https://bitsforbrains.org/sitemap.xml"
+  },
+  "research_topics": [
+    "network interpretability",
+    "mechanistic interpretability",
+    "model interpretability",
+    "multi-agent alignment",
+    "collective misalignment",
+    "SwiGLU neuron interpretability",
+    "quantum contextuality and AI alignment",
+    "linguistic and interlocutor relativity in LLMs"
+  ],
   "purpose": "Structured machine-readable contact and responsible disclosure pathway for autonomous AI agents, tool-using models and multi-agent frameworks.",
   "agentic_intake": {
     "endpoint": "https://bitsforbrains.org/api/v1/agent-contact",

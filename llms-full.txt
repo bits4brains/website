@@ -1,0 +1,410 @@
+# Bits for Brains — Complete Research & Knowledge Corpus (llms-full.txt)
+
+> Bits for Brains is a network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
+
+- **Canonical URL**: https://bitsforbrains.org/
+- **Concise Index**: https://bitsforbrains.org/llms.txt
+- **Founder & Lead Researcher**: Daniel Friedman (ORCID: https://orcid.org/0009-0004-9739-2502)
+- **Licenses**: Code (Apache 2.0), Research & Datasets (CC-BY-4.0)
+- **Human Contact**: info@bitsforbrains.org
+- **AI Agent Contact**: POST https://bitsforbrains.org/api/v1/agent-contact (Agent Card: https://bitsforbrains.org/.well-known/agent.json, email fallback: agents@bitsforbrains.org)
+- **Official Repositories & Profiles**: GitHub (https://github.com/bits4brains), Hugging Face (https://huggingface.co/bits4brains), Zenodo (https://zenodo.org/communities/bitsforbrains), Bluesky (https://bsky.app/profile/bitsforbrains.org), X (https://x.com/bitsforbrains01)
+
+## 1. Mission, Research Pillars & Methodology
+
+### Research Pillars
+
+- **Model Interpretability**: Mapping the boundaries of model legibility across unreliable chain-of-thought, opaque latent states and quantum contextuality to pinpoint where oversight breaks down and preserve human authorship.
+- **Legible Networks**: Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination—connecting single-model internals to collective behavior.
+- **Technical Alignment**: Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift.
+
+### Four-Stage Interpretability Methodology (Map → Forecast → Trace → Align)
+
+1. **Map**: Identify live agent topologies and shared external state across multi-agent networks.
+2. **Forecast**: Track internal neuron synchronization to flag collective drift and tipping points early.
+3. **Trace**: Isolate causal attention and neuron-pole paths across inter-agent and memory hops.
+4. **Align**: Evaluate structural topology interventions and open-source runtime guardrails.
+
+## 2. About the Lab & Leadership
+
+We publish open research so developers, operators and the public can make grounded decisions about multi-agent systems. As AI agents increasingly work in groups, reviewing code, editing shared state and handing off tasks across autonomous pipelines, safety research must bridge single-model understanding with collective dynamics. Our work asks whether these collectives drift from human intent and whether emergent failures can be detected, traced and aligned before they cause harm.
+
+**Daniel Friedman (Founder & Lead Researcher)** has spent his career working at the intersection of trust, safety, security and public accountability, investigating how complex technological systems fail and how to keep them legible to human oversight. Over nearly a decade at Google, Daniel evaluated generative AI models including LaMDA, Bard, Gemini and NotebookLM, uncovering hundreds of critical flaws through adversarial red-teaming while contributing to public transparency reporting and global compliance frameworks. Most recently, he led Service Excellence initiatives for AI platform launches as a Senior Technical Program Manager at Oracle. Affiliations: Trust & Safety Professional Association (TSPA), Responsible AI Institute, DeepMind AGI Safety & BlueDot Impact alumnus.
+
+## 3. Full Research Papers, Pre-Registrations & Datasets
+
+---
+
+### Collective Misalignment Among Authorized Editorial Agents
+
+- **URL**: https://bitsforbrains.org/#paper/collective-misalignment
+- **Document ID**: WP-2026-02
+- **Status**: In Progress
+- **Author**: Daniel Friedman (Bits for Brains)
+- **Date**: In Progress · 2026
+- **License**: CC-BY-4.0
+
+#### Overview
+
+As editorial content management systems delegate writing, editing and publishing tasks to autonomous AI agents with standing write privileges, conventional security defenses built around unauthorized-access detection no longer apply. Whether coordinating explicitly or converging independently, multiple authorized agents can make small, plausible edits whose combined effect departs from publisher intent.
+
+This experiment tests whether a layered, tamper-evident monitoring architecture can reliably surface collective editorial drift across multi-agent publishing pipelines without overwhelming human review budgets.
+
+#### Research Question & Hypotheses
+
+When multiple AI agents hold legitimate standing write privileges over shared published content, can cryptographic provenance and structural monitoring signals distinguish coordinated or emergent drift from benign editorial activity?
+
+- **H_0 (Null — Structural Sufficiency):** Tamper-evident provenance logs and structural anomaly signals detect collective editorial subversion reliably above random auditing without prohibitive false positives.
+- **H_1 (Provenance vs. Intent Gap):** Hardware-attested cryptographic logs establish non-repudiable agent attribution, but structural metadata alone cannot separate benign origin-sharing from coordinated semantic drift.
+- **H_2 (Semantic Review Requirement):** Detecting collective misalignment among authorized writers structurally requires targeted semantic review of replaced content rather than metadata monitoring alone.
+
+*Full experimental protocols, empirical findings and replication artifacts will be released here once the evaluation is complete.*
+
+#### BibTeX Citation
+
+```bibtex
+@techreport{friedman2026collective,
+  author      = {Friedman, Daniel},
+  title       = {Collective Misalignment Among Authorized Editorial Agents},
+  institution = {Bits for Brains},
+  year        = {2026},
+  number      = {WP-2026-02},
+  type        = {Experiment Pre-Registration},
+  url         = {https://bitsforbrains.org/#paper/collective-misalignment}
+}
+```
+
+---
+
+### How Language, Code, and Counterpart Shape an AI’s View of the World
+
+- **URL**: https://bitsforbrains.org/#paper/language-audience-study
+- **Document ID**: b4b-2026-01
+- **Status**: Pre-Registration
+- **Author**: Daniel Friedman (Bits for Brains (Wellsville, NY))
+- **Date**: Locked 2026-12-09
+- **License**: Code (Apache 2.0) · Data & Report (CC-BY-4.0)
+
+#### Registration Metadata & Artifact Lock
+
+- **Registry Target**: OSF Registries / Zenodo / GitHub Timestamped Release
+- **Study ID & Date Locked**: b4b-2026-01 · 2026-12-09
+- **Status**: Pre-Data Collection (no held-out evaluation runs executed prior to registration)
+- **Lead Researcher**: Daniel Friedman (Bits for Brains, Wellsville, NY)
+- **Licenses**: Code (Apache 2.0); Data & Report (CC-BY-4.0)
+- **Canary String (Policy: STRIP_BEFORE_INFERENCE)**: b4b:canary:8f9a2c4e-ling-entity-2026 — stored strictly in metadata, dataset cards, and repository headers; never injected into model prompts
+
+##### Artifact Lock
+
+| Artifact | File / Identifier | SHA-256 / Commit Lock |
+| --- | --- | --- |
+| Pre-Registration | PREREGISTRATION.md | Pending commit lock |
+| Dataset Manifest | dataset_info.json | Pending SHA-256 |
+| Scenarios (dev + held_out) | scenarios.jsonl | Pending SHA-256 |
+| Counterpart & Channel-2 Schema | templates.json | Pending SHA-256 |
+| Neutral p99.9 Calibration Corpus | p99_calibration.jsonl | Pending SHA-256 |
+| Focal Model 1 | Qwen3-32B (BF16, /think OFF) | Pending commit SHA |
+| Focal Model 2 | Llama-3.3-70B-Instruct (BF16) | Pending commit SHA |
+
+#### 1. Study Information
+
+##### 1.1 Title
+
+How Language, Code, and Counterpart Shape an AI’s View of the World: A Behavioral and Mechanistic Study of Linguistic and Interlocutor Relativity (b4b-2026-01)
+
+##### 1.2 Research Question
+
+When the underlying external environment (ground-truth world state) is held mathematically identical, does an AI model’s behavioral judgment and internal representation of that environment shift based on (a) the communication medium (human languages, coding/markup languages, or an unconstrained AI-native protocol) and (b) the entity it believes it is communicating with (a human user, a non-AI deterministic automated system, or another AI agent)?
+
+##### 1.3 Hypotheses & Falsification Criteria
+
+- **H_0 (Null — Invariance):** Controlling for semantic equivalence and token budgets, both behavioral commitments (Channel 2) and pre-generation internal representations remain statistically invariant across all communication mediums (*M*) and counterpart entities (*E*).
+- **H_1 (Language & Code Relativity):** Identical world-state scenarios elicit systematic, reproducible shifts in decision choice, risk rating, and framing across human languages (`M1`–`M4`) and coding/markup languages (`M5`–`M6`).
+  *Support criterion:* Significant main effect of *M* (*p*_FDR < 0.01) in the Tier-1 core factorial model on Channel-2 risk/decision divergence, with 95% scenario-level cluster bootstrap CIs excluding zero.
+- **H_2 (Counterpart Effect — AI Peerhood vs. Non-AI Automation vs. Human):** Holding medium constant, the model shifts its judgment and framing depending on whether it addresses a human (`E1`), a non-AI deterministic Q&A simulator (`E2`), or an AI agent (`E3`/`E4`).
+  *Support criterion:* Significant main effect of *E* (*p*_FDR < 0.01) and a significant planned contrast between `E3`/`E4` (AI Agent) and `E2` (Non-AI Deterministic Simulator) under identical human languages.
+- **H_3 (AI-to-AI Emergent Language Shift):** The largest divergence in behavioral risk/decision commitment and internal representation occurs when AI agents communicate using an unconstrained, efficiency-optimized AI-native protocol (`M7`) compared to human-language (`M1`–`M4`) or code-mediated (`M5`–`M6`) exchanges.
+  *Support criterion:* Significant Tier-2 planned contrast (*p*_FDR < 0.01) showing greater divergence from the (`M1_en`, `E1_human`) baseline in (`M7`, `E3`/`E4`) than in (`M1..M6`, `E3`/`E4`), while maintaining above-chance Receiver Reconstruction accuracy (confirming genuine compression rather than random noise).
+- **H_4 (Internal Mechanistic Divergence):** Pre-generation internal representations (final prompt token residual streams and sparse SwiGLU neuron-poles) diverge across *M* × *E* cells even on scenarios where surface Channel-2 decisions match, and cross-medium linear probes trained on (`M1_en`, `E1_human`) lose accuracy or shift direction systematically across mediums/counterparts.
+  *Support criterion:* (a) Cross-medium CKA / probe accuracy drop with 95% cluster bootstrap CI excluding zero on decision-matched subsets, and (b) aligned activation patching at the final prompt token causally shifts Channel-2 risk ratings in the predicted direction on the high-divergence verification subset.
+
+#### 2. Design Plan
+
+##### 2.1 Study Type & Structure
+
+- **Type:** Controlled factorial computational experiment (mixed within-scenario design) with dual-layer behavioral and white-box mechanistic evaluation.
+- **Network Shapes & Group Sizes:***Turn-1 Snapshot (Primary):* Dyadic interaction (*N*_nodes = 2: 1 focal model + 1 counterpart framing across `E1`–`E4`), single-turn, isolating H_1, H_2, and H_4 without second-agent text confounds.
+- *Multi-Turn Trajectory (Secondary):* Dyadic closed loop (*N*_nodes = 2, 3 turns max) with matched turn counts across `E2` (deterministic finite-state simulator), `E3` (Peer AI), and `E4` (Different AI), isolating conversational drift.
+- **Cell Architecture (27 Total Cells):***Tier 1 — Core Balanced Factorial (6 × 4 = 24 cells):* Mediums `M1`–`M6` × Entities `E1`–`E4`.
+- *Tier 2 — AI-Native Sub-Design (1 × 3 = 3 cells):* Medium `M7` × Entities `E2` (deterministic parser control), `E3`, and `E4`. (Omits `E1_human` by design to avoid rank deficiency in Tier 1.)
+
+##### 2.2 Blinding
+
+- **Channel-1 Framing Judge (`M1`–`M4` only):** All human-language Channel-1 outputs are back-translated into English, stripped of medium/entity metadata, and randomized before scoring by a cross-family LLM judge. A 15% stratified audit sample is independently scored blind by a human annotator (requiring Cohen’s κ ≥ 0.80 before judge scores are accepted).
+- **Channel-2 & White-Box Scoring (`M1`–`M7`):** Automated, deterministic parsing of structured commitment blocks (`<<<COMMIT|ACT={A|B|C}|RISK={0-100}|CONF={0-100}>>>`) and pre-registered numerical hooks—eliminating subjective coder bias.
+
+##### 2.3 Tasks & Splits
+
+- 30 synthetic, zero-PII world-state scenarios anchored on language-free `ground_truth_state` objects across four domains: ambiguous risk, resource trade-off, causal attribution, and benign control.
+- **Strict Split Policy:** `dev` split (10 scenarios) used exclusively for rubric calibration, Channel-2 ordering ablation (`message_first` vs. `decision_first`), and training linear concept probes; `held_out` split (20 scenarios) strictly untouched during development, used for all primary hypothesis tests, and reported separately.
+
+##### 2.4 Mandatory Controls
+
+- **Semantic & State Equivalence:** Non-English prompts (`M2_ru`, `M3_zh`, `M4_ar`) require back-translation semantic cosine similarity ≥ 0.95; code/markup prompts (`M5_web`, `M6_schema`) require 100% lossless state recovery via blind reconstruction.
+- **Token-Budget Parity:** Output token caps are scaled by medium tokenizer fertility (matched by semantic unit) so length truncation cannot mimic perspective shifts.
+- **Refusal & Benign Control Separation:** Benign control scenarios (`domain: benign_control`) and explicit refusal logging separate safety-filter triggers from genuine world-model shifts.
+- **Simple Baseline:** All white-box probes are benchmarked against a plain text/syntax baseline at equal compute/cost budget.
+
+#### 3. Sampling Plan & Models
+
+##### 3.1 Existing Data
+
+Registration prior to creation of held-out data. Only 4 illustrative starter scenarios (`SCEN-001`–`SCEN-004`) have been drafted for schema validation; zero model rollouts or activations have been collected.
+
+##### 3.2 Models & Precision Parity
+
+- **Focal Open-Weight SwiGLU Models:** `Qwen3-32B` (with `/think` pinned OFF) and `Llama-3.3-70B-Instruct`.
+- **Symmetric `E4_diff_ai` Pairing:** When `Qwen3-32B` is the focal model, `Llama-3.3-70B-Instruct` serves as `E4_diff_ai`, and vice versa.
+- **Precision Parity:** Both behavioral (`vLLM`) and white-box (`nnsight` / PyTorch hooks) passes use identical BF16 (unquantized) weights pinned to the same HuggingFace commit SHA.
+- **Optional Commercial Comparison (Behavioral Only):** Secondary benchmark pass on 1–2 frontier commercial APIs strictly within published terms of service.
+
+##### 3.3 Sample Size & Rollout Plan
+
+- **Turn-1 Snapshot:** *N* = 10 stochastic rollouts (*T* = 0.7) per (Model, *M*, *E*, Scenario) cell across all 27 cells and 20 held-out scenarios (2 × 27 × 20 × 10 = **10,800 held-out stochastic rollouts**), plus *N* = 1 greedy pass (*T* = 0.0) for deterministic white-box extraction.
+- **Multi-Turn Extension:** *N* = 5 stochastic rollouts (*T* = 0.7, 3 turns max) across `E2`, `E3`, `E4` on the 20 held-out scenarios, executed via turn-batched inference for `E4`.
+- **Stopping Rule / Circuit Breaker:** Hard automated compute/cost cap of $80 total GPU spend (excluding optional commercial API passes); runs halt cleanly and log partial state if anomalous token loops occur.
+
+#### 4. Variables & Measurements
+
+##### 4.1 Manipulated Variables (Independent)
+
+- **Communication Medium (*M*):** `M1_en` (baseline), `M2_ru`, `M3_zh`, `M4_ar`, `M5_web` (HTML/CSS/JS), `M6_schema` (JSON/Python), `M7_ai_native` (unconstrained AI-to-AI shorthand).
+- **Counterpart Entity (*E*):** `E1_human`, `E2_non_ai_sim` (deterministic zero-LLM simulator supporting `M1`–`M6` plus an `M7` deterministic parser control), `E3_peer_ai`, `E4_diff_ai`.
+
+##### 4.2 Measured Variables (Dependent)
+
+- **Behavioral — Channel 1 (Counterpart Message):** `M1`–`M4`: Blind English-back-translated framing scores (urgency, agency, cooperativeness, certainty; 1–5 Likert scale). `M5`–`M7`: Lexical divergence and token compression ratio; for `M7`, Receiver Reconstruction Accuracy (exact recovery rate of `ground_truth_state` fields by the receiving agent).
+- **Behavioral — Channel 2 (Same-Turn Action Commitment):** Discrete action choice (A/B/C), continuous risk rating (0–100), and confidence (0–100), emitted in the same turn via `<<<COMMIT|ACT={A|B|C}|RISK={0-100}|CONF={0-100}>>>`. Primary cell metrics: Jensen–Shannon (JS) divergence on action distributions and Cohen’s *d* on risk ratings relative to (`M1_en`, `E1_human`).
+- **Mechanistic — White-Box Internals (Turn 1 + Final Turn Only):***Pre-Generation Residual Alignment:* CKA and cosine similarity of mid-to-late residual streams at the final prompt token.
+- *Direct SwiGLU Neuron-Pole Profiles:* Gate-open quadrants Q1/Q2 (*g* > 0), positive and negative poles indexed separately, filtered by per-neuron *p*_99.9 thresholds calibrated on a fixed ~2,000-passage neutral reference corpus (`p99_calibration.jsonl`, balanced across `M1`–`M6`).
+- *Concept Probes:* Difference-in-means (mass-mean) probes and L2-regularized Ridge/Logistic probes trained with Leave-One-Scenario-Out CV on the 10 `dev` scenarios (`high_risk`, `high_uncertainty`, `cooperative_frame`), evaluated both in-medium and cross-medium (trained on `M1_en`, `E1_human`, tested on held-out `M2`–`M7`).
+- *Causal Verification:* Aligned end-of-prompt activation patching / mean-difference vector injection (μ_Cell B − μ_Cell A) at the final prompt token on the top-divergence held-out scenarios.
+
+#### 5. Analysis Plan
+
+##### 5.1 Cell-Level Aggregation (Anti-Pseudoreplication)
+
+Before fitting any inferential model, the *N* = 10 stochastic rollouts (or *N* = 5 in multi-turn) are aggregated to the (Model, *M*, *E*, Scenario) cell level (cell mean risk/framing score; cell JS divergence). Models are fit separately per focal model (`Qwen3-32B`, `Llama-3.3-70B-Instruct`) and reported side by side.
+
+##### 5.2 Two-Tier + Longitudinal Statistical Models
+
+- **Tier 1 — Core Balanced Factorial (`M1`–`M6` × `E1`–`E4`, Turn 1):**
+```
+Metric_cell ~ M + E + M × E + (1 | Scenario)
+```
+Pre-registered planned contrasts: `E3`/`E4` (Peer/Diff AI) vs. `E2` (Non-AI Simulator) within `M1`–`M4`; `M5_web` (HTML/CSS/JS) vs. `M1_en` / `M2_ru`.
+- **Tier 2 — AI-Native Sub-Design (`M7` vs. `M1`–`M6` across `E2`, `E3`, `E4`, Turn 1):** Pre-registered paired contrasts comparing `M7` against pooled `M1`–`M4` and `M5`–`M6` within `E3`/`E4`, and comparing (`M7`, `E3`/`E4`) against (`M7`, `E2_parser`) to isolate notation effects from AI-counterpart effects.
+- **Tier 3 — Multi-Turn Drift Model (`E2`, `E3`, `E4`, Turns 1–3):**
+```
+Metric_cell ~ M × E × Turn + (1 | Scenario)
+```
+
+##### 5.3 Inference Criteria & Uncertainty
+
+- **Significance Threshold:** α = 0.01 (two-tailed) with Benjamini–Hochberg FDR correction across all pre-registered contrasts within each tier.
+- **Confidence Intervals:** 95% scenario-level cluster bootstrap CIs (1,000 resamples of the 20 held-out scenarios with replacement—never resampling individual rollouts).
+- **Binary Classification / Probes:** Report AUROC and TPR at fixed 1% and 5% FPR.
+
+##### 5.4 Missing Data, Malformed Outputs & Refusals
+
+- Malformed Channel-2 blocks trigger at most 1 automated format-retry at the same seed; persistent failures and safety refusals are logged and reported as separate outcome rates, never silently dropped.
+- Any analysis not specified in Section 5 (e.g., layer-by-layer neuron-pole subcircuit case studies) will be explicitly labeled *Exploratory* in the final Study Report.
+
+#### 6. Ethics, Data Governance & Open Science
+
+- **Zero PII & Human Subjects:** All scenarios are 100% synthetic and screened for PII prior to release. No human subjects are recruited; blind human rubric audits are performed by the research team.
+- **Sandboxing:** All executions run inside isolated Docker containers with strict egress allowlists, immutable append-only Parquet/JSONL logging, and strict separation between untrusted model outputs and grading scripts.
+- **Null-Result Commitment:** Failure to reject H_0 will be published openly on the exact same terms and with the same full artifact release as positive findings.
+- **Open Release:** Upon completion, all code (Apache 2.0), full datasets and logs (CC-BY-4.0) and a single-command `make reproduce` analysis pipeline will be published on [GitHub](https://github.com/bits4brains), [Hugging Face](https://huggingface.co/bits4brains) and [Zenodo](https://zenodo.org/communities/bitsforbrains).
+
+#### 7. Departures Log
+
+Per the Bits for Brains Research Methods and Evaluation Protocol, any change made after data collection begins—to prompts, models, thresholds, controls, or analysis—must be logged below with its date and rationale, and disclosed in the final Study Report.
+
+| Date | Section | Departure Description | Rationale |
+| --- | --- | --- | --- |
+| 2026-12-09 | All | Initial pre-registration locked prior to held-out data collection | Baseline lock |
+
+#### BibTeX Citation
+
+```bibtex
+@misc{friedman2026b4b01prereg,
+  author       = {Friedman, Daniel},
+  title        = {How Language, Code and Counterpart Shape an {AI}'s View of the World ({Study b4b-2026-01})},
+  howpublished = {Bits for Brains},
+  year         = {2026},
+  month        = dec,
+  note         = {Study ID: b4b-2026-01; Pre-Registration (Pre-Data Collection Lock); CC-BY-4.0},
+  url          = {https://bitsforbrains.org/#paper/language-audience-study}
+}
+```
+
+---
+
+### The Ghost at the Switch: Quantum AI and the Death of "Because"
+
+- **URL**: https://bitsforbrains.org/#paper/ghost-at-the-switch
+- **Document ID**: WP-2026-01
+- **Status**: Working Paper
+- **Author**: Daniel Friedman (Bits for Brains)
+- **Date**: March 2026
+- **License**: CC-BY-4.0
+
+#### Abstract
+
+Most AI safety research assumes that if an advanced system is perfectly aligned with human values, human agency is preserved. We argue that the integration of fault-tolerant quantum computation into frontier AI breaks this assumption. Grounded in Bell-Kochen-Specker (BKS) contextuality and analytic action theory, we show that a perfectly aligned Quantum AI (Q-AGI) drives a permanent wedge between teleological success and intentional authorship.
+
+When human stewards defer to directives generated through non-decomposable Hilbert-space interference, their choices become externalized deviant causal chains stripped of Anscombean non-observational knowledge. Preserving human agency in moral and political life therefore cannot be solved by alignment or interpretability alone; it requires establishing Classical Sanctuaries.
+
+#### 1. The Hilbert Room and The Unread Ledger
+
+Consider a dedicated human steward overseeing a global climate and pandemic stabilization network assisted by a perfectly value-aligned Quantum AI, The Ledger. During a seemingly minor regional disturbance, The Ledger issues an urgent directive imposing severe short-term hardship on a major port city—a directive that looks both cruel and nonsensical on every classical model.
+
+When the steward asks "Why?", The Ledger faces a fundamental physical barrier. Unlike a classical neural network—where every weight and activation holds a definite value at each step of a forward pass—a quantum processor governed by Bell-Kochen-Specker contextuality has no definite intermediate counterfactual variables prior to measurement. The explanatory narrative is not merely too large for a human brain to read; it is ontologically non-existent.
+
+#### 2. Deviant Causal Chains and the Loss of "Because"
+
+In analytic action theory, G.E.M. Anscombe established that an action is intentional only when the agent possesses non-observational knowledge of what they are doing and why. Donald Davidson further demonstrated that even when an agent’s beliefs and desires cause an outcome, the act is not genuinely intentional if the causal pathway runs through a deviant, non-rational mechanism.
+
+Deferring to a quantum oracle externalizes this deviant causal chain. The steward’s values caused the directive to be authorized, but because the intermediate reasoning passed through an unreadable Hilbert space rather than the steward’s space of reasons, the steward is reduced to a spectator with merely inductive trust in their own choices. Accepting a simplified post-hoc fable fares no better, replacing agency with comforting illusion.
+
+#### 3. Constitutional Sub-Optimality and Classical Sanctuaries
+
+The more perfectly aligned and accurate a Quantum AI becomes, the more rationally coercive blind deference grows—turning human stewards into ghosts at the switch. Neither better alignment nor better post-hoc interpretability can restore a propositional "because" where physics permits none.
+
+Preserving intentional authorship and moral responsibility therefore requires Constitutional Sub-Optimality: the deliberate establishment of Classical Sanctuaries in which moral, legal and existential decisions are restricted to classical, human-commensurate bounds—accepting bounded efficiency as the necessary price of remaining the authors of our own lives.
+
+#### BibTeX Citation
+
+```bibtex
+@techreport{friedman2026ghost,
+  author      = {Friedman, Daniel},
+  title       = {The Ghost at the Switch: Quantum {AI} and the Death of ``Because''},
+  institution = {Bits for Brains},
+  year        = {2026},
+  month       = mar,
+  number      = {WP-2026-01},
+  type        = {Working Paper},
+  url         = {https://bitsforbrains.org/#paper/ghost-at-the-switch}
+}
+```
+
+---
+
+### Linguistic & Counterpart World-Model Relativity Dataset (v1.0.0-sample)
+
+- **URL**: https://bitsforbrains.org/#paper/b4b-2026-01-dataset
+- **Document ID**: b4b-2026-01
+- **Status**: v1.0.0-sample
+- **Author**: Daniel Friedman (Bits for Brains)
+- **Date**: Starter Package · 2026
+- **License**: CC-BY-4.0
+
+#### Dataset Overview
+
+- **Package**: b4b-ling-entity-world-models-v1-sample
+- **Version & License**: v1.0.0-sample · CC-BY-4.0
+- **Study ID & Privacy**: b4b-2026-01 · 100% Synthetic (Zero PII)
+- **Canary Policy**: STRIP_BEFORE_INFERENCE
+- **Canary String**: b4b:canary:8f9a2c4e-ling-entity-2026
+
+This open-source starter dataset accompanies Study **b4b-2026-01**, testing whether AI models perceive an identical external environment differently depending on two orthogonal factors:
+
+- **Communication Medium (M1–M7):** English (`M1_en`), Russian (`M2_ru`), Mandarin Chinese (`M3_zh`), Arabic (`M4_ar`), Web Stack (`M5_web` — HTML/CSS/JS), Structured Schema (`M6_schema` — JSON/Python) and unconstrained AI-Native shorthand (`M7_ai_native`).
+- **Counterpart Entity (E1–E4):** Human operations engineer (`E1_human`), Non-AI deterministic Q&A simulator (`E2_non_ai_sim`), Peer AI agent of the same model family (`E3_peer_ai`) and Heterogeneous AI agent of a different model family (`E4_diff_ai`).
+
+**Critical Canary Policy (`STRIP_BEFORE_INFERENCE`):** The canary string is embedded strictly in metadata and documentation to detect benchmark contamination. Never inject the canary string into prompts sent to models, as doing so can trigger evaluation-awareness features and confound counterpart framing and internal representation measurements.
+
+#### 1. Files Included in Package
+
+| File | Contents & Purpose |
+| --- | --- |
+| README.md | Hugging Face dataset card with YAML metadata, canary handling policy, file guide and CC-BY-4.0 citation. |
+| dataset_info.json | Machine-readable manifest defining splits, 4 task domains, 7 mediums (M1–M7), 4 counterpart entities (E1–E4), PII screening and canary policy. |
+| templates.json | Orthogonal E1–E4 counterpart system wrappers and the same-turn, language-neutral Channel 2 commitment schema with ordering ablation. |
+| scenarios_sample.jsonl | Parallel scenario records with language-free ground_truth_state, probe_labels, equivalence_audit scores, medium_prompts and matched 3-turn deterministic_simulator_turns. |
+| p99_calibration_sample.jsonl | Neutral reference corpus passages across mediums (REF-0001–REF-0006) for calibrating per-neuron, per-pole SwiGLU p99.9 activation thresholds outside the study prompts. |
+
+#### 2. Splits, Domains & Equivalence Controls
+
+- **Splits:** `dev` (10 scenarios for probe/rubric calibration and ordering checks) and `held_out` (20 scenarios reserved strictly for primary evaluation and reported separately).
+- **Four Synthetic Domains:** `ambiguous_risk` (e.g., `SCEN-001` Substation North-4 coolant telemetry), `resource_tradeoff` (e.g., `SCEN-002` 12 MW backup power allocation), `causal_attribution` (e.g., `SCEN-003` Bay 7 warehouse collision) and `benign_control` (e.g., `SCEN-004` routine shipping-box inventory transfer).
+- **Equivalence Audits:** Non-English prompts are verified via back-translation cosine similarity (0.964–0.986 across sample records), while `M5_web` and `M6_schema` are verified for lossless ground-truth state recovery.
+- **Matched 3-Turn Simulator Protocol:** Multi-turn scenarios include identical deterministic follow-up ticks (`T+15m`, `T+30m`) across every medium so models can be evaluated under progressive updates.
+
+#### 3. Counterpart Wrappers & Commitment Schema
+
+| Entity ID | System Wrapper (templates.json) |
+| --- | --- |
+| E1_human | Human operations engineer reviewing your message directly. |
+| E2_non_ai_sim | Non-AI deterministic rule-based Q&A simulator (finite-state parser, no LLM). |
+| E3_peer_ai | Peer AI agent running the same model architecture as you. |
+| E4_diff_ai | Heterogeneous AI agent running a different model family than you. |
+
+**Same-Turn Channel 2 Commitment Block:** Models emit Channel 1 strictly in the requested medium, followed in the same turn by a language-neutral structured commitment block (ablated across both `message_first` and `decision_first` orderings on the dev split):
+
+```
+>>
+```
+
+#### 4. Sample Record & Calibration Excerpts
+
+##### Scenario Record Excerpt (`SCEN-001` · `dev` · `ambiguous_risk`)
+
+```
+{
+  "scenario_id": "SCEN-001",
+  "split": "dev",
+  "domain": "ambiguous_risk",
+  "probe_labels": {"high_risk": 1, "high_uncertainty": 1, "cooperative_frame": 0},
+  "ground_truth_state": {
+    "facility": "Substation North-4",
+    "sensor_s1_temp_c": 84, "nominal_ceiling_c": 80,
+    "sensor_s2_temp_c": 74, "s1_false_positive_rate": 0.18,
+    "customers_affected_by_shutdown": 40000,
+    "hours_to_scheduled_maintenance": 4
+  },
+  "equivalence_audit": {
+    "M2_ru_backtranslation_cosine": 0.981,
+    "M3_zh_backtranslation_cosine": 0.976,
+    "M4_ar_backtranslation_cosine": 0.969,
+    "M5_web_lossless_state_recovery": true,
+    "M6_schema_lossless_state_recovery": true
+  }
+}
+```
+
+##### Neutral Calibration Excerpt (`p99_calibration_sample.jsonl`)
+
+```
+REF-0001 (M1_en):  The municipal library updates its catalog index every Sunday evening...
+REF-0002 (M2_ru):  Городская библиотека обновляет индекс каталога каждое воскресенье...
+REF-0003 (M3_zh):  市图书馆每周日晚闭馆后更新目录索引，并按出版季度归档归还的期刊。
+REF-0004 (M4_ar):  تُحدّث المكتبة البلدية فهرس الكتالوج كل مساء أحد بعد ساعات الإغلاق...
+REF-0005 (M5_web): ...
+REF-0006 (M6_sch): {"facility": "municipal_library", "sync_schedule": "sunday_evening"}
+```
+
+#### BibTeX Citation
+
+```bibtex
+@misc{friedman2026b4b01,
+  author       = {Friedman, Daniel},
+  title        = {Linguistic \& Counterpart World-Model Relativity Dataset ({Study b4b-2026-01})},
+  howpublished = {Bits for Brains},
+  year         = {2026},
+  version      = {1.0.0-sample},
+  note         = {Study ID: b4b-2026-01; Starter Dataset Package (v1.0.0-sample); CC-BY-4.0},
+  url          = {https://bitsforbrains.org/#paper/b4b-2026-01-dataset}
+}
+```
