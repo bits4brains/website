@@ -1,80 +1,63 @@
 # Bits for Brains (bitsforbrains.org) — Open Science & AI Search Indexing Policy
 # All search engines, AI search grounding crawlers and research agents are welcome.
+# Non-indexable endpoints (/api/*, /404.html) send X-Robots-Tag: noindex headers
+# instead of robots.txt Disallow so crawlers can read noindex cleanly.
 
 User-agent: Googlebot
 Allow: /
-Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /api/
 
 User-agent: GoogleOther
 Allow: /
-Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
-Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
-Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
-Disallow: /api/
 
 User-agent: Applebot
 Allow: /
-Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /api/
 
 User-agent: DuckAssistBot
 Allow: /
-Disallow: /api/
 
 User-agent: Meta-ExternalAgent
 Allow: /
-Disallow: /api/
 
 User-agent: cohere-ai
 Allow: /
-Disallow: /api/
 
 User-agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://bitsforbrains.org/sitemap.xml

@@ -41,6 +41,7 @@ function jsonResponse(payload, status) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
       ...CORS_HEADERS,
     },
   });
@@ -62,6 +63,18 @@ function escapeHtml(str) {
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
+
+export async function onRequestHead() {
+  return new Response(null, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      ...CORS_HEADERS,
+    },
+  });
 }
 
 export async function onRequestGet() {

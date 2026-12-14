@@ -48,6 +48,7 @@ function jsonResponse(payload, status, request) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
       ...getCorsHeaders(request),
     },
   });
@@ -91,6 +92,29 @@ async function verifyTurnstile(token, secret, ip) {
 
 export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: getCorsHeaders(request) });
+}
+
+export async function onRequestHead({ request }) {
+  return new Response(null, {
+    status: 405,
+    headers: {
+      Allow: 'POST, OPTIONS',
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      ...getCorsHeaders(request),
+    },
+  });
+}
+
+export async function onRequestGet({ request }) {
+  const res = jsonResponse(
+    { ok: false, error: 'Use POST with application/json to submit a contact inquiry.' },
+    405,
+    request
+  );
+  res.headers.set('Allow', 'POST, OPTIONS');
+  return res;
 }
 
 export async function onRequestPost({ request, env }) {
