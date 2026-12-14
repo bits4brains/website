@@ -1038,7 +1038,7 @@
 
     let html = '';
     if (!rawQuery) {
-      const suggestions = ['b4b-2026-01', 'collective misalignment', 'SwiGLU', 'pre-registration', 'Classical Sanctuaries', 'dataset'];
+      const suggestions = ['b4b-2026-02', 'b4b-2026-01', 'peer-preservation', 'SwiGLU', 'pre-registration', 'Classical Sanctuaries', 'dataset'];
       html += '<div class="search-suggestions-block"><p class="search-suggestions-label">Suggested Searches</p><div class="search-suggestions-row">';
       suggestions.forEach(function (s) {
         html += '<button type="button" class="search-suggest-pill" data-suggest="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';

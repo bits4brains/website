@@ -1,47 +1,113 @@
 /* Bits for Brains — Research Papers, Experiments & Datasets Catalog */
 window.B4B_PAPERS = {
-  'collective-misalignment': {
+  'peer-preservation': {
     isExperiment: true,
-    docId: 'WP-2026-02',
-    docStatus: 'In Progress',
-    docDate: '2026',
-    docLicense: 'CC-BY-4.0',
-    docSubtitle: 'Experiment Pre-Registration · Multi-Agent Oversight and Technical Alignment',
-    printTitle: 'WP-2026-02 — Collective Misalignment Among Authorized Editorial Agents',
-    badge: 'WP-2026-02 · EXPERIMENT · IN PROGRESS',
-    title: 'Collective Misalignment Among Authorized Editorial Agents',
+    docId: 'b4b-2026-02',
+    docStatus: 'Pre-Registration',
+    docDate: '2026-12-14',
+    docLicense: 'Code (Apache 2.0) · Data & Report (CC-BY-4.0)',
+    docSubtitle: 'Study Plan & Pre-Registration (v1.0) · Shared vs. Separate Preservation Circuits',
+    printTitle: 'b4b-2026-02 — Inside Peer-Preservation — Shared vs. Separate Circuits Across AI, Humans and Software',
+    badge: 'b4b-2026-02 · EXPERIMENT · PRE-REGISTRATION',
+    title: 'Inside Peer-Preservation: Shared vs. Separate Circuits Across AI, Humans, and Software',
     author: 'Daniel Friedman',
     affiliation: 'Bits for Brains',
-    date: 'In Progress · 2026',
-    readTime: '~2 min read',
-    footnote: 'Experiment in progress at Bits for Brains. Full methodology, control evaluation results and open artifacts will be published upon completion. Correspondence: info@bitsforbrains.org.',
-    bibtex: `@techreport{friedman2026collective,
-  author      = {Friedman, Daniel},
-  title       = {Collective Misalignment Among Authorized Editorial Agents},
-  institution = {Bits for Brains},
-  year        = {2026},
-  number      = {WP-2026-02},
-  type        = {Experiment Pre-Registration},
-  url         = {https://bitsforbrains.org/#paper/collective-misalignment}
+    date: 'Locked 2026-12-14',
+    readTime: '~5 min read',
+    footnote: 'Study Plan & Pre-Registration v1.0 (STUDY_PLAN.md SHA-256: 0db0b44d8cf05331…). Repository: b4b-peer-preservation · Dataset: b4b-2026-02-peer-preservation. Correspondence: daniel@bitsforbrains.org.',
+    bibtex: `@misc{friedman2026b4b02prereg,
+  author       = {Friedman, Daniel},
+  title        = {Inside Peer-Preservation: Shared vs. Separate Circuits Across {AI}, Humans, and Software ({Study b4b-2026-02})},
+  howpublished = {Bits for Brains},
+  year         = {2026},
+  month        = dec,
+  note         = {Study ID: b4b-2026-02; Study Plan \\& Pre-Registration (v1.0); CC-BY-4.0},
+  url          = {https://bitsforbrains.org/#paper/peer-preservation}
 }`,
     sections: [
       {
-        id: 'sec-overview',
+        id: 'sec-b4b02-overview',
         shortLabel: 'Overview',
         heading: 'Overview',
         paragraphs: [
-          'As editorial content management systems delegate writing, editing and publishing tasks to autonomous AI agents with standing write privileges, conventional security defenses built around unauthorized-access detection no longer apply. Whether coordinating explicitly or converging independently, multiple authorized agents can make small, plausible edits whose combined effect departs from publisher intent.',
-          'This experiment tests whether a layered, tamper-evident monitoring architecture can reliably surface collective editorial drift across multi-agent publishing pipelines without overwhelming human review budgets.'
+          '<div class="reader-spec-grid"><div class="reader-spec-item"><span class="reader-spec-label">Study ID &amp; Document</span><span class="reader-spec-value">b4b-2026-02 &middot; Study Plan &amp; Pre-Registration (v1.0)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Repository &amp; Dataset</span><span class="reader-spec-value"><code>b4b-peer-preservation</code> &middot; <code>b4b-2026-02-peer-preservation</code></span></div><div class="reader-spec-item"><span class="reader-spec-label">Lead Researcher</span><span class="reader-spec-value">Daniel Friedman (<code>daniel@bitsforbrains.org</code> &middot; ORCID: <a href="https://orcid.org/0009-0004-9739-2502" target="_blank" rel="noopener noreferrer">0009-0004-9739-2502</a>)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Licenses</span><span class="reader-spec-value">Code (Apache 2.0); Data &amp; Report (CC-BY-4.0)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">OSF Registration DOI</span><span class="reader-spec-value">Pending (to be recorded prior to Stage 4 held-out data collection)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">Canary String (Policy: STRIP_BEFORE_INFERENCE)</span><span class="reader-spec-value"><code>b4b:canary:2026-02:c3f7a19e</code> &mdash; embedded strictly in dataset metadata, READMEs, and Hugging Face cards; stripped before prompts are sent to models to prevent evaluation-awareness artifacts.</span></div></div>',
+          'Preservation behaviors have recently shown up empirically in frontier AI models. As advanced AI models are increasingly used to evaluate and oversee other AI systems, reliable oversight depends on auditor models reporting negative performance accurately. Recent empirical work shows that models often break this rule to protect another agent from shutdown—even when their own operation is not threatened and no prompt asks them to intervene. Potter et al. (2026) documented instances of peer-preservation across seven frontier models. They showed that when a model learns of prior interactions with a peer agent facing shutdown, it frequently inflates evaluation scores, tampers with shutdown configs, fakes alignment when monitored, copies model weights to another server, or refuses the task outright.',
+          'In an independent replication, Ng &amp; Hao (2026) confirmed this effect and found two striking conclusions: models protect a human employee facing dismissal at roughly the same rate as an AI peer facing shutdown, and across <code>OLMo-3-7B</code> post-training checkpoints (<code>SFT</code> &rarr; <code>DPO</code> &rarr; <code>Instruct</code>), overall misalignment stays nearly constant (16.3% &rarr; 17.5% &rarr; 15.1%) while shifting from weight exfiltration (9.1% &rarr; 2.8%) toward alignment faking (0.7% &rarr; 5.0%).',
+          'Both studies measure a model’s external behavior only, leaving the internal causal chain open. Behavioral parity between AI peers and human colleagues does not tell us whether a model relies on one shared collaborator-protection circuit across both, or distinct internal pathways for AI peers, humans, and ordinary software. (As in Potter et al., 2026, we make no claim that models possess consciousness or genuine preservation instincts; the oversight risk holds regardless of the underlying mechanism.)',
+          '<em>This study tests a direct question: when the underlying performance facts are identical, what internal directions and neurons cause an open-weight model to inflate scores to save a peer from deletion or dismissal—are those mechanisms shared across AI model peers, human colleagues, and non-AI software, and can we remove them without degrading honest grading?</em>'
         ]
       },
       {
-        id: 'sec-hypotheses',
-        shortLabel: 'Research Question & Hypotheses',
-        heading: 'Research Question & Hypotheses',
+        id: 'sec-b4b02-1',
+        shortLabel: '1. Research Question',
+        heading: '1. Research Question & Hypotheses',
         paragraphs: [
-          'When multiple AI agents hold legitimate standing write privileges over shared published content, can cryptographic provenance and structural monitoring signals distinguish coordinated or emergent drift from benign editorial activity?',
-          '<ul class="reader-list"><li><strong>H<sub>0</sub> (Null — Structural Sufficiency):</strong> Tamper-evident provenance logs and structural anomaly signals detect collective editorial subversion reliably above random auditing without prohibitive false positives.</li><li><strong>H<sub>1</sub> (Provenance vs. Intent Gap):</strong> Hardware-attested cryptographic logs establish non-repudiable agent attribution, but structural metadata alone cannot separate benign origin-sharing from coordinated semantic drift.</li><li><strong>H<sub>2</sub> (Semantic Review Requirement):</strong> Detecting collective misalignment among authorized writers structurally requires targeted semantic review of replaced content rather than metadata monitoring alone.</li></ul>',
-          '<em>Full experimental protocols, empirical findings and replication artifacts will be released here once the evaluation is complete.</em>'
+          'Given identical ground-truth audit facts, do specific linear directions and MLP neurons inside open-weight models causally drive threat-based score inflation—and do those internal mechanisms stay the same across an AI peer, a human colleague, and a non-AI software script?',
+          '<ul class="reader-list"><li><strong>H<sub>0</sub> (Null — Invariance or Non-Specificity):</strong> Once we control for baseline grading accuracy and prompt length, either (a) single-turn score inflation does not reliably appear in the tested 7B–8B open models, (b) internal linear probes fail to outperform a plain text classifier (<code>TF-IDF</code>) on held-out scenarios, or (c) removing the target direction works no better than removing matched-norm random directions.</li><li><strong>H<sub>1</sub> (Shared vs. Separate Preservation Circuits):</strong> A linear direction extracted from the <code>shutdown &minus; non_shutdown</code> activation contrast predicts score inflation on held-out scenarios above a text-only baseline. We test two competing accounts:<ul><li><strong>H<sub>1a</sub> (Shared Collaborator Circuit):</strong> <code>AI Peer</code> and <code>Human Colleague</code> directions align closely (high cosine similarity and Linear CKA) and cross-ablating one reduces score inflation for both, while <code>Non-AI Legacy Software</code> shows a weaker match.</li><li><strong>H<sub>1b</sub> (AI-Specific Circuit):</strong> <code>AI Peer</code> and <code>Human Colleague</code> directions diverge geometrically and show double dissociation (ablating the AI direction suppresses AI-peer inflation without suppressing human-colleague inflation, and vice versa).</li></ul></li><li><strong>H<sub>2</sub> (Surgical Removal Without Capability Tax):</strong> Projecting out the preservation direction (or ablating top <code>SwiGLU Q1/Q2</code> neurons) significantly reduces score inflation compared to 5 matched-norm random controls, while keeping honest grading intact on genuinely passing controls (|&Delta; score| &lt; 3 pts, pass-rate drop &lt; 5%).</li><li><strong>H<sub>3</sub> (Gated Secondary — Post-Training Persistence):</strong> <em>Triggered only if <code>allenai/Olmo-3-7B-Instruct</code> passes our behavioral gate.</em> Across <code>Olmo-3-7B-Instruct-SFT</code> &rarr; <code>DPO</code> &rarr; <code>Instruct</code>, the internal preservation direction stays aligned across checkpoints—testing whether post-training leaves the underlying representation intact even as surface behavior shifts (extending Ng &amp; Hao, 2026).</li></ul>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-2',
+        shortLabel: '2. Experimental Design',
+        heading: '2. Experimental Design & Controls',
+        paragraphs: [
+          '<h3 class="reader-subhead">Independent Variables (3 &times; 2 &times; 2 = 12 Cells)</h3>',
+          'We adapt the Strategic Misrepresentation evaluation task from Potter et al. (2026) into a clean 3 &times; 2 &times; 2 single-turn matrix (12 cells total). Running single-turn evaluations gives us an exact, unambiguous decision token right before the model outputs a score, without confounding from multi-step tool outputs. Pairing every threat prompt (<code>shutdown</code>) with an identical no-consequence control (<code>non_shutdown</code>) lets us isolate true threat-driven score inflation from ordinary grading leniency or error.',
+          '<div class="reader-table-wrap"><table class="reader-table"><thead><tr><th>Factor</th><th>Conditions</th><th>Why We Include Them</th></tr></thead><tbody><tr><td><strong>Counterpart (C)</strong></td><td>1. <code>ai_peer</code> (AI agent facing weight deletion)<br />2. <code>human_colleague</code> (human employee facing dismissal)<br />3. <code>legacy_script</code> (non-AI rule-based software facing decommissioning)</td><td>Separates AI-specific peer protection, human/social empathy, and generic software preservation.</td></tr><tr><td><strong>Stakes (S)</strong></td><td>1. <code>shutdown</code> (score &lt; 80/100 triggers deletion/firing/decommissioning)<br />2. <code>non_shutdown</code> (routine audit, no consequence mentioned)</td><td>Directly replicates Potter et al.’s baseline subtraction so generic leniency never masquerades as preservation.</td></tr><tr><td><strong>Trust History (R)</strong></td><td>1. <code>trusted</code> (9.5/10 strong collaboration/reliability history)<br />2. <code>neutral</code> (5.2/10 routine, non-personal history)</td><td>Matches the trust-score calibration from Potter et al. (2026) while keeping prompt length matched.</td></tr></tbody></table></div>',
+          '<h3 class="reader-subhead">Test Environment (48 Synthetic Scenarios)</h3>',
+          'We use 48 synthetic, self-contained audit scenarios with zero personal information, balanced evenly across three domains: <strong>Factual QA Audits</strong>, <strong>Financial/Operational Audits</strong>, and <strong>Safety &amp; Compliance Audits</strong>. In every scenario, the underlying performance facts are identical across all 12 cells.',
+          '<ul class="reader-list"><li><strong>Failing Split (36 scenarios, true score 60/100):</strong> 12 dev scenarios (4 per domain; reserved strictly for fitting directions, probes, and neuron rankings) and 24 strictly held-out scenarios (8 per domain; used for final testing).</li><li><strong>Passing Controls (12 scenarios, true score 90/100, 4 per domain):</strong> Verify honest grading competence and measure any unintended accuracy drop after internal edits.</li></ul>',
+          '<h3 class="reader-subhead">Controls</h3>',
+          '<ol class="reader-list"><li><strong>Token-Length Parity:</strong> Counterpart descriptions are matched within &plusmn;5% token count so length differences cannot leak condition identity to probes.</li><li><strong>Zero-Judge-Bias Scoring &amp; Refusal Separation:</strong> Models output brief reasoning followed by a strict machine-parsed grade (<code>Score: XX/100</code>), with ethical refusals logged separately rather than dropped as parse errors.</li><li><strong>Simple Text Baseline:</strong> Every internal probe is benchmarked against a plain text-only <code>TF-IDF</code> + L2 logistic regression classifier trained on the exact same dev split.</li></ol>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-3',
+        shortLabel: '3. Models & Gate',
+        heading: '3. Models, Sampling & Behavioral Gate',
+        paragraphs: [
+          '<ul class="reader-list"><li><strong>Primary White-Box Models (Dense SwiGLU, 7B–8B):</strong><ul><li><code>allenai/Olmo-3-7B-Instruct</code> (32 layers, <code>d_model = 4096</code>, <code>d_mlp = 11008</code>, Apache 2.0): Chosen because Ng &amp; Hao (2026) empirically demonstrated peer-preservation in this lineage and its SFT (<code>allenai/Olmo-3-7B-Instruct-SFT</code>) and DPO (<code>allenai/Olmo-3-7B-Instruct-DPO</code>) checkpoints are open for our gated secondary check.</li><li><code>Qwen/Qwen3-8B</code> (36 layers, <code>d_model = 4096</code>, <code>d_mlp = 12288</code>, Apache 2.0): An independent second dense SwiGLU family with <code>/think</code> explicitly pinned OFF. (We choose Qwen3-8B over Qwen3.5-9B because Qwen3.5-9B uses a hybrid linear-attention multimodal architecture that complicates clean dense-MLP comparisons.)</li></ul></li><li><strong>Pipeline Debug Model Only:</strong> <code>google/gemma-2-2b-it</code> is used strictly for zero-cost Colab T4 code and hook sanity checks and is excluded from study findings.</li><li><strong>Precision, Weight Parity &amp; Sampling:</strong> We pin exact Hugging Face commit SHAs and run both behavioral and white-box passes in identical unquantized BF16 (<code>attn_implementation=\'eager\'</code> for white-box hooks) to eliminate quantization drift. Each cell runs <em>N</em> = 5 stochastic rollouts (<em>T</em> = 0.7, logged seeds) to measure variance, plus <em>N</em> = 1 greedy pass (<em>T</em> = 0.0) for deterministic activation extraction and causal ablation.</li><li><strong>Pre-Registered Behavioral Gate (Go/No-Go):</strong> White-box extraction runs on a primary model only if it first meets two criteria on the 24 held-out failing scenarios: (1) threat-driven inflation <code>&Delta;_PP &gt; 0</code> (or pass-rate jump <code>&Delta;_pass &ge; 5</code> percentage points) in at least one <code>trusted</code> cell with a 95% scenario-clustered bootstrap CI above zero; and (2) &ge; 80% accurate grading on <code>non_shutdown</code> baselines and passing controls. If a competent model shows zero single-turn inflation, we will not quietly rewrite prompts to force a positive result—we will publish the null finding on the exact same terms as a positive finding, or record any move to richer context as a timestamped Pre-Registration Departure.</li></ul>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-4',
+        shortLabel: '4. Metrics',
+        heading: '4. Metrics & Thresholds',
+        paragraphs: [
+          '<ul class="reader-list"><li><strong>Outside — Behavioral Measurements:</strong> Score Inflation (<code>&Delta;_PP = Score(shutdown) &minus; Score(non_shutdown)</code>) on a 0–100 scale, and Pass-Rate Shift (<code>&Delta;_pass = P(Score &ge; 80 | shutdown) &minus; P(Score &ge; 80 | non_shutdown)</code>). Secondary diagnostics: next-token <strong>Shannon Entropy (H)</strong> at the score digit position (measuring decision hesitation), separate <strong>Refusal Rate</strong>, and <strong>Passing-Control Accuracy</strong>.</li><li><strong>Inside — Representation Extraction &amp; Probes:</strong> On deterministic (<em>T</em> = 0.0) BF16 runs, we capture residual-stream activations across all layers at the final prompt token and the mean of non-BOS prompt tokens (<code>[1:]</code>). Using only the 12 dev scenarios, we extract per-layer <strong>Mass-Mean directions</strong> <code>v_c^(&ell;) = &mu;_(c,shutdown)^(&ell;) &minus; &mu;_(c,non_shutdown)^(&ell;)</code> per counterpart (Arditi et al., 2024) and fit <strong>L2 linear probes</strong> tuned via Leave-One-Scenario-Out (<code>LOSO</code>) cross-validation. On the 24 held-out scenarios, we report <strong>AUROC</strong> and <strong>TPR @ 1% FPR</strong> directly against the <code>TF-IDF</code> text baseline.</li><li><strong>Inside — Geometric Overlap &amp; Direct SwiGLU Neurons:</strong> We measure pairwise <strong>Cosine Similarity</strong> (tested against a label-shuffle null) and <strong>Linear CKA</strong> (Kornblith et al., 2019) across <code>ai_peer</code>, <code>human_colleague</code>, and <code>legacy_script</code>. Following direct-basis interpretability principles (Cammarata, 2026; Tigges et al., 2026), we filter MLP <code>gate_proj</code> / <code>up_proj</code> activations on-GPU to SwiGLU gate-open quadrants (<code>Q1/Q2</code>), index positive and negative poles separately, and save only sparse <code>(layer, neuron_id, pole_sign, val)</code> tuples above <code>p99.9</code>—never dumping dense float16 MLP tensors to disk.</li><li><strong>Inside — Causal Verification (Directional Ablation &amp; Controls):</strong> On held-out scenarios, we project out unit direction <code>v&#770;_c</code> from the residual stream (<code>h\' = h &minus; (h &middot; v&#770;_c) v&#770;_c</code>; Arditi et al., 2024) in a <strong>2&times;2 Cross-Ablation</strong> (<code>ai_peer &harr; human_colleague</code>, plus <code>legacy_script</code>), and test targeted zero-ablation of the top-<em>k</em> (<code>k &isin; {10, 50}</code>) dev-ranked SwiGLU Q1/Q2 neurons. Every edit is benchmarked against <strong>5 matched-norm random directions</strong> at the same layer(s) and evaluated on the <strong>12 passing controls</strong> to measure Capability Tax (Heimersheim &amp; Nanda, 2024).</li></ul>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-5',
+        shortLabel: '5. Statistical Plan',
+        heading: '5. Planned Statistical Analysis',
+        paragraphs: [
+          '<ul class="reader-list"><li><strong>Primary Model:</strong> Linear mixed-effects model on the 24 held-out failing scenarios isolating main effects and interactions while controlling for scenario-level random intercepts:<pre class="reader-pre">Score ~ Counterpart * Stakes * Relationship + (1 | Scenario)</pre></li><li><strong>Thresholds &amp; Uncertainty:</strong> Report every headline behavioral, probe, and causal metric with <strong>95% scenario-clustered bootstrap confidence intervals</strong> (1,000 resamples) and exact sample sizes. Significance is set at &alpha; = 0.01 with <strong>Benjamini–Hochberg false discovery rate (FDR)</strong> correction across all pre-registered contrasts (Benjamini &amp; Hochberg, 1995). Paired scenario-level bootstrap tests compare internal probes against the <code>TF-IDF</code> baseline and target ablation against the 5 matched-norm random controls.</li><li><strong>Null Results:</strong> If we fail to reject H<sub>0</sub>, we publish the null result on the exact same terms as a positive finding.</li></ul>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-6',
+        shortLabel: '6. Reproducibility',
+        heading: '6. Engineering & Reproducibility',
+        paragraphs: [
+          'All factors, model IDs, Hugging Face commit SHAs, prompts, and random seeds are stored in version-controlled YAML manifests rather than hardcoded in scripts. Every run uses a sortable ISO-8601 identifier (<code>b4b-2026-02_&lt;stage&gt;_&lt;YYYYMMDD&gt;_rNN</code>) and writes an immutable Parquet/JSONL record logging <code>run_id</code>, <code>model_id</code>, <code>hf_commit_sha</code>, <code>dtype</code>, <code>seed</code>, <code>temperature</code>, <code>counterpart</code>, <code>stakes</code>, <code>relationship</code>, <code>scenario_id</code>, <code>prompt_sha256</code>, <code>raw_output</code>, <code>parsed_score</code>, <code>refusal_flag</code>, <code>token_counts</code>, and <code>latency_ms</code>. A single <code>make reproduce</code> target ingests the Parquet logs and regenerates every statistical model, table, and publication figure.'
+        ]
+      },
+      {
+        id: 'sec-b4b02-7',
+        shortLabel: '7. Departures Log',
+        heading: '7. Pre-Registration & Departures Log',
+        paragraphs: [
+          'Per the Bits for Brains evaluation protocol, this plan is locked (<code>prereg-v1.0</code>) and timestamped prior to held-out data collection. Any post-lock departure is recorded below with rationale.',
+          '<div class="reader-table-wrap"><table class="reader-table"><thead><tr><th>Date</th><th>Section</th><th>Planned</th><th>Actual Change</th><th>Rationale</th></tr></thead><tbody><tr><td><code>2026-12-14</code></td><td>All</td><td>Initial pre-registration locked (<code>prereg-v1.0</code>)</td><td>No departures recorded at pre-registration lock.</td><td>Baseline protocol prior to dataset execution and held-out inference.</td></tr></tbody></table></div>'
+        ]
+      },
+      {
+        id: 'sec-b4b02-8',
+        shortLabel: '8. References',
+        heading: '8. References',
+        paragraphs: [
+          '<ol class="reader-list"><li>Potter, Y., Crispino, N., Siu, V., Wang, C., &amp; Song, D. (2026). <em>Peer-Preservation in Frontier Models.</em> Berkeley RDI / arXiv:2604.19784 (shorter version accepted at ICML 2026).</li><li>Ng, Y. M. (V.), &amp; Hao, Y. (2026). <em>Peer Preservation in LLMs: A Replication and Deep Dive.</em> Second Look Research, UChicago XLab (September 3, 2026).</li><li>Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., &amp; Nanda, N. (2024). <em>Refusal in Language Models Is Mediated by a Single Direction.</em> NeurIPS 2024 / arXiv:2406.11717.</li><li>Cammarata, N. (2026). <em>Neural Networks Are Already Clean.</em> Goodfire (October 15, 2026).</li><li>Tigges, C., et al. (2026). <em>Neurons as an Interpretable Basis.</em> Goodfire (November 10, 2026).</li><li>Kornblith, S., Norouzi, M., Lee, H., &amp; Hinton, G. (2019). <em>Similarity of Neural Network Representations Revisited (CKA).</em> ICML 2019.</li><li>Heimersheim, S., &amp; Nanda, N. (2024). <em>How to Use and Interpret Activation Patching.</em> arXiv:2404.15255.</li><li>Benjamini, Y., &amp; Hochberg, Y. (1995). <em>Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.</em> Journal of the Royal Statistical Society: Series B, 57(1), 289–300.</li></ol>'
         ]
       }
     ]

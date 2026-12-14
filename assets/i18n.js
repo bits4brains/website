@@ -52,7 +52,7 @@
       cache[lang] = window.B4B_LOCALES[lang];
       return Promise.resolve(cache[lang]);
     }
-    return fetch('/locales/' + lang + '.json?v=20261211c', { credentials: 'same-origin' })
+    return fetch('/locales/' + lang + '.json?v=20261214', { credentials: 'same-origin' })
       .then(function (res) {
         if (!res.ok) throw new Error('Locale HTTP ' + res.status);
         return res.json();
