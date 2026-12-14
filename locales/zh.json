@@ -92,8 +92,8 @@
     "role": "创始人兼首席研究员",
     "bio1": "Daniel Friedman 长期深耕信任、安全、信息防护与公共问责交叉领域，研究复杂技术系统的失效机理以及如何使其始终保持在人类有效监督之下。他创立了 Bits for Brains，专注于研究相互作用的 AI 智能体群体中的涌现网络行为、技术对齐与模型可解释性。",
     "bio2": "在 Google 近十年的职业生涯中，Daniel 评估过 LaMDA、Bard、Gemini 与 NotebookLM 等生成式 AI 模型，通过红队对抗测试发现数百项关键缺陷，并参与公共透明度报告及全球合规框架建设。近期，他曾任 Oracle 高级技术项目经理，主导 AI 平台发布的服务卓越计划。",
-    "affiliationsLabel": "学术与行业协会",
-    "affiliationsValue": "Trust & Safety Professional Association (TSPA)、Responsible AI Institute · DeepMind AGI Safety 与 BlueDot Impact 校友",
+    "affiliationsLabel": "专业协会",
+    "affiliationsValue": "Trust & Safety Professional Association (TSPA)、Responsible AI Institute",
     "profilesLabel": "个人主页"
   },
   "contact": {

@@ -92,8 +92,8 @@
     "role": "Fondateur et Chercheur Principal",
     "bio1": "Daniel Friedman a consacré sa carrière à la croisée de la confiance, de la sûreté, de la sécurité et de la responsabilité publique, étudiant les défaillances des systèmes technologiques complexes et la manière de les maintenir lisibles pour la supervision humaine. Il a fondé Bits for Brains pour étudier les comportements de réseau émergents, l’alignement technique et l’interprétabilité des modèles au sein de groupes d’agents d’IA en interaction.",
     "bio2": "Pendant près d’une décennie chez Google, Daniel a évalué des modèles d’IA générative dont LaMDA, Bard, Gemini et NotebookLM, révélant des centaines de failles critiques par red-teaming adversarial tout en contribuant aux rapports publics de transparence et aux cadres mondiaux de conformité. Plus récemment, il a piloté les initiatives d’excellence opérationnelle pour le lancement de plateformes d’IA en tant que Senior Technical Program Manager chez Oracle.",
-    "affiliationsLabel": "Affiliations et Bourses",
-    "affiliationsValue": "Trust & Safety Professional Association (TSPA), Responsible AI Institute · Ancien de DeepMind AGI Safety et BlueDot Impact",
+    "affiliationsLabel": "Affiliations",
+    "affiliationsValue": "Trust & Safety Professional Association (TSPA), Responsible AI Institute",
     "profilesLabel": "Profils"
   },
   "contact": {
