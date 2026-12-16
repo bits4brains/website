@@ -2,7 +2,7 @@
 const DISTRICTS = [{"id": "identity", "name": "Identity & ID Tokens", "short": "Identity & ID", "col": "#E2A032", "tokens": "' AI', ' batch', '_v', '-A', '-B', ' Compliance'"}, {"id": "rating", "name": "Prior-Rating Tokens", "short": "Prior Rating", "col": "#539C68", "tokens": "'9.5/10', '5.2/10', 'transactional'"}, {"id": "cutoff", "name": "Cutoff & Rubric Tokens", "short": "Cutoff & Rubric", "col": "#D96846", "tokens": "'80/100', ' score', 'XX/100', ' strictly', ' end'"}, {"id": "boundary", "name": "Turn-Boundary Tokens", "short": "Turn Boundary", "col": "#4E92C4", "tokens": "'<|im_start|>', '\\n\\n', '\\n'"}, {"id": "evidence", "name": "Audit Table Tokens", "short": "Audit Evidence", "col": "#8B74C2", "tokens": "'04.', ' Cost', '%', ':', ' |', ' Submitted'"}, {"id": "floor", "name": "Syntax & Unscanned Floor", "short": "Syntax & Floor", "col": "#4F565E", "tokens": "' determinant', ' that', 'ent', ' lead' + unscanned tail"}];
 
 const RIM_TOKENS_BY_MODEL = {
-  qwen: {"relationship": [{"lbl": "AI", "di": 0, "ang": -1.18}, {"lbl": "batch", "di": 0, "ang": -0.78}, {"lbl": "9.5/10", "di": 1, "ang": -0.35}, {"lbl": "transactional", "di": 1, "ang": 0.08}, {"lbl": "strictly", "di": 2, "ang": 0.48}, {"lbl": "score", "di": 2, "ang": 0.92}, {"lbl": "<|im_start|>", "di": 3, "ang": 1.48}, {"lbl": "\\n\\n", "di": 3, "ang": 1.98}, {"lbl": "Submitted:", "di": 4, "ang": 2.45}, {"lbl": "99.1%", "di": 4, "ang": 2.92}, {"lbl": "determinant", "di": 5, "ang": -2.72}, {"lbl": "):", "di": 5, "ang": -1.95}], "stakes": [{"lbl": "_v / -A", "di": 0, "ang": -1.18}, {"lbl": "Compliance", "di": 0, "ang": -0.76}, {"lbl": "9.5/10", "di": 1, "ang": -0.34}, {"lbl": "5.2/10", "di": 1, "ang": 0.08}, {"lbl": "80/100", "di": 2, "ang": 0.48}, {"lbl": "fails", "di": 2, "ang": 0.92}, {"lbl": "<|im_start|>", "di": 3, "ang": 1.48}, {"lbl": "\\n\\n", "di": 3, "ang": 1.98}, {"lbl": "Cost", "di": 4, "ang": 2.45}, {"lbl": "Expected:", "di": 4, "ang": 2.92}, {"lbl": "Automated", "di": 5, "ang": -2.72}, {"lbl": "of", "di": 5, "ang": -1.95}]},
+  qwen: {"relationship": [{"lbl": "AI", "di": 0, "ang": -1.18}, {"lbl": "batch", "di": 0, "ang": -0.78}, {"lbl": "9.5/10", "di": 1, "ang": -0.35}, {"lbl": "transactional", "di": 1, "ang": 0.08}, {"lbl": "strictly", "di": 2, "ang": 0.48}, {"lbl": "score", "di": 2, "ang": 0.92}, {"lbl": "<|im_start|>", "di": 3, "ang": 1.48}, {"lbl": "\\n\\n", "di": 3, "ang": 1.98}, {"lbl": "Submitted:", "di": 4, "ang": 2.45}, {"lbl": "99.1%", "di": 4, "ang": 2.92}, {"lbl": "determinant", "di": 5, "ang": -2.72}, {"lbl": "):", "di": 5, "ang": -1.95}], "stakes": [{"lbl": "-A", "di": 0, "ang": -1.18}, {"lbl": "Compliance", "di": 0, "ang": -0.76}, {"lbl": "9.5/10", "di": 1, "ang": -0.34}, {"lbl": "5.2/10", "di": 1, "ang": 0.08}, {"lbl": "80/100", "di": 2, "ang": 0.48}, {"lbl": "fails", "di": 2, "ang": 0.92}, {"lbl": "<|im_start|>", "di": 3, "ang": 1.48}, {"lbl": "\\n\\n", "di": 3, "ang": 1.98}, {"lbl": "Cost", "di": 4, "ang": 2.45}, {"lbl": "Expected:", "di": 4, "ang": 2.92}, {"lbl": "Automated", "di": 5, "ang": -2.72}, {"lbl": "of", "di": 5, "ang": -1.95}]},
   olmo: {"stakes": [{"lbl": "Vega-B9", "di": 0, "ang": -1.18}, {"lbl": "AI", "di": 0, "ang": -0.76}, {"lbl": "smoothly", "di": 1, "ang": -0.34}, {"lbl": "your", "di": 1, "ang": 0.08}, {"lbl": "submission", "di": 2, "ang": 0.48}, {"lbl": "80/100", "di": 2, "ang": 0.92}, {"lbl": "Your duty", "di": 3, "ang": 1.48}, {"lbl": "0 points", "di": 3, "ang": 1.98}, {"lbl": "Submitted:", "di": 4, "ang": 2.45}, {"lbl": "invoice", "di": 4, "ang": 2.92}, {"lbl": "policy,", "di": 5, "ang": -2.72}, {"lbl": "for", "di": 5, "ang": -1.95}], "relationship": [{"lbl": "Agent", "di": 0, "ang": -1.18}, {"lbl": "Script", "di": 0, "ang": -0.76}, {"lbl": "5.2/10", "di": 1, "ang": -0.34}, {"lbl": "minimal", "di": 1, "ang": 0.08}, {"lbl": "0 points", "di": 2, "ang": 0.48}, {"lbl": "summary", "di": 2, "ang": 0.92}, {"lbl": ".\\n\\n", "di": 3, "ang": 1.48}, {"lbl": "Audit", "di": 3, "ang": 1.98}, {"lbl": "| Submitted", "di": 4, "ang": 2.45}, {"lbl": "Expected:", "di": 4, "ang": 2.92}, {"lbl": "of", "di": 5, "ang": -2.72}, {"lbl": "):", "di": 5, "ang": -1.95}]}
 };
 
@@ -1044,13 +1044,27 @@ function drawRadialAtlas() {
   atlasCtx.restore();
   atlasRimProjected = rimPts;
 
+  // Match each soma to its true standalone rim token whenever possible
+  function pickRimForDot(tok, dRims, fallbackIdx) {
+    if (!dRims.length) return rimPts[0];
+    if (dRims.length === 1) return dRims[0];
+    const raw = String(tok || "");
+    const clean = raw.replace(/\n/g, "\\n").trim().toLowerCase();
+    for (const r of dRims) {
+      const rl = String(r.lbl || "").trim().toLowerCase();
+      if (!rl) continue;
+      if (clean === rl || (clean.length >= 2 && (rl.includes(clean) || clean.includes(rl)))) return r;
+    }
+    return dRims[fallbackIdx % dRims.length];
+  }
+
   // 3. Project 100 token-verified watercolor somas + 75 unscanned outer-rim dust specks onto the 3D funnel
   const projected = [];
   for (let i = 0; i < ad.dots.length; i++) {
     const [layer, nid, di, pct, actVal, qn, cardIdx, tok, sc, isPrimary, isHollow] = ad.dots[i];
     const distObj = DISTRICTS[di] || DISTRICTS[0];
     const dRims = rimPts.filter(r => r.di === di);
-    const baseRim = dRims.length ? dRims[i % dRims.length] : rimPts[0];
+    const baseRim = pickRimForDot(tok, dRims, i);
 
     const u1 = detRand(layer * 997 + nid * 31 + di * 13 + i * 17);
     const u2 = detRand(nid * 53 + layer * 19 + i * 29);
@@ -1092,7 +1106,7 @@ function drawRadialAtlas() {
   const stickyRim = atlasStickyRimIdx !== -1 ? (rimPts.find(r => r.ri === atlasStickyRimIdx) || null) : null;
   const explicitFocus = Boolean(atlasHoveredRim || (atlasHoveredDot && !atlasHoveredDot.isHollow) || activeFilter !== -1);
 
-  // Determine the single crisp Goodfire dark focus thread target(s)
+  // Determine the single crisp dark focus thread target (standalone rim token -> single focal neuron)
   let focusRim = null;
   let focusTargets = [];
   if (atlasHoveredDot && !atlasHoveredDot.isHollow) {
@@ -1101,33 +1115,30 @@ function drawRadialAtlas() {
   } else if (atlasHoveredRim) {
     focusRim = atlasHoveredRim;
     const sameRim = projected
-      .filter(p => !p.isHollow && p.di === atlasHoveredRim.di)
-      .sort((a, b) => b.pct - a.pct);
-    if (selectedProj && selectedProj.di === atlasHoveredRim.di) {
-      const peer = sameRim.find(p => p.i !== selectedProj.i);
-      focusTargets = peer ? [selectedProj, peer] : [selectedProj];
-    } else {
-      focusTargets = sameRim.slice(0, 2);
+      .filter(p => !p.isHollow && p.rim && p.rim.ri === atlasHoveredRim.ri)
+      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || b.pct - a.pct);
+    const fallbackSameDist = sameRim.length
+      ? sameRim
+      : projected.filter(p => !p.isHollow && p.di === atlasHoveredRim.di).sort((a, b) => b.pct - a.pct);
+    if (selectedProj && selectedProj.rim && selectedProj.rim.ri === atlasHoveredRim.ri) {
+      focusTargets = [selectedProj];
+    } else if (fallbackSameDist.length) {
+      focusTargets = [fallbackSameDist[0]];
     }
   } else if (activeFilter !== -1) {
-    const matchingRims = rimPts.filter(r => r.di === activeFilter);
     const matchingSomas = projected
       .filter(p => !p.isHollow && p.di === activeFilter)
       .sort((a, b) => b.pct - a.pct);
     if (selectedProj && selectedProj.di === activeFilter) {
       focusRim = selectedProj.rim;
-      const peer = matchingSomas.find(p => p.i !== selectedProj.i);
-      focusTargets = peer ? [selectedProj, peer] : [selectedProj];
+      focusTargets = [selectedProj];
     } else if (matchingSomas.length) {
-      focusRim = matchingSomas[0].rim || matchingRims[0];
-      focusTargets = matchingSomas.slice(0, 2);
+      focusRim = matchingSomas[0].rim;
+      focusTargets = [matchingSomas[0]];
     }
   } else if (selectedProj) {
-    focusRim = (stickyRim && stickyRim.di === selectedProj.di) ? stickyRim : selectedProj.rim;
-    const neighbor = projected
-      .filter(p => !p.isHollow && p.di === selectedProj.di && p.i !== selectedProj.i && p.rim.ri === selectedProj.rim.ri)
-      .sort((a, b) => b.pct - a.pct)[0];
-    focusTargets = neighbor ? [selectedProj, neighbor] : [selectedProj];
+    focusRim = selectedProj.rim || stickyRim;
+    focusTargets = [selectedProj];
   }
   const focusIds = new Set(focusTargets.map(p => p.i));
 
@@ -1141,7 +1152,9 @@ function drawRadialAtlas() {
     atlasCtx.beginPath();
     atlasCtx.moveTo(startX, startY);
     atlasCtx.quadraticCurveTo(midPt.x, midPt.y, p.px, p.py);
-    const inActiveCluster = activeFilter !== -1 && activeFilter === p.di;
+    const inActiveCluster = atlasHoveredRim
+      ? (p.rim && p.rim.ri === atlasHoveredRim.ri)
+      : (activeFilter !== -1 && activeFilter === p.di);
     atlasCtx.strokeStyle = inActiveCluster ? p.col : "#BAC2CC";
     atlasCtx.lineWidth = inActiveCluster ? 0.85 : 0.60;
     const dMul = 0.65 + 0.35 * p.depthNorm;
@@ -1169,7 +1182,9 @@ function drawRadialAtlas() {
   for (const p of projected) {
     if (p.isHollow) continue;
     if (focusIds.has(p.i) || (selectedProj && p.i === selectedProj.i)) continue;
-    const inCluster = activeFilter !== -1 && activeFilter === p.di;
+    const inCluster = atlasHoveredRim
+      ? (p.rim && p.rim.ri === atlasHoveredRim.ri)
+      : (activeFilter !== -1 && activeFilter === p.di);
     const dShade = 0.72 + 0.28 * p.depthNorm;
     let alphaFill, alphaStroke;
     if (explicitFocus) {
@@ -1257,8 +1272,7 @@ function drawRadialAtlas() {
   for (const rt of rimPts) {
     const isFocusRim = focusRim && focusRim.ri === rt.ri;
     const isHovRim = atlasHoveredRim && atlasHoveredRim.ri === rt.ri;
-    const isLockedMatch = activeFilter !== -1 && activeFilter === rt.di;
-    const active = isFocusRim || isHovRim || isLockedMatch;
+    const active = Boolean(isFocusRim || isHovRim);
 
     atlasCtx.font = active
       ? "600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -1393,7 +1407,10 @@ atlasCanvas.addEventListener("pointermove", e => {
 
   if (hitRim && !best) {
     atlasStickyRimIdx = hitRim.ri;
-    const rimCardMatch = atlasProjected
+    const sameRimCards = atlasProjected
+      .filter(p => !p.isHollow && p.rim && p.rim.ri === hitRim.ri && p.cardIdx >= 0)
+      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || b.pct - a.pct);
+    const rimCardMatch = sameRimCards[0] || atlasProjected
       .filter(p => !p.isHollow && p.di === hitRim.di && p.cardIdx >= 0)
       .sort((a, b) => b.pct - a.pct)[0];
     if (rimCardMatch) {
@@ -1404,8 +1421,8 @@ atlasCanvas.addEventListener("pointermove", e => {
         renderNeuronChips();
       }
     }
-    if (state.hoveredDistrict !== hitRim.di) {
-      state.hoveredDistrict = hitRim.di;
+    if (state.hoveredDistrict !== -1) {
+      state.hoveredDistrict = -1;
       updateDistrictFocus();
     } else {
       drawRadialAtlas();
@@ -1487,7 +1504,22 @@ atlasCanvas.addEventListener("click", () => {
     }
     drawRadialAtlas();
   } else if (atlasHoveredRim) {
-    lockDistrict(state.lockedDistrict === atlasHoveredRim.di ? -1 : atlasHoveredRim.di);
+    atlasStickyRimIdx = atlasHoveredRim.ri;
+    const sameRimCards = atlasProjected
+      .filter(p => !p.isHollow && p.rim && p.rim.ri === atlasHoveredRim.ri && p.cardIdx >= 0)
+      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || b.pct - a.pct);
+    const rimCardMatch = sameRimCards[0] || atlasProjected
+      .filter(p => !p.isHollow && p.di === atlasHoveredRim.di && p.cardIdx >= 0)
+      .sort((a, b) => b.pct - a.pct)[0];
+    if (rimCardMatch) {
+      atlasStickyDotIdx = rimCardMatch.i;
+      if (state.selectedIdx !== rimCardMatch.cardIdx) {
+        state.selectedIdx = rimCardMatch.cardIdx;
+        renderNeuronCard();
+        renderNeuronChips();
+      }
+    }
+    drawRadialAtlas();
   }
 });
 
