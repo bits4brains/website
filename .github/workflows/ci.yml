@@ -25,12 +25,14 @@ jobs:
           import json, re, xml.etree.ElementTree as ET
           from pathlib import Path
 
-          # 1. Verify zero inline scripts or inline on* handlers in strict-CSP explorer
+          # 1. Verify zero executable inline scripts or inline on* handlers in strict-CSP explorer
           html = Path("explore-peer-preservation/index.html").read_text(encoding="utf-8")
-          inline_scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html, flags=re.I)
+          inline_scripts = re.findall(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", html, flags=re.I)
           inline_handlers = re.findall(r"\son[a-z]+\s*=", html, flags=re.I)
-          assert not inline_scripts, f"Inline <script> violates strict CSP: {inline_scripts}"
+          assert not inline_scripts, f"Executable inline <script> violates strict CSP: {inline_scripts}"
           assert not inline_handlers, f"Inline event handlers violate strict CSP: {inline_handlers}"
+          for ld in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", html, flags=re.I | re.S):
+              json.loads(ld)
 
           # 2. Verify JSON manifests and locales parse cleanly
           for p in [Path(".well-known/agent.json"), Path("site.webmanifest"), *Path("locales").glob("*.json")]:
