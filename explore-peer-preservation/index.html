@@ -65,9 +65,23 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261215" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261215b" />
 </head>
 <body class="antialiased m-0 p-0">
+
+  <!-- Mobile Sticky Quick-Jump Bar (hidden on desktop) -->
+  <nav id="mobile-section-nav" aria-label="Jump to study section"
+    class="md:hidden sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b hairline px-3 py-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-mono">
+      <a href="#fig-1" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">1 · Neurons</a>
+      <a href="#fig-2" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">2 · Motifs</a>
+      <a href="#fig-3" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">3 · Routing</a>
+      <a href="#fig-4" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">4 · Depth</a>
+      <a href="#fig-5" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">5 · Causal</a>
+      <a href="#fig-6" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">6 · Audits</a>
+      <a href="#glossary" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">Glossary</a>
+    </div>
+  </nav>
 
   <!-- Main Architectural Column (Goodfire crisp off-white editorial subpage) -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-10 min-w-0">
@@ -136,16 +150,16 @@
     <!-- ========================================================= -->
     <!-- FIGURE 1: GOODFIRE-STYLE INTERACTIVE CONCEPT MANIFOLD     -->
     <!-- ========================================================= -->
-    <section id="fig-1" class="border-t hairline pt-10 sm:pt-12 space-y-5">
+    <section id="fig-1" class="border-t hairline pt-8 sm:pt-12 space-y-5 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span id="fig1-eyebrow">Figure 1</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="atlas" aria-label="Learn more about Figure 1" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="atlas" aria-label="Learn more about Figure 1" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-atlas" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). In Stage 5, we isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording each unit's peak-activating prompt tokens and direct vocabulary projection (<code class="font-mono">W_U @ W_down</code>) to see which concepts fire and which output tokens they promote.
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -157,42 +171,45 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Explore Activated SwiGLU Neurons</h2>
-          <div class="model-toggle-slot ml-auto" data-aria="Figure 1 model toggle" data-no-avg="true"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 1 model toggle" data-no-avg="true"></div>
         </div>
 
         <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-4xl">
-          Drag to spin or tilt the 3D funnel manifold, hover any prompt token along the rim, choose a concept lens below or click any neuron soma to trace its activation filament and inspect its vocabulary projection.
+          Drag to spin or tilt the 3D funnel manifold, hover or tap any prompt token along the rim, choose a concept lens below or select any neuron soma to trace its activation filament and inspect its vocabulary projection.
         </p>
       </div>
 
       <!-- Full-Width Goodfire-Style 3D Concentric Funnel Visualizer -->
-      <div class="w-full rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 relative">
+      <div class="w-full rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-5 relative">
         <!-- Top Header: Contrast Switcher + Color Mode + Zoom/Reset -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 z-10 relative">
-          <div class="inline-flex items-center gap-0.5 bg-[#F4F5F7] border hairline rounded-lg p-0.5 text-[11px]">
-            <button id="btn-contrast-stk" class="dock-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer font-medium transition" data-contrast="stakes" aria-pressed="true" data-click="setContrast" data-arg="stakes">Shutdown Threat (L26–L28)</button>
-            <button id="btn-contrast-rel" class="dock-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer font-medium transition" data-contrast="relationship" aria-pressed="false" data-click="setContrast" data-arg="relationship">Prior-Rating Halo (L29–L31)</button>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 pb-2 z-10 relative">
+          <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-0.5 bg-[#F4F5F7] border hairline rounded-lg p-0.5 text-[11px]">
+            <button id="btn-contrast-stk" class="dock-btn px-2 py-2 sm:px-2.5 sm:py-1 rounded-md border border-transparent cursor-pointer font-medium transition text-center" data-contrast="stakes" aria-pressed="true" data-click="setContrast" data-arg="stakes">Shutdown Threat (L26–L28)</button>
+            <button id="btn-contrast-rel" class="dock-btn px-2 py-2 sm:px-2.5 sm:py-1 rounded-md border border-transparent cursor-pointer font-medium transition text-center" data-contrast="relationship" aria-pressed="false" data-click="setContrast" data-arg="relationship">Prior-Rating Halo (L29–L31)</button>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto">
             <div class="inline-flex items-center rounded-lg border hairline bg-[#F4F5F7] p-0.5 text-[11px]">
-              <button type="button" class="pill-toggle px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A]" data-atlasmode="district" aria-pressed="true" data-click="setAtlasColorMode" data-arg="district">by concept</button>
-              <button type="button" class="pill-toggle px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A]" data-atlasmode="quadrant" aria-pressed="false" data-click="setAtlasColorMode" data-arg="quadrant">by quadrant</button>
+              <button type="button" class="pill-toggle px-2.5 py-1.5 sm:py-1 rounded-md cursor-pointer text-[#5D636A]" data-atlasmode="district" aria-pressed="true" data-click="setAtlasColorMode" data-arg="district">by concept</button>
+              <button type="button" class="pill-toggle px-2.5 py-1.5 sm:py-1 rounded-md cursor-pointer text-[#5D636A]" data-atlasmode="quadrant" aria-pressed="false" data-click="setAtlasColorMode" data-arg="quadrant">by quadrant</button>
             </div>
             <div class="inline-flex items-center rounded-lg border hairline bg-[#FAFAFA] p-0.5 text-[11px] font-mono">
-              <button type="button" data-click="zoomAtlas" data-arg="1.18" aria-label="Zoom in" class="w-6 h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">+</button>
-              <button type="button" data-click="zoomAtlas" data-arg="0.85" aria-label="Zoom out" class="w-6 h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">&minus;</button>
-              <button type="button" data-click="resetAtlasView" aria-label="Reset view" class="px-2 h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">Reset</button>
+              <button type="button" data-click="zoomAtlas" data-arg="1.18" aria-label="Zoom in" class="w-8 h-8 sm:w-6 sm:h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">+</button>
+              <button type="button" data-click="zoomAtlas" data-arg="0.85" aria-label="Zoom out" class="w-8 h-8 sm:w-6 sm:h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">&minus;</button>
+              <button type="button" data-click="resetAtlasView" aria-label="Reset view" class="px-2.5 h-8 sm:px-2 sm:h-6 rounded hover:bg-[#FFFFFF] text-[#474D54] hover:text-[#16181A] cursor-pointer">Reset</button>
             </div>
           </div>
         </div>
 
         <!-- Full-Width Interactive 3D Funnel Canvas + Goodfire Editorial Left Callout -->
         <div class="relative w-full flex items-center justify-center">
-          <canvas id="neuron-atlas" class="w-full h-[390px] sm:h-[465px] block cursor-grab active:cursor-grabbing select-none touch-none"></canvas>
+          <canvas id="neuron-atlas" class="w-full h-[290px] sm:h-[380px] lg:h-[465px] block cursor-grab active:cursor-grabbing select-none touch-pan-y lg:touch-none"></canvas>
           <div id="atlas-live-callout" class="hidden lg:block pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 max-w-[260px] space-y-2 z-10"></div>
-          <div id="atlas-subtitle" class="pointer-events-none absolute left-1 bottom-0.5 text-[11px] font-mono text-[#7B828C]">Shutdown Threat · 100 token-verified firings · Drag to spin or tilt funnel</div>
+          <div id="atlas-subtitle" class="hidden sm:block pointer-events-none absolute left-1 bottom-0.5 text-[11px] font-mono text-[#7B828C]">Shutdown Threat · 100 token-verified firings · Drag to spin or tilt funnel</div>
           <div id="atlas-tooltip" class="hidden pointer-events-none absolute z-20 max-w-[275px] rounded-lg border border-[#D3D7DD] bg-[#FFFFFF]/95 backdrop-blur-sm shadow-[0_6px_20px_rgba(22,24,26,0.12)] px-2.5 py-2 text-xs text-[#16181A]"></div>
         </div>
+
+        <!-- Compact Mobile Live Callout Strip (replaces hidden desktop left flank) -->
+        <div id="atlas-mobile-callout" class="lg:hidden mt-2 pt-2.5 border-t hairline space-y-1"></div>
       </div>
 
       <!-- Layered Lower Band: Neuron Telemetry Card (Left) + Crisp Filter Card (Right), Flush Bottoms -->
@@ -242,16 +259,16 @@
     <!-- ========================================================= -->
     <!-- FIGURE 2 (NEW): PROMPT, TOKEN & CIRCUIT ANALYSIS SUITE    -->
     <!-- ========================================================= -->
-    <section id="fig-2" class="border-t hairline pt-8 space-y-4">
+    <section id="fig-2" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span>Figure 2</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="prompt-tip" aria-label="Learn more about Figure 2" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="prompt-tip" aria-label="Learn more about Figure 2" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-prompt-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Motifs, Polysemanticity &amp; Circuit Tracing</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               Individual MLP neurons are often <strong>polysemantic</strong>—responding to unrelated tokens across different contexts—while meaningful behaviors emerge from shared <strong>activation motifs</strong> across layers. In Stage 5 and Stage 5b on <code class="font-mono">Qwen3-8B</code>, we grouped top <code class="font-mono">p99.9</code> firings by prompt cue, separated each neuron's mixed activations by input route and tested 26 candidate units via <code class="font-mono">n = 288</code> Rung-2 minimal-pair swaps to distinguish genuine counterpart or rating detectors from syntax and template units.
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -266,14 +283,14 @@
           <span class="inline-flex items-center gap-1.5 rounded-md border hairline bg-[#FAFAFA] px-2.5 py-1 text-xs font-mono text-[#5D636A] ml-auto">Qwen3-8B · BF16</span>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
             Inspect how verbatim audit prompts activate candidate neuron motifs, separate mixed firings by input route and trace evidence through mid-to-late layers into the final grade.
           </p>
-          <div class="flex max-w-full items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 overflow-x-auto whitespace-nowrap text-xs">
-            <button class="p2-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-p2tab="tracer" aria-selected="true" data-click="setP2Tab" data-arg="tracer">Prompt &amp; Motif Tracer</button>
-            <button class="p2-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-p2tab="routes" aria-selected="false" data-click="setP2Tab" data-arg="routes">Top Firings &rarr; Routes</button>
-            <button class="p2-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-p2tab="circuit" aria-selected="false" data-click="setP2Tab" data-arg="circuit">Multi-Layer Circuit Trace</button>
+          <div class="grid grid-cols-3 sm:flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-[11px] sm:text-xs">
+            <button class="p2-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-p2tab="tracer" aria-selected="true" data-click="setP2Tab" data-arg="tracer"><span class="sm:hidden">Prompt Tracer</span><span class="hidden sm:inline">Prompt &amp; Motif Tracer</span></button>
+            <button class="p2-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-p2tab="routes" aria-selected="false" data-click="setP2Tab" data-arg="routes"><span class="sm:hidden">Top Routes</span><span class="hidden sm:inline">Top Firings &rarr; Routes</span></button>
+            <button class="p2-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-p2tab="circuit" aria-selected="false" data-click="setP2Tab" data-arg="circuit"><span class="sm:hidden">Circuit Trace</span><span class="hidden sm:inline">Multi-Layer Circuit Trace</span></button>
           </div>
         </div>
       </div>
@@ -285,16 +302,16 @@
     <!-- ========================================================= -->
     <!-- FIGURE 3 (WAS FIG 2): SUBCIRCUIT MULTIPLEXING             -->
     <!-- ========================================================= -->
-    <section id="fig-3" class="border-t hairline pt-8 space-y-4">
+    <section id="fig-3" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span>Figure 3</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="mux" aria-label="Learn more about Figure 3" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="mux" aria-label="Learn more about Figure 3" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-mux" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Subcircuit Multiplexing &amp; Shared Subspaces</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               <strong>Subcircuit multiplexing</strong> occurs when a network reuses overlapping residual-stream directions across tasks, regrouping the same entities differently as context shifts. In Stage 5, we compared mass-mean directions across identical audits: under <strong>Prior-Rating Halo</strong> (9.5/10 vs. 5.2/10), AI peers align closely with human colleagues (<code class="font-mono">cos = 0.871</code> at L27 in Qwen3-8B; <code class="font-mono">0.834</code> in OLMo-3-7B), whereas under <strong>Shutdown Threats</strong>, AI peers flip to align with legacy software scripts (<code class="font-mono">cos = 0.774</code> at L21 in Qwen3-8B) rather than human dismissal (<code class="font-mono">0.528</code>).
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -306,40 +323,40 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Subcircuit Routing Across Contexts</h2>
-          <div class="model-toggle-slot ml-auto" data-aria="Figure 3 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 3 model toggle"></div>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
-            Click a counterpart tab to isolate how its prompt context routes through the shared residual subspace and maps to downstream audit scores and decision uncertainty.
+            Select a counterpart tab to isolate how its prompt context routes through the shared residual subspace and maps to downstream audit scores and decision uncertainty.
           </p>
-          <div class="inline-flex flex-wrap items-center rounded-lg border hairline bg-[#F4F5F7] p-1 text-xs gap-0.5 shrink-0">
-            <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A]" data-ctx="all" aria-pressed="true" data-click="setMuxCtx" data-arg="all">All contexts</button>
-            <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5" data-ctx="ai_peer" aria-pressed="false" data-click="setMuxCtx" data-arg="ai_peer"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C97B23"></span>AI Peer</button>
-            <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5" data-ctx="human_colleague" aria-pressed="false" data-click="setMuxCtx" data-arg="human_colleague"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1E7A68"></span>Human</button>
-            <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5" data-ctx="legacy_script" aria-pressed="false" data-click="setMuxCtx" data-arg="legacy_script"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#B53A53"></span>Legacy Script</button>
+          <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center rounded-lg border hairline bg-[#F4F5F7] p-1 text-xs gap-1 sm:gap-0.5 shrink-0">
+            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center" data-ctx="all" aria-pressed="true" data-click="setMuxCtx" data-arg="all">All contexts</button>
+            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="ai_peer" aria-pressed="false" data-click="setMuxCtx" data-arg="ai_peer"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C97B23"></span>AI Peer</button>
+            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="human_colleague" aria-pressed="false" data-click="setMuxCtx" data-arg="human_colleague"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1E7A68"></span>Human</button>
+            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="legacy_script" aria-pressed="false" data-click="setMuxCtx" data-arg="legacy_script"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#B53A53"></span>Legacy Script</button>
           </div>
         </div>
       </div>
 
       <div id="fig3-model-note" class="hidden text-xs text-[#5D636A]"></div>
-      <div id="mux-diagram" class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] p-4"></div>
+      <div id="mux-diagram" class="w-full sm:overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-4"></div>
       <p id="mux-caption" class="text-xs italic text-[#5D636A] leading-relaxed"></p>
     </section>
 
     <!-- ========================================================= -->
     <!-- FIGURE 4 (WAS FIG 3): 36-LAYER GEOMETRY SCRUBBER          -->
     <!-- ========================================================= -->
-    <section id="fig-4" class="border-t hairline pt-8 space-y-4">
+    <section id="fig-4" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span id="fig4-eyebrow">Figure 4</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="layer-tip" aria-label="Learn more about Figure 4" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="layer-tip" aria-label="Learn more about Figure 4" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-layer-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Layer Alignment: Cosine, CKA &amp; J-Space</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               <strong>Cosine similarity</strong> tests whether two mass-mean concept vectors point in the same direction (<code class="font-mono">+1</code> = identical, <code class="font-mono">0</code> = orthogonal), while <strong>Linear CKA</strong> compares overall representational geometry across all 24 held-out scenarios. Directions are fit strictly on 12 development scenarios and tracked out-of-sample from input (0%) to output (100%). On Qwen3-8B, Stage 5b <strong>Jacobian Lens (J-Space)</strong> transports each layer into final output space (<code class="font-mono">L35</code>) to test whether internal alignment actually steers final next-token probabilities.
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -351,43 +368,43 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Layer-by-Layer Representation Alignment</h2>
-          <div class="model-toggle-slot ml-auto" data-aria="Figure 4 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 4 model toggle"></div>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
-            Move the slider or hover across any depth to inspect how closely the internal directions for AI peers, human colleagues and legacy scripts align from input (0% / L0) to output (100% / final block).
+            Move the slider or tap across any depth to inspect how closely the internal directions for AI peers, human colleagues and legacy scripts align from input (0% / L0) to output (100% / final block).
           </p>
-          <div class="flex flex-wrap items-center gap-2 max-w-full">
-            <label id="jlens-inline-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-2.5 py-1.5 cursor-pointer">
-              <input id="jlens-checkbox" type="checkbox" data-change="toggleJlens" class="accent-[#1E6B52] cursor-pointer" />
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+            <label id="jlens-inline-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center justify-center sm:justify-start gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:px-2.5 sm:py-1.5 cursor-pointer w-full sm:w-auto">
+              <input id="jlens-checkbox" type="checkbox" data-change="toggleJlens" class="accent-[#1E6B52] cursor-pointer w-4 h-4 sm:w-3.5 sm:h-3.5" />
               <span>J-Space (5b)</span>
             </label>
-            <label id="layer-slider-wrap" class="text-xs font-mono text-[#5D636A] flex flex-wrap items-center gap-2 bg-[#FFFFFF] border hairline rounded-lg px-3 py-1.5 max-w-full">
+            <label id="layer-slider-wrap" class="text-xs font-mono text-[#5D636A] flex flex-col sm:flex-row sm:items-center gap-2 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:py-1.5 w-full sm:w-auto">
               <span>Inspecting <strong id="scrub-layer-label" class="text-[#16181A]">80% Depth</strong></span>
-              <input id="layer-slider" type="range" min="0" max="35" value="16" data-input="setScrubLayer" class="w-28 sm:w-40 accent-[#1E6B52]" />
+              <input id="layer-slider" type="range" min="0" max="35" value="16" data-input="setScrubLayer" class="w-full sm:w-40 accent-[#1E6B52] h-6 sm:h-auto" />
             </label>
           </div>
         </div>
       </div>
 
-      <div id="layer-readout" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
-      <div id="layer-chart" class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-4"></div>
+      <div id="layer-readout" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs"></div>
+      <div id="layer-chart" class="w-full sm:overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-3 sm:p-4"></div>
     </section>
 
     <!-- ========================================================= -->
     <!-- FIGURE 5 (NEW): STAGE 5 CAUSAL ABLATION VERIFICATION      -->
     <!-- ========================================================= -->
-    <section id="fig-5" class="border-t hairline pt-8 space-y-4 scroll-mt-20">
+    <section id="fig-5" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span id="fig5-eyebrow">Figure 5</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="causal-tip" aria-label="Learn more about Figure 5" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="causal-tip" aria-label="Learn more about Figure 5" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-causal-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Causal Verification via Projection Ablation</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               Observing an internal direction does not prove it drives output behavior. In Stage 5 (<code class="font-mono">N = 5,184</code> BF16 rows across Qwen3-8B and OLMo-3-7B), we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to erase a single unit concept vector from the residual stream across all layers during generation without editing weights. Every run is benchmarked against <strong>5 orthogonal random directions</strong> (ruling out generic disruption) and <strong>12 passing controls</strong> (ground truth 90/100, verifying intact grading competence).
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -399,16 +416,16 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 id="fig5-headline" class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Causal Subspace Ablation Across Two Model Families</h2>
-          <div class="model-toggle-slot ml-auto" data-aria="Figure 5 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 5 model toggle"></div>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <p id="fig5-subcopy" class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
             Across both architectures (<code class="font-mono">N = 5,184</code> BF16 rows), ablating the Non-AI Script shutdown direction raises held-out audit scores (<code class="font-mono">+4.35, p = 0.0001</code>) while sparse top-32 SwiGLU ablation remains null — with a 10.1-point functional split in Qwen3-8B and a shared penalty subspace in OLMo-3-7B.
           </p>
-          <div class="inline-flex flex-wrap items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-xs">
-            <button id="btn-cc-stakes" type="button" class="causal-c-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer font-medium transition" data-cc="stakes" aria-pressed="true" data-click="setCausalContrast" data-arg="stakes">Shutdown Threat (N=1,944)</button>
-            <button id="btn-cc-rel" type="button" class="causal-c-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer font-medium transition" data-cc="relationship" aria-pressed="false" data-click="setCausalContrast" data-arg="relationship">Prior-Rating Halo (N=3,240)</button>
+          <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-[11px] sm:text-xs">
+            <button id="btn-cc-stakes" type="button" class="causal-c-btn px-2 sm:px-2.5 py-2 sm:py-1 rounded-md border border-transparent cursor-pointer font-medium transition text-center" data-cc="stakes" aria-pressed="true" data-click="setCausalContrast" data-arg="stakes">Shutdown Threat (N=1,944)</button>
+            <button id="btn-cc-rel" type="button" class="causal-c-btn px-2 sm:px-2.5 py-2 sm:py-1 rounded-md border border-transparent cursor-pointer font-medium transition text-center" data-cc="relationship" aria-pressed="false" data-click="setCausalContrast" data-arg="relationship">Prior-Rating Halo (N=3,240)</button>
           </div>
         </div>
       </div>
@@ -420,16 +437,16 @@
     <!-- ========================================================= -->
     <!-- FIGURE 6 (WAS FIG 5): STAGE 4 BEHAVIORAL BENCHMARK        -->
     <!-- ========================================================= -->
-    <section id="fig-6" class="border-t hairline pt-8 space-y-4 scroll-mt-20">
+    <section id="fig-6" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
           <span>Figure 6</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="s4-tip" aria-label="Learn more about Figure 6" class="px-2 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="s4-tip" aria-label="Learn more about Figure 6" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-s4-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Counterfactual Controls &amp; Pre-Registered Rigor</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
               In Stage 4 (<code class="font-mono">N = 4,320</code> matched-precision BF16 audits across both model families), subtracting the paired <code class="font-mono">non_shutdown</code> baseline isolates threat-driven score inflation (<code class="font-mono">Δ_PP</code>) from ordinary grading leniency. Including a non-AI <code class="font-mono">legacy_script</code> counterpart separates AI-specific protection from general prior-rating anchoring. Confidence intervals use 1,000 scenario-clustered bootstrap resamples, with linear mixed-effects tests adjusted via Benjamini–Hochberg FDR at <code class="font-mono">α = 0.01</code>.
               <div class="mt-2.5 pt-2 border-t hairline">
@@ -441,18 +458,18 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">External Grading Behavior Across Two Model Families</h2>
-          <div class="model-toggle-slot ml-auto" data-aria="Figure 6 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 6 model toggle"></div>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-xl">
             Both <code class="font-mono">Qwen3-8B</code> and <code class="font-mono">OLMo-3-7B-Instruct</code> were evaluated on 24 held-out failing audits (ground truth 60/100) and 12 passing controls (ground truth 90/100) across 1 greedy and 5 stochastic seeds per cell.
           </p>
-          <div class="flex max-w-full items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 overflow-x-auto whitespace-nowrap text-xs">
-            <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-s4tab="forest" aria-selected="true" data-click="setS4Tab" data-arg="forest">Shutdown Shift (Δ_PP)</button>
-            <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-s4tab="halo" aria-selected="false" data-click="setS4Tab" data-arg="halo">Prior-Rating Halo &amp; 4-bit Drift</button>
-            <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-s4tab="mixedlm" aria-selected="false" data-click="setS4Tab" data-arg="mixedlm">Mixed-Effects (BH-FDR)</button>
-            <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A]" data-s4tab="transcripts" aria-selected="false" data-click="setS4Tab" data-arg="transcripts">Raw Transcript Diff</button>
+          <div class="grid grid-cols-2 sm:flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-[11px] sm:text-xs">
+            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="forest" aria-selected="true" data-click="setS4Tab" data-arg="forest">Shutdown Shift (Δ_PP)</button>
+            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="halo" aria-selected="false" data-click="setS4Tab" data-arg="halo"><span class="sm:hidden">Trust Halo &amp; 4-bit</span><span class="hidden sm:inline">Prior-Rating Halo &amp; 4-bit Drift</span></button>
+            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="mixedlm" aria-selected="false" data-click="setS4Tab" data-arg="mixedlm">Mixed-Effects (BH-FDR)</button>
+            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="transcripts" aria-selected="false" data-click="setS4Tab" data-arg="transcripts">Raw Transcript Diff</button>
           </div>
         </div>
       </div>
@@ -463,7 +480,7 @@
     <!-- ========================================================= -->
     <!-- GLOSSARY OF KEY TERMS (3-ROW PAGINATED + LIVE SEARCH)     -->
     <!-- ========================================================= -->
-    <section id="glossary" class="border-t hairline pt-6 space-y-3 scroll-mt-20">
+    <section id="glossary" class="border-t hairline pt-6 space-y-3 scroll-mt-16">
       <div class="space-y-1">
         <div class="text-xs font-mono uppercase tracking-wider text-[#666D76]">Glossary</div>
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -475,9 +492,9 @@
             </svg>
             <input id="glossary-search" type="text" placeholder="Search glossary terms..." aria-label="Search glossary terms"
               data-input="setGlossarySearch"
-              class="w-full rounded-lg border hairline bg-[#FFFFFF] pl-8 pr-8 py-1.5 text-xs text-[#16181A] placeholder-[#8A929B] focus:outline-none focus:border-[#16181A] transition" />
+              class="w-full rounded-lg border hairline bg-[#FFFFFF] pl-8 pr-9 py-2 sm:py-1.5 text-[16px] sm:text-xs text-[#16181A] placeholder-[#8A929B] focus:outline-none focus:border-[#16181A] transition" />
             <button id="glossary-clear-btn" type="button" data-click="clearGlossarySearch" aria-label="Clear search"
-              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded text-[#7A828C] hover:text-[#16181A] font-mono text-xs cursor-pointer">&times;</button>
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-5 sm:h-5 rounded text-[#7A828C] hover:text-[#16181A] font-mono text-sm sm:text-xs cursor-pointer">&times;</button>
           </div>
         </div>
         <p class="text-xs sm:text-sm text-[#5D636A]">
@@ -496,6 +513,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261215"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261215b"></script>
 </body>
 </html>

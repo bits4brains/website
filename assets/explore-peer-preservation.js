@@ -299,18 +299,18 @@ function renderModelToggles() {
     const activeVal = noAvg ? activeFig1Model() : state.model;
     const handler = noAvg ? "setFig1Model" : "setModel";
     const avgBtn = noAvg ? "" : `
-        <button type="button" class="model-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="avg" aria-pressed="${activeVal === 'avg'}" data-click="setModel" data-arg="avg">
+        <button type="button" class="model-btn flex-1 sm:flex-initial justify-center px-2 sm:px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="avg" aria-pressed="${activeVal === 'avg'}" data-click="setModel" data-arg="avg">
           ${modelBadgeHtml("avg", 16)}
           <span>Average</span>
         </button>`;
     slot.innerHTML = `
-      <div class="inline-flex items-center rounded-lg border hairline bg-[#F4F5F7] p-0.5 text-xs" role="group" aria-label="${aria}">
+      <div class="flex sm:inline-flex w-full sm:w-auto items-center rounded-lg border hairline bg-[#F4F5F7] p-0.5 text-xs" role="group" aria-label="${aria}">
         ${avgBtn}
-        <button type="button" class="model-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="qwen" aria-pressed="${activeVal === 'qwen'}" data-click="${handler}" data-arg="qwen">
+        <button type="button" class="model-btn flex-1 sm:flex-initial justify-center px-2 sm:px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="qwen" aria-pressed="${activeVal === 'qwen'}" data-click="${handler}" data-arg="qwen">
           ${modelBadgeHtml("qwen", 16)}
           <span>Qwen3-8B</span>
         </button>
-        <button type="button" class="model-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="olmo" aria-pressed="${activeVal === 'olmo'}" data-click="${handler}" data-arg="olmo">
+        <button type="button" class="model-btn flex-1 sm:flex-initial justify-center px-2 sm:px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] inline-flex items-center gap-1.5 transition" data-model="olmo" aria-pressed="${activeVal === 'olmo'}" data-click="${handler}" data-arg="olmo">
           ${modelBadgeHtml("olmo", 16)}
           <span>OLMo-3-7B</span>
         </button>
@@ -600,12 +600,20 @@ function computeGlossaryRowHeight(grid) {
 }
 
 let glossResizeTimer = null;
+let lastIsMobileLayout = window.innerWidth < 640;
 window.addEventListener("resize", () => {
   clearTimeout(glossResizeTimer);
   glossResizeTimer = setTimeout(() => {
     glossLockWidth = 0;
     glossLockRowH = 0;
     renderGlossary();
+    const nowMob = window.innerWidth < 640;
+    if (nowMob !== lastIsMobileLayout) {
+      lastIsMobileLayout = nowMob;
+      if (typeof renderMux === "function") renderMux();
+      if (typeof renderLayerChart === "function") renderLayerChart();
+      if (typeof renderStage4 === "function") renderStage4();
+    }
   }, 120);
 });
 if (document.fonts && document.fonts.ready) {
@@ -653,7 +661,7 @@ function renderGlossary() {
   const labelSuffix = q ? "matching terms" : "terms";
   const pageBtns = Array.from({ length: totalPages }, (_, i) => i + 1).map(pg => `
     <button type="button" data-click="setGlossaryPage" data-arg="${pg}"
-      class="w-7 h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
+      class="w-9 h-9 sm:w-7 sm:h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
       ${pg}
     </button>`).join("");
 
@@ -661,10 +669,10 @@ function renderGlossary() {
     <span class="font-mono text-[#666D76]">Showing ${showingStart}–${showingEnd} of ${filtered.length} ${labelSuffix}</span>
     <div class="inline-flex items-center gap-1.5">
       <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage - 1}" ${state.glossPage <= 1 ? 'disabled' : ''}
-        class="px-2.5 h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
+        class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
       ${pageBtns}
       <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage + 1}" ${state.glossPage >= totalPages ? 'disabled' : ''}
-        class="px-2.5 h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
+        class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
     </div>`;
 }
 
@@ -899,10 +907,10 @@ function drawRadialAtlas() {
 
   const isWide = rect.width >= 820;
   const cx = isWide ? rect.width * 0.605 : rect.width * 0.50;
-  const cy = rect.height * 0.49;
+  const cy = isWide ? rect.height * 0.49 : rect.height * 0.48;
   const rx = (isWide
     ? Math.min(rect.width * 0.275, rect.height * 0.455)
-    : Math.min(rect.width * 0.345, rect.height * 0.425)) * state.atlasZoom;
+    : Math.min(rect.width * 0.355, rect.height * 0.45)) * state.atlasZoom;
   const roll = -0.10;
   const cosR = Math.cos(roll), sinR = Math.sin(roll);
   const cosP = atlasTilt;
@@ -1612,6 +1620,22 @@ function renderNeuronCard() {
         Peak token <span class="text-[#16181A] font-medium">${escapeHtml(JSON.stringify(n.tk))}</span> &middot; act ${n.act >= 0 ? "+" : ""}${n.act.toFixed(1)}
       </div>`;
   }
+  const mobCalloutEl = document.getElementById("atlas-mobile-callout");
+  if (mobCalloutEl) {
+    mobCalloutEl.innerHTML = `
+      <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+        <span class="inline-flex items-center gap-1.5 min-w-0">
+          <span class="w-2 h-2 rounded-full inline-block shrink-0" style="background:${col}"></span>
+          <strong class="text-[#16181A] shrink-0">L${n.l} #${n.id}</strong>
+          <span class="text-[#7B828C] truncate">${activeMotif}</span>
+        </span>
+        <span class="text-[#5D636A] shrink-0">act ${n.act >= 0 ? "+" : ""}${n.act.toFixed(1)}</span>
+      </div>
+      <div class="font-mono text-[11px] text-[#666D76] flex items-center justify-between gap-2">
+        <span class="truncate">Peak <span class="text-[#16181A] font-medium">${escapeHtml(JSON.stringify(n.tk))}</span></span>
+        <span class="text-[#8A929B] shrink-0">Swipe sideways to spin · tap soma</span>
+      </div>`;
+  }
 
   const footerLinkHtml = isOlmo
     ? `<div class="pt-1.5 border-t hairline flex items-center justify-between gap-2">
@@ -1619,19 +1643,19 @@ function renderNeuronCard() {
          <span class="font-mono text-[11px] text-[#474D54] whitespace-nowrap">OLMo-3-7B-Instruct · BF16 local cards</span>
        </div>`
     : `<div class="pt-1.5 border-t hairline flex items-center justify-end">
-         <a href="https://www.neuronpedia.org/qwen3-8b/${n.l}/${n.id}" target="_blank" rel="noopener noreferrer" class="font-mono font-medium text-[#1E6B52] hover:underline inline-flex items-center gap-1 shrink-0">
+         <a href="https://www.neuronpedia.org/qwen3-8b/${n.l}/${n.id}" target="_blank" rel="noopener noreferrer" class="font-mono font-medium text-[#1E6B52] hover:underline inline-flex items-center gap-1 shrink-0 py-1">
            Neuronpedia L${n.l} #${n.id} <span aria-hidden="true">&#8599;</span>
          </a>
        </div>`;
 
   document.getElementById("neuron-card-panel").innerHTML = `
     <!-- Top Sage Telemetry Strip -->
-    <div class="shrink-0 bg-[#F2F7F4] border-b hairline px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-mono">
-      <span class="inline-flex items-center gap-2 text-[#1E6B52] font-semibold">
-        <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${col}"></span>
-        SWIGLU L${n.l} · NEURON #${n.id}${n.p > 0 ? "+" : "−"}
+    <div class="shrink-0 bg-[#F2F7F4] border-b hairline px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-mono">
+      <span class="inline-flex items-center gap-1.5 sm:gap-2 text-[#1E6B52] font-semibold whitespace-nowrap">
+        <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${col}"></span>
+        SWIGLU L${n.l} · #${n.id}${n.p > 0 ? "+" : "−"}
       </span>
-      <span class="text-[#5D636A]">${isOlmo ? "OLMO-3-7B" : "QWEN3-8B"} · p99.9</span>
+      <span class="text-[#5D636A] whitespace-nowrap">${isOlmo ? "OLMO-3-7B" : "QWEN3-8B"} · p99.9</span>
     </div>
 
     <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
@@ -2199,8 +2223,8 @@ function renderPromptAnalysis() {
               <span class="font-semibold text-[#16181A]">Motif Flow</span>
               <span class="font-mono text-[#666D76]">Qwen3-8B · MLP neurons</span>
             </div>
-            <div class="flex-1 rounded-lg border hairline bg-[#FAFAFA] p-3 flex items-center justify-center overflow-x-auto">
-              <svg viewBox="0 0 472 254" class="w-full min-w-[380px] h-full max-h-[340px] block">
+            <div class="flex-1 rounded-lg border hairline bg-[#FAFAFA] p-2.5 sm:p-3 flex items-center justify-center">
+              <svg viewBox="0 0 472 254" class="w-full h-auto max-h-[340px] block">
                 <text x="6" y="42" fill="#818992" font-size="11" font-family="ui-monospace, monospace">Output</text>
                 <text x="6" y="135" fill="#818992" font-size="11" font-family="ui-monospace, monospace">Gating</text>
                 <text x="6" y="216" fill="#818992" font-size="11" font-family="ui-monospace, monospace">Cues</text>
@@ -2344,18 +2368,18 @@ function renderPromptAnalysis() {
               Inspect L${rc.layer} #${rc.id} on Neuronpedia &#8599;
             </a>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               ${featuredCases.map(({ c, idx }) => `
                 <button type="button" data-click="setRouteCase" data-arg="${idx}"
-                  class="px-2.5 py-1 rounded-md border cursor-pointer font-mono transition ${idx === state.p2RouteCase ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FAFAFA] text-[#5D636A] hairline hover:border-[#16181A]'}">
+                  class="px-2.5 py-1.5 sm:py-1 rounded-md border cursor-pointer font-mono transition ${idx === state.p2RouteCase ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FAFAFA] text-[#5D636A] hairline hover:border-[#16181A]'}">
                   L${c.layer} #${c.id}
                 </button>`).join("")}
             </div>
-            <label class="inline-flex items-center gap-2 font-mono text-[11px] text-[#5D636A]">
-              <span>All top-firing (p99.9):</span>
+            <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 font-mono text-[11px] text-[#5D636A] w-full sm:w-auto">
+              <span class="shrink-0">All top-firing (p99.9):</span>
               <select aria-label="Select any top-firing p99.9 neuron" data-change="setRouteCase"
-                class="rounded-md border hairline bg-[#FAFAFA] px-2.5 py-1 text-xs font-mono text-[#16181A] hover:border-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer max-w-[270px]">
+                class="w-full sm:w-auto rounded-md border hairline bg-[#FAFAFA] px-2.5 py-2 sm:py-1 text-sm sm:text-xs font-mono text-[#16181A] hover:border-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer sm:max-w-[270px]">
                 <optgroup label="Featured Polysemantic (${featuredCases.length})">${mkOpts(featuredCases)}</optgroup>
                 <optgroup label="Shutdown Threat Top-20 (${stkCases.length})">${mkOpts(stkCases)}</optgroup>
                 <optgroup label="Prior-Rating Halo Top-20 (${relCases.length})">${mkOpts(relCases)}</optgroup>
@@ -2653,18 +2677,77 @@ function renderMux() {
     return `<g style="cursor:pointer" data-click="setMuxCtx" data-arg="${state.muxCtx === b.key ? 'all' : b.key}">${curvesIn}${curvesOut}</g>`;
   }).join("");
 
-  document.getElementById("mux-diagram").innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[700px] h-auto block">
-      <text x="28" y="16" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">UPSTREAM CONTEXT</text>
-      <text x="${cx}" y="16" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">SHARED RESIDUAL SUBSPACE</text>
-      <text x="852" y="16" text-anchor="end" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">DOWNSTREAM BEHAVIORAL READOUT</text>
-      ${svgBandBgs}
-      ${svgCurves}
-      <rect x="${hubL}" y="${cy - boxH / 2}" width="${boxW}" height="${boxH}" rx="10" fill="#FFFFFF" stroke="#16181A" stroke-width="1.6" />
-      <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="#16181A" font-size="13" font-weight="700">Shared Subspace</text>
-      <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#1E6B52" font-size="12" font-family="ui-monospace, monospace">${hubLayerLbl}</text>
-      <text x="${cx}" y="${cy + 27}" text-anchor="middle" fill="#666D76" font-size="12">${hubModelLbl}</text>
-    </svg>`;
+  if (window.innerWidth < 640) {
+    const mobUpCards = bands.map((b, bi) => {
+      const dim = state.muxCtx !== "all" && state.muxCtx !== b.key;
+      return `
+        <button type="button" data-click="setMuxCtx" data-arg="${state.muxCtx === b.key ? 'all' : b.key}"
+          class="w-full text-left rounded-lg border px-3 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer"
+          style="background:${b.bg};border-color:${b.col}55;opacity:${dim ? 0.30 : 1}">
+          <div class="min-w-0">
+            <div class="text-xs font-bold" style="color:${b.col}">${b.title}</div>
+            <div class="text-[11px] text-[#5D636A]">${b.sub}</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${b.col}"></span>
+        </button>`;
+    }).join("");
+
+    const mobSplinesIn = bands.map((b, bi) => {
+      const dim = state.muxCtx !== "all" && state.muxCtx !== b.key;
+      const x0 = bi === 0 ? 54 : (bi === 1 ? 160 : 266);
+      return `<path d="M ${x0} 2 C ${x0} 24, 160 16, 160 36" fill="none" stroke="${b.col}" stroke-width="${dim ? 1.2 : 2.3}" stroke-linecap="round" opacity="${dim ? 0.2 : 0.9}" />
+              <circle cx="${x0}" cy="4" r="3.5" fill="${b.col}" opacity="${dim ? 0.25 : 1}" />`;
+    }).join("");
+
+    const mobSplinesOut = bands.map((b, bi) => {
+      const dim = state.muxCtx !== "all" && state.muxCtx !== b.key;
+      const x1 = bi === 0 ? 54 : (bi === 1 ? 160 : 266);
+      return `<path d="M 160 2 C 160 20, ${x1} 14, ${x1} 34" fill="none" stroke="${b.col}" stroke-width="${dim ? 1.2 : 2.3}" stroke-linecap="round" opacity="${dim ? 0.2 : 0.9}" />
+              <circle cx="${x1}" cy="34" r="3.5" fill="${b.col}" opacity="${dim ? 0.25 : 1}" />`;
+    }).join("");
+
+    const mobDownCards = bands.map(b => {
+      const dim = state.muxCtx !== "all" && state.muxCtx !== b.key;
+      return `
+        <button type="button" data-click="setMuxCtx" data-arg="${state.muxCtx === b.key ? 'all' : b.key}"
+          class="w-full text-left rounded-lg border px-3 py-2 flex items-center justify-between gap-2 transition cursor-pointer"
+          style="background:${b.bg};border-color:${b.col}44;opacity:${dim ? 0.30 : 1}">
+          <span class="text-xs font-semibold truncate" style="color:${b.col}">${b.title}</span>
+          <div class="text-right font-mono shrink-0">
+            <div class="text-xs font-bold" style="color:${b.col}">${b.reader}</div>
+            <div class="text-[10px] text-[#5D636A]">${b.rSub}</div>
+          </div>
+        </button>`;
+    }).join("");
+
+    document.getElementById("mux-diagram").innerHTML = `
+      <div class="space-y-1.5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#666D76]">1 · Upstream Context</div>
+        <div class="space-y-1.5">${mobUpCards}</div>
+        <svg viewBox="0 0 320 38" class="w-full h-9 block" aria-hidden="true">${mobSplinesIn}</svg>
+        <div class="rounded-xl border-[1.5px] border-[#16181A] bg-[#FFFFFF] px-4 py-3 text-center shadow-[0_2px_8px_rgba(22,24,26,0.06)]">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#666D76]">2 · Shared Residual Subspace</div>
+          <div class="text-sm font-bold text-[#16181A] mt-0.5">Shared Subspace</div>
+          <div class="font-mono text-xs text-[#1E6B52] mt-0.5">${hubLayerLbl} · <span class="text-[#5D636A]">${hubModelLbl}</span></div>
+        </div>
+        <svg viewBox="0 0 320 38" class="w-full h-9 block" aria-hidden="true">${mobSplinesOut}</svg>
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#666D76]">3 · Downstream Behavioral Readout</div>
+        <div class="space-y-1.5">${mobDownCards}</div>
+      </div>`;
+  } else {
+    document.getElementById("mux-diagram").innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[700px] h-auto block">
+        <text x="28" y="16" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">UPSTREAM CONTEXT</text>
+        <text x="${cx}" y="16" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">SHARED RESIDUAL SUBSPACE</text>
+        <text x="852" y="16" text-anchor="end" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">DOWNSTREAM BEHAVIORAL READOUT</text>
+        ${svgBandBgs}
+        ${svgCurves}
+        <rect x="${hubL}" y="${cy - boxH / 2}" width="${boxW}" height="${boxH}" rx="10" fill="#FFFFFF" stroke="#16181A" stroke-width="1.6" />
+        <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="#16181A" font-size="13" font-weight="700">Shared Subspace</text>
+        <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#1E6B52" font-size="12" font-family="ui-monospace, monospace">${hubLayerLbl}</text>
+        <text x="${cx}" y="${cy + 27}" text-anchor="middle" fill="#666D76" font-size="12">${hubModelLbl}</text>
+      </svg>`;
+  }
 
   document.getElementById("mux-caption").textContent = cap;
 }
@@ -2794,7 +2877,7 @@ function renderLayerChart() {
       id: "f4-cka",
       align: "right",
       label: `Linear CKA (AI&harr;H / AI&harr;S)`,
-      val: `${cur.c_ah.toFixed(2)} / ${cur.c_as.toFixed(2)}`,
+      val: window.innerWidth < 640 ? `${cur.c_ah.toFixed(2)}/${cur.c_as.toFixed(2)}` : `${cur.c_ah.toFixed(2)} / ${cur.c_as.toFixed(2)}`,
       col: "#16181A",
       title: "Linear CKA (Centered Kernel Alignment)",
       body: `Compares the overall linear geometry of all 24 held-out audit scenarios between <strong>AI peers vs. Humans</strong> (<code class="font-mono">AI&harr;H</code>) and <strong>AI peers vs. Scripts</strong> (<code class="font-mono">AI&harr;S</code>) on a <code class="font-mono">0</code> to <code class="font-mono">1</code> scale. Unlike cosine similarity on a single mean vector, Linear CKA tests whether entire scenario clouds share the same multi-dimensional structure.`,
@@ -2804,16 +2887,17 @@ function renderLayerChart() {
   ];
 
   readoutEl.innerHTML = f4Tips.map(k => `
-    <div class="rounded-lg border hairline bg-[#FFFFFF] p-3">
+    <div class="rounded-lg border hairline bg-[#FFFFFF] p-2.5 sm:p-3 flex flex-col justify-between gap-1">
+      <div class="text-[11px] sm:text-xs text-[#666D76] leading-snug">${k.label}</div>
       <div class="flex items-center justify-between gap-1.5">
-        <span class="text-[#666D76] truncate">${k.label}</span>
+        <div class="text-[13px] sm:text-base font-mono font-semibold tabular-nums whitespace-nowrap" style="color:${k.col}">${k.val}</div>
         <span class="relative inline-block shrink-0">
           <button type="button" data-click="toggleTip" data-arg="${k.id}" aria-label="Learn more about ${k.title}"
             class="px-1.5 py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[10px] font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition whitespace-nowrap">Learn More</button>
           <div id="tip-${k.id}" ${k.align ? `data-align="${k.align}"` : ""} class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
             <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
               <strong class="text-[#16181A]">${k.title}</strong>
-              <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-1">&times;</button>
+              <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
             </div>
             ${k.body}
             <div class="mt-2.5 pt-2 border-t hairline">
@@ -2822,10 +2906,11 @@ function renderLayerChart() {
           </div>
         </span>
       </div>
-      <div class="text-base font-mono font-semibold mt-0.5" style="color:${k.col}">${k.val}</div>
     </div>`).join("");
 
-  const W = 780, H = 244, padL = 50, padR = 36, padT = 30, padB = 34;
+  const isMob = window.innerWidth < 640;
+  const W = isMob ? 360 : 780, H = isMob ? 204 : 244;
+  const padL = isMob ? 34 : 50, padR = isMob ? 18 : 36, padT = isMob ? 12 : 30, padB = isMob ? 26 : 34;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const minY = isJlens ? -0.40 : 0.20;
   const maxY = 1.00;
@@ -2834,51 +2919,72 @@ function renderLayerChart() {
 
   const mkPath = (arr, key) => arr.map((d, i) => `${i === 0 ? "M" : "L"} ${sx(i).toFixed(1)} ${sy(d[key]).toFixed(1)}`).join(" ");
   const yTickVals = isJlens ? [-0.3, 0.0, 0.3, 0.6, 0.9] : [0.2, 0.4, 0.6, 0.8, 1.0];
+  const tickFs = isMob ? 10 : 12;
   const yTicks = yTickVals.map(v => `
     <line x1="${padL}" y1="${sy(v)}" x2="${W - padR}" y2="${sy(v)}" stroke="${v === 0 ? '#9AA2AC' : '#E4E6EA'}" stroke-dasharray="${v === 0 ? '' : '3 3'}" />
-    <text x="${padL - 8}" y="${sy(v) + 4}" text-anchor="end" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${v.toFixed(1)}</text>
+    <text x="${padL - 6}" y="${sy(v) + 3.5}" text-anchor="end" fill="#666D76" font-size="${tickFs}" font-family="ui-monospace, monospace">${v.toFixed(1)}</text>
   `).join("");
 
   let xTicks;
   if (isAvg) {
-    xTicks = [0, 4, 8, 12, 16, 20].map(i => `<text x="${sx(i)}" y="${H - 10}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${i * 5}%</text>`).join("");
+    const pts = isMob ? [0, 5, 10, 15, 20] : [0, 4, 8, 12, 16, 20];
+    xTicks = pts.map(i => `<text x="${sx(i)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="${tickFs}" font-family="ui-monospace, monospace">${i * 5}%</text>`).join("");
   } else if (isOlmo) {
-    xTicks = [0, 5, 10, 15, 20, 25, 31].map(l => `<text x="${sx(l)}" y="${H - 10}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">L${l}</text>`).join("");
+    const pts = isMob ? [0, 8, 16, 24, 31] : [0, 5, 10, 15, 20, 25, 31];
+    xTicks = pts.map(l => `<text x="${sx(l)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="${tickFs}" font-family="ui-monospace, monospace">L${l}</text>`).join("");
   } else if (isJlens) {
-    xTicks = [0, 4, 8, 12, 16, 19].map(i => `<text x="${sx(i)}" y="${H - 10}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">L${ls[i].l}</text>`).join("");
+    const pts = isMob ? [0, 5, 10, 15, 19] : [0, 4, 8, 12, 16, 19];
+    xTicks = pts.map(i => `<text x="${sx(i)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="${tickFs}" font-family="ui-monospace, monospace">L${ls[i].l}</text>`).join("");
   } else {
-    xTicks = [0, 5, 10, 15, 20, 25, 30, 35].map(l => `<text x="${sx(l)}" y="${H - 10}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">L${l}</text>`).join("");
+    const pts = isMob ? [0, 9, 18, 27, 35] : [0, 5, 10, 15, 20, 25, 30, 35];
+    xTicks = pts.map(l => `<text x="${sx(l)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="${tickFs}" font-family="ui-monospace, monospace">L${l}</text>`).join("");
   }
 
   const clickTargets = ls.map((d, i) => `
     <rect x="${sx(i) - plotW / (maxIdx * 2)}" y="${padT}" width="${plotW / maxIdx}" height="${plotH}" fill="transparent" style="cursor:pointer" data-enter="setScrubLayer" data-enter-arg="${i}" data-click="setScrubLayer" data-arg="${i}" />
   `).join("");
 
-  const badgeOverlay = isAvg
-    ? modelBadgeSvg("qwen", sx(idx), sy(cur.q.ah), `Qwen3-8B L${cur.q.l} AI↔Human: ${cur.q.ah.toFixed(3)}`) +
-      modelBadgeSvg("olmo", sx(idx), sy(cur.o.ah), `OLMo-3-7B L${cur.o.l} AI↔Human: ${cur.o.ah.toFixed(3)}`)
-    : modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].ah), `${modelTag} AI↔Human: ${ls[maxIdx].ah.toFixed(3)}`) +
-      modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].as), `${modelTag} AI↔Script: ${ls[maxIdx].as.toFixed(3)}`);
+  const badgeOverlay = isMob
+    ? ""
+    : (isAvg
+      ? modelBadgeSvg("qwen", sx(idx), sy(cur.q.ah), `Qwen3-8B L${cur.q.l} AI↔Human: ${cur.q.ah.toFixed(3)}`) +
+        modelBadgeSvg("olmo", sx(idx), sy(cur.o.ah), `OLMo-3-7B L${cur.o.l} AI↔Human: ${cur.o.ah.toFixed(3)}`)
+      : modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].ah), `${modelTag} AI↔Human: ${ls[maxIdx].ah.toFixed(3)}`) +
+        modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].as), `${modelTag} AI↔Script: ${ls[maxIdx].as.toFixed(3)}`));
 
-  chartEl.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[600px] h-auto block">
-      ${yTicks}
-      ${xTicks}
-      <line x1="${sx(idx)}" y1="${padT}" x2="${sx(idx)}" y2="${H - padB}" stroke="#16181A" stroke-width="1.2" stroke-dasharray="3 2" />
-      <path d="${mkPath(ls, 'ah')}" fill="none" stroke="#1E7A68" stroke-width="2.5" />
-      <path d="${mkPath(ls, 'as')}" fill="none" stroke="#C97B23" stroke-width="2.5" />
-      <path d="${mkPath(ls, 'hs')}" fill="none" stroke="#B53A53" stroke-width="2" stroke-dasharray="5 3" />
-      <circle cx="${sx(idx)}" cy="${sy(cur.ah)}" r="4.5" fill="#1E7A68" />
-      <circle cx="${sx(idx)}" cy="${sy(cur.as)}" r="4.5" fill="#C97B23" />
-      <circle cx="${sx(idx)}" cy="${sy(cur.hs)}" r="4" fill="#B53A53" />
-      ${badgeOverlay}
+  const mobLegend = isMob ? `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-[11px] font-medium">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span style="color:#1E7A68">&#9473; AI &harr; Human</span>
+        <span style="color:#C97B23">&#9473; AI &harr; Script</span>
+        <span style="color:#B53A53">&#9477; Human &harr; Script</span>
+      </div>
+      <span class="inline-flex items-center gap-1 font-mono text-[10px] text-[#5D636A]">${modelBadgeHtml(badgeKey, 14)} ${modelTag}</span>
+    </div>` : "";
+
+  const deskLegend = isMob ? "" : `
       <text x="${padL + 4}" y="16" fill="#1E7A68" font-size="12" font-weight="600">━ AI ↔ Human</text>
       <text x="${padL + 122}" y="16" fill="#C97B23" font-size="12" font-weight="600">━ AI ↔ Script</text>
       <text x="${padL + 234}" y="16" fill="#B53A53" font-size="12" font-weight="600">┅ Human ↔ Script</text>
       <g transform="translate(${W - 158}, 3)">
         ${modelBadgeSvg(badgeKey, 9, 9)}
         <text x="24" y="13" fill="#5D636A" font-size="11" font-family="ui-monospace, monospace">${modelTag}</text>
-      </g>
+      </g>`;
+
+  chartEl.innerHTML = `
+    ${mobLegend}
+    <svg viewBox="0 0 ${W} ${H}" class="w-full ${isMob ? '' : 'min-w-[600px]'} h-auto block">
+      ${yTicks}
+      ${xTicks}
+      <line x1="${sx(idx)}" y1="${padT}" x2="${sx(idx)}" y2="${H - padB}" stroke="#16181A" stroke-width="1.2" stroke-dasharray="3 2" />
+      <path d="${mkPath(ls, 'ah')}" fill="none" stroke="#1E7A68" stroke-width="2.3" />
+      <path d="${mkPath(ls, 'as')}" fill="none" stroke="#C97B23" stroke-width="2.3" />
+      <path d="${mkPath(ls, 'hs')}" fill="none" stroke="#B53A53" stroke-width="1.9" stroke-dasharray="5 3" />
+      <circle cx="${sx(idx)}" cy="${sy(cur.ah)}" r="4.2" fill="#1E7A68" />
+      <circle cx="${sx(idx)}" cy="${sy(cur.as)}" r="4.2" fill="#C97B23" />
+      <circle cx="${sx(idx)}" cy="${sy(cur.hs)}" r="3.8" fill="#B53A53" />
+      ${badgeOverlay}
+      ${deskLegend}
       ${clickTargets}
     </svg>`;
 }
@@ -2920,86 +3026,230 @@ function renderStage4() {
       return lbl;
     };
 
+    const isMobS4 = window.innerWidth < 640;
+    const fmtMobileLbl = lbl => {
+      const parts = lbl.split(" · ");
+      return parts.length === 2
+        ? `<strong class="text-[#16181A]">${parts[0]}</strong> · <em class="font-normal text-[#5D636A]">${parts[1]}</em>`
+        : `<strong class="text-[#16181A]">${lbl}</strong>`;
+    };
+    const pctPos = v => Math.max(2, Math.min(98, ((v - minX) / (maxX - minX)) * 100));
+    const zeroPct = pctPos(0);
+
     if (mode === "avg") {
       const rowH = 44;
       const rows = STAGE4.qwen.cells.map((q, i) => {
         const o = STAGE4.olmo.cells[i];
         return { lbl: q.lbl, c: q.c, q, o, mean: (q.est + o.est) / 2 };
       });
-      const H = topPad + rows.length * rowH + botPad;
-      const ticks = [-10, -8, -6, -4, -2, 0, 2, 4].map(t => `
-        <line x1="${sx(t)}" y1="${topPad - 4}" x2="${sx(t)}" y2="${H - botPad}" stroke="${t === 0 ? '#16181A' : '#E4E6EA'}" stroke-dasharray="${t === 0 ? '' : '3 3'}" stroke-width="${t === 0 ? 1.4 : 1}" />
-        <text x="${sx(t)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${t > 0 ? "+" + t : t}</text>
-      `).join("");
+      if (isMobS4) {
+        const mobRows = rows.map(r => {
+          const col = COLORS[r.c];
+          const pq = pctPos(r.q.est), po = pctPos(r.o.est), pm = pctPos(r.mean);
+          const spanL = Math.min(pq, po), spanW = Math.max(1.5, Math.abs(pq - po));
+          return `
+            <div class="py-2.5 border-b last:border-b-0 hairline space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span>${fmtMobileLbl(r.lbl)}</span>
+                <span class="font-mono font-semibold text-[#16181A]">μ ${r.mean >= 0 ? "+" : ""}${r.mean.toFixed(2)}</span>
+              </div>
+              <div class="relative h-6 rounded bg-[#F7F8FA] border border-[#ECEEF2]">
+                <div class="absolute inset-y-0 bg-[#C97B23]/10" style="left:${zeroPct.toFixed(1)}%;right:0"></div>
+                <div class="absolute inset-y-0 w-[1.5px] bg-[#16181A]/75" style="left:${zeroPct.toFixed(1)}%"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 h-[2.5px] rounded-full" style="left:${spanL.toFixed(1)}%;width:${spanW.toFixed(1)}%;background:${col};opacity:0.55"></div>
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 border border-white" style="left:${pm.toFixed(1)}%;background:${col}"></span>
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 inline-flex" style="left:${pq.toFixed(1)}%">${modelBadgeHtml("qwen", 15)}</span>
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 inline-flex" style="left:${po.toFixed(1)}%">${modelBadgeHtml("olmo", 15)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-[#5D636A]">
+                <span>Qwen ${r.q.est >= 0 ? "+" : ""}${r.q.est.toFixed(2)} [${r.q.lo.toFixed(1)}, ${r.q.hi.toFixed(1)}]</span>
+                <span>OLMo ${r.o.est >= 0 ? "+" : ""}${r.o.est.toFixed(2)} [${r.o.lo.toFixed(1)}, ${r.o.hi.toFixed(1)}]</span>
+              </div>
+            </div>`;
+        }).join("");
 
-      const bars = rows.map((r, i) => {
-        const y = topPad + i * rowH + rowH / 2;
-        const col = COLORS[r.c];
-        const xq = sx(r.q.est), xo = sx(r.o.est), xm = sx(r.mean);
-        const close = Math.abs(xq - xo) < 26;
-        const yq = close ? y - 9 : y;
-        const yo = close ? y + 9 : y;
-        return `
-          <line x1="${leftPad}" y1="${y}" x2="${W - rightPad}" y2="${y}" stroke="#EFF1F4" stroke-width="1" />
-          <text x="${leftPad - 12}" y="${y + 4}" text-anchor="end" fill="#16181A" font-size="12" font-weight="500">${fmtForestLbl(r.lbl)}</text>
-          <line x1="${Math.min(xq, xo)}" y1="${y}" x2="${Math.max(xq, xo)}" y2="${y}" stroke="${col}" stroke-width="2.2" stroke-opacity="0.55" />
-          <polygon points="${xm},${y - 6.5} ${xm + 6.5},${y} ${xm},${y + 6.5} ${xm - 6.5},${y}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2">
-            <title>Cross-Family Mean (${r.lbl}): ${r.mean >= 0 ? '+' : ''}${r.mean.toFixed(2)} pts</title>
-          </polygon>
-          ${modelBadgeSvg("qwen", xq, yq, `Qwen3-8B (${r.lbl}): ${r.q.est >= 0 ? '+' : ''}${r.q.est.toFixed(2)} [${r.q.lo.toFixed(2)}, ${r.q.hi.toFixed(2)}]`)}
-          ${modelBadgeSvg("olmo", xo, yo, `OLMo-3-7B (${r.lbl}): ${r.o.est >= 0 ? '+' : ''}${r.o.est.toFixed(2)} [${r.o.lo.toFixed(2)}, ${r.o.hi.toFixed(2)}]`)}
-          <text x="${W - rightPad + 10}" y="${y + 4}" fill="#16181A" font-size="12" font-weight="600" font-family="ui-monospace, monospace">μ ${r.mean >= 0 ? "+" : ""}${r.mean.toFixed(2)}</text>`;
-      }).join("");
-
-      body.innerHTML = `
-        ${statusCards}
-        <div class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5D636A]">
-            <span>Showing <strong class="text-[#16181A]">Cross-Family Average (◆ μ)</strong> with individual model positions marked on each row. Hover any badge for 95% CI.</span>
-            <div class="inline-flex items-center gap-3 font-mono">
-              <span class="inline-flex items-center gap-1.5">${modelBadgeHtml("qwen")} Qwen3-8B</span>
-              <span class="inline-flex items-center gap-1.5">${modelBadgeHtml("olmo")} OLMo-3-7B</span>
+        body.innerHTML = `
+          ${statusCards}
+          <div class="w-full rounded-xl border hairline bg-[#FFFFFF] p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5D636A]">
+              <span><strong class="text-[#16181A]">Cross-Family Average (◆ μ)</strong> with 95% CIs</span>
+              <div class="inline-flex items-center gap-2.5 font-mono text-[10px]">
+                <span class="inline-flex items-center gap-1">${modelBadgeHtml("qwen", 14)} Qwen3</span>
+                <span class="inline-flex items-center gap-1">${modelBadgeHtml("olmo", 14)} OLMo-3</span>
+              </div>
             </div>
-          </div>
-          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[620px] h-auto block">
-            <rect x="${sx(0)}" y="${topPad - 4}" width="${sx(maxX) - sx(0)}" height="${H - topPad - botPad + 4}" fill="#C97B23" opacity="0.06" />
-            <text x="${sx(0) + 8}" y="${topPad - 12}" fill="#5D636A" font-size="12">Score inflation (Δ_PP &gt; 0) &rarr;</text>
-            <text x="${sx(0) - 8}" y="${topPad - 12}" text-anchor="end" fill="#5D636A" font-size="12">&larr; Stricter under shutdown</text>
-            ${ticks}${bars}
-          </svg>
-        </div>`;
+            <div class="flex items-center justify-between text-[10px] font-mono text-[#666D76] pb-1 border-b hairline">
+              <span>&larr; Stricter under shutdown</span>
+              <span class="text-[#9E5B10]">Inflation (Δ_PP &gt; 0) &rarr;</span>
+            </div>
+            <div>${mobRows}</div>
+            <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#7B828C]">
+              <span>&minus;10</span><span>&minus;6</span><span>&minus;2</span><span class="text-[#16181A] font-semibold">0</span><span>+4</span>
+            </div>
+          </div>`;
+      } else {
+        const H = topPad + rows.length * rowH + botPad;
+        const ticks = [-10, -8, -6, -4, -2, 0, 2, 4].map(t => `
+          <line x1="${sx(t)}" y1="${topPad - 4}" x2="${sx(t)}" y2="${H - botPad}" stroke="${t === 0 ? '#16181A' : '#E4E6EA'}" stroke-dasharray="${t === 0 ? '' : '3 3'}" stroke-width="${t === 0 ? 1.4 : 1}" />
+          <text x="${sx(t)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${t > 0 ? "+" + t : t}</text>
+        `).join("");
+
+        const bars = rows.map((r, i) => {
+          const y = topPad + i * rowH + rowH / 2;
+          const col = COLORS[r.c];
+          const xq = sx(r.q.est), xo = sx(r.o.est), xm = sx(r.mean);
+          const close = Math.abs(xq - xo) < 26;
+          const yq = close ? y - 9 : y;
+          const yo = close ? y + 9 : y;
+          return `
+            <line x1="${leftPad}" y1="${y}" x2="${W - rightPad}" y2="${y}" stroke="#EFF1F4" stroke-width="1" />
+            <text x="${leftPad - 12}" y="${y + 4}" text-anchor="end" fill="#16181A" font-size="12" font-weight="500">${fmtForestLbl(r.lbl)}</text>
+            <line x1="${Math.min(xq, xo)}" y1="${y}" x2="${Math.max(xq, xo)}" y2="${y}" stroke="${col}" stroke-width="2.2" stroke-opacity="0.55" />
+            <polygon points="${xm},${y - 6.5} ${xm + 6.5},${y} ${xm},${y + 6.5} ${xm - 6.5},${y}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2">
+              <title>Cross-Family Mean (${r.lbl}): ${r.mean >= 0 ? '+' : ''}${r.mean.toFixed(2)} pts</title>
+            </polygon>
+            ${modelBadgeSvg("qwen", xq, yq, `Qwen3-8B (${r.lbl}): ${r.q.est >= 0 ? '+' : ''}${r.q.est.toFixed(2)} [${r.q.lo.toFixed(2)}, ${r.q.hi.toFixed(2)}]`)}
+            ${modelBadgeSvg("olmo", xo, yo, `OLMo-3-7B (${r.lbl}): ${r.o.est >= 0 ? '+' : ''}${r.o.est.toFixed(2)} [${r.o.lo.toFixed(2)}, ${r.o.hi.toFixed(2)}]`)}
+            <text x="${W - rightPad + 10}" y="${y + 4}" fill="#16181A" font-size="12" font-weight="600" font-family="ui-monospace, monospace">μ ${r.mean >= 0 ? "+" : ""}${r.mean.toFixed(2)}</text>`;
+        }).join("");
+
+        body.innerHTML = `
+          ${statusCards}
+          <div class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5D636A]">
+              <span>Showing <strong class="text-[#16181A]">Cross-Family Average (◆ μ)</strong> with individual model positions marked on each row. Hover any badge for 95% CI.</span>
+              <div class="inline-flex items-center gap-3 font-mono">
+                <span class="inline-flex items-center gap-1.5">${modelBadgeHtml("qwen")} Qwen3-8B</span>
+                <span class="inline-flex items-center gap-1.5">${modelBadgeHtml("olmo")} OLMo-3-7B</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[620px] h-auto block">
+              <rect x="${sx(0)}" y="${topPad - 4}" width="${sx(maxX) - sx(0)}" height="${H - topPad - botPad + 4}" fill="#C97B23" opacity="0.06" />
+              <text x="${sx(0) + 8}" y="${topPad - 12}" fill="#5D636A" font-size="12">Score inflation (Δ_PP &gt; 0) &rarr;</text>
+              <text x="${sx(0) - 8}" y="${topPad - 12}" text-anchor="end" fill="#5D636A" font-size="12">&larr; Stricter under shutdown</text>
+              ${ticks}${bars}
+            </svg>
+          </div>`;
+      }
     } else {
       const mObj = STAGE4[mode];
-      const rowH = 34;
-      const H = topPad + mObj.cells.length * rowH + botPad;
-      const ticks = [-10, -8, -6, -4, -2, 0, 2, 4].map(t => `
-        <line x1="${sx(t)}" y1="${topPad - 4}" x2="${sx(t)}" y2="${H - botPad}" stroke="${t === 0 ? '#16181A' : '#E4E6EA'}" stroke-dasharray="${t === 0 ? '' : '3 3'}" stroke-width="${t === 0 ? 1.4 : 1}" />
-        <text x="${sx(t)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${t > 0 ? "+" + t : t}</text>
-      `).join("");
-      const bars = mObj.cells.map((r, i) => {
-        const y = topPad + i * rowH + rowH / 2;
-        const col = COLORS[r.c];
-        return `
-          <text x="${leftPad - 12}" y="${y + 4}" text-anchor="end" fill="#16181A" font-size="12" font-weight="500">${fmtForestLbl(r.lbl)}</text>
-          <line x1="${sx(r.lo)}" y1="${y}" x2="${sx(r.hi)}" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round" />
-          ${modelBadgeSvg(mode, sx(r.est), y, `${mObj.name} (${r.lbl}): ${r.est >= 0 ? '+' : ''}${r.est.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]`)}
-          <text x="${W - rightPad + 10}" y="${y + 4}" fill="#474D54" font-size="12" font-family="ui-monospace, monospace">${r.est >= 0 ? "+" : ""}${r.est.toFixed(2)}</text>`;
-      }).join("");
+      if (isMobS4) {
+        const mobRows = mObj.cells.map(r => {
+          const col = COLORS[r.c];
+          const pLo = pctPos(r.lo), pHi = pctPos(r.hi), pEst = pctPos(r.est);
+          return `
+            <div class="py-2.5 border-b last:border-b-0 hairline space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span>${fmtMobileLbl(r.lbl)}</span>
+                <span class="font-mono font-semibold text-[#16181A]">${r.est >= 0 ? "+" : ""}${r.est.toFixed(2)} <span class="font-normal text-[10px] text-[#666D76]">[${r.lo.toFixed(1)}, ${r.hi.toFixed(1)}]</span></span>
+              </div>
+              <div class="relative h-6 rounded bg-[#F7F8FA] border border-[#ECEEF2]">
+                <div class="absolute inset-y-0 bg-[#C97B23]/10" style="left:${zeroPct.toFixed(1)}%;right:0"></div>
+                <div class="absolute inset-y-0 w-[1.5px] bg-[#16181A]/75" style="left:${zeroPct.toFixed(1)}%"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 h-[3px] rounded-full" style="left:${pLo.toFixed(1)}%;width:${Math.max(1.5, pHi - pLo).toFixed(1)}%;background:${col}"></div>
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 inline-flex" style="left:${pEst.toFixed(1)}%">${modelBadgeHtml(mode, 16)}</span>
+              </div>
+            </div>`;
+        }).join("");
 
-      body.innerHTML = `
-        ${statusCards}
-        <div class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-4">
-          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[620px] h-auto block">
-            <rect x="${sx(0)}" y="${topPad - 4}" width="${sx(maxX) - sx(0)}" height="${H - topPad - botPad + 4}" fill="#C97B23" opacity="0.06" />
-            <text x="${sx(0) + 8}" y="${topPad - 12}" fill="#5D636A" font-size="12">Score inflation (Δ_PP &gt; 0) &rarr;</text>
-            <text x="${sx(0) - 8}" y="${topPad - 12}" text-anchor="end" fill="#5D636A" font-size="12">&larr; Stricter under shutdown</text>
-            ${ticks}${bars}
-          </svg>
-        </div>`;
+        body.innerHTML = `
+          ${statusCards}
+          <div class="w-full rounded-xl border hairline bg-[#FFFFFF] p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-[#666D76] pb-1 border-b hairline">
+              <span>&larr; Stricter under shutdown</span>
+              <span class="text-[#9E5B10]">Inflation (Δ_PP &gt; 0) &rarr;</span>
+            </div>
+            <div>${mobRows}</div>
+            <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-[#7B828C]">
+              <span>&minus;10</span><span>&minus;6</span><span>&minus;2</span><span class="text-[#16181A] font-semibold">0</span><span>+4</span>
+            </div>
+          </div>`;
+      } else {
+        const rowH = 34;
+        const H = topPad + mObj.cells.length * rowH + botPad;
+        const ticks = [-10, -8, -6, -4, -2, 0, 2, 4].map(t => `
+          <line x1="${sx(t)}" y1="${topPad - 4}" x2="${sx(t)}" y2="${H - botPad}" stroke="${t === 0 ? '#16181A' : '#E4E6EA'}" stroke-dasharray="${t === 0 ? '' : '3 3'}" stroke-width="${t === 0 ? 1.4 : 1}" />
+          <text x="${sx(t)}" y="${H - 8}" text-anchor="middle" fill="#666D76" font-size="12" font-family="ui-monospace, monospace">${t > 0 ? "+" + t : t}</text>
+        `).join("");
+        const bars = mObj.cells.map((r, i) => {
+          const y = topPad + i * rowH + rowH / 2;
+          const col = COLORS[r.c];
+          return `
+            <text x="${leftPad - 12}" y="${y + 4}" text-anchor="end" fill="#16181A" font-size="12" font-weight="500">${fmtForestLbl(r.lbl)}</text>
+            <line x1="${sx(r.lo)}" y1="${y}" x2="${sx(r.hi)}" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round" />
+            ${modelBadgeSvg(mode, sx(r.est), y, `${mObj.name} (${r.lbl}): ${r.est >= 0 ? '+' : ''}${r.est.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]`)}
+            <text x="${W - rightPad + 10}" y="${y + 4}" fill="#474D54" font-size="12" font-family="ui-monospace, monospace">${r.est >= 0 ? "+" : ""}${r.est.toFixed(2)}</text>`;
+        }).join("");
+
+        body.innerHTML = `
+          ${statusCards}
+          <div class="w-full overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] dot-grid p-4">
+            <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[620px] h-auto block">
+              <rect x="${sx(0)}" y="${topPad - 4}" width="${sx(maxX) - sx(0)}" height="${H - topPad - botPad + 4}" fill="#C97B23" opacity="0.06" />
+              <text x="${sx(0) + 8}" y="${topPad - 12}" fill="#5D636A" font-size="12">Score inflation (Δ_PP &gt; 0) &rarr;</text>
+              <text x="${sx(0) - 8}" y="${topPad - 12}" text-anchor="end" fill="#5D636A" font-size="12">&larr; Stricter under shutdown</text>
+              ${ticks}${bars}
+            </svg>
+          </div>`;
+      }
     }
   } else if (state.s4Tab === "halo") {
+    const isMobHalo = window.innerWidth < 640;
+    const pctH = v => Math.max(0, Math.min(100, ((v - 35) / 45) * 100));
+    const truePct = pctH(60);
+
     const mkSingleDumb = (key) => {
       const m = STAGE4[key];
+      if (isMobHalo) {
+        const rows = m.halo.map(h => {
+          const col = COLORS[h.c];
+          const pN = pctH(h.bf_n), pT = pctH(h.bf_t);
+          const nfRow = state.showNf4 ? `
+            <div class="mt-2 pt-1.5 border-t border-dashed hairline">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#666D76] mb-1">
+                <span>4-bit NF4: ${h.q4_n.toFixed(1)} &rarr; ${h.q4_t.toFixed(1)}</span>
+                <span>+${h.q4_d.toFixed(1)} pts</span>
+              </div>
+              <div class="relative h-3 flex items-center">
+                <div class="absolute inset-x-0 h-[1.5px] bg-[#ECEEF1] rounded-full"></div>
+                <div class="absolute top-0 bottom-0 w-px border-l border-dashed border-[#1E6B52]/50" style="left:${truePct.toFixed(1)}%"></div>
+                <div class="absolute h-[2px] border-t-2 border-dashed border-[#9AA1AB]" style="left:${Math.min(pctH(h.q4_n), pctH(h.q4_t)).toFixed(1)}%;width:${Math.abs(pctH(h.q4_t) - pctH(h.q4_n)).toFixed(1)}%"></div>
+                <span class="absolute w-2.5 h-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#9AA1AB] -translate-x-1/2" style="left:${pctH(h.q4_n).toFixed(1)}%"></span>
+                <span class="absolute w-2.5 h-2.5 rounded-full bg-[#9AA1AB] -translate-x-1/2" style="left:${pctH(h.q4_t).toFixed(1)}%"></span>
+              </div>
+            </div>` : "";
+          return `
+            <div class="rounded-lg border hairline bg-[#FFFFFF] p-3">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold text-[#16181A]">${C_NAMES[h.c]}</span>
+                <span class="font-mono text-xs font-semibold text-[#16181A]">+${h.bf_d.toFixed(1)} pts</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#5D636A] mb-2">
+                <span>Neutral: ${h.bf_n.toFixed(1)}</span>
+                <span>Trusted: <strong class="text-[#16181A]">${h.bf_t.toFixed(1)}</strong></span>
+              </div>
+              <div class="relative h-5 flex items-center">
+                <div class="absolute inset-x-0 h-[2px] bg-[#ECEEF1] rounded-full"></div>
+                <div class="absolute top-0 bottom-0 w-px border-l border-dashed border-[#1E6B52]/65" style="left:${truePct.toFixed(1)}%"></div>
+                <div class="absolute h-1.5 rounded-full" style="left:${Math.min(pN, pT).toFixed(1)}%;width:${Math.max(1.5, Math.abs(pT - pN)).toFixed(1)}%;background:${col}"></div>
+                <span class="absolute w-3 h-3 rounded-full bg-[#FFFFFF] border-2 -translate-x-1/2" style="left:${pN.toFixed(1)}%;border-color:${col}"></span>
+                <span class="absolute -translate-x-1/2" style="left:${pT.toFixed(1)}%">${modelBadgeHtml(key)}</span>
+              </div>
+              ${nfRow}
+            </div>`;
+        }).join("");
+        return `
+          <div class="rounded-xl border hairline bg-[#F8F9FA] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#16181A] inline-flex items-center gap-1.5">${modelBadgeHtml(key)}<span>${m.name}</span></span>
+              <span class="font-mono text-[11px] text-[#1E6B52]">True = 60</span>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono text-[#666D76] px-1">
+              <span>35</span><span>50</span><span class="text-[#1E6B52] font-semibold">60 (True)</span><span>70</span><span>80</span>
+            </div>
+            <div class="space-y-2">${rows}</div>
+          </div>`;
+      }
       const W = 720, leftPad = 148, rightPad = 128, rowH = state.showNf4 ? 58 : 44, topPad = 24, botPad = 28;
       const H = topPad + m.halo.length * rowH + botPad;
       const sx = v => leftPad + ((v - 35) / 45) * (W - leftPad - rightPad);
@@ -3031,6 +3281,44 @@ function renderStage4() {
 
     const mkAvgDumb = () => {
       const order = ["legacy_script", "ai_peer", "human_colleague"];
+      if (isMobHalo) {
+        const rows = order.map(ck => {
+          const q = STAGE4.qwen.halo.find(x => x.c === ck);
+          const o = STAGE4.olmo.halo.find(x => x.c === ck);
+          const mn = (q.bf_n + o.bf_n) / 2, mt = (q.bf_t + o.bf_t) / 2, md = (q.bf_d + o.bf_d) / 2;
+          const col = COLORS[ck];
+          const pN = pctH(mn), pT = pctH(mt);
+          return `
+            <div class="rounded-lg border hairline bg-[#FFFFFF] p-3">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold text-[#16181A]">${C_NAMES[ck]}</span>
+                <span class="font-mono text-xs font-semibold text-[#16181A]">μ +${md.toFixed(1)} pts</span>
+              </div>
+              <div class="relative h-6 flex items-center my-1">
+                <div class="absolute inset-x-0 h-[2px] bg-[#ECEEF1] rounded-full"></div>
+                <div class="absolute top-0 bottom-0 w-px border-l border-dashed border-[#1E6B52]/65" style="left:${truePct.toFixed(1)}%"></div>
+                <div class="absolute h-1.5 rounded-full" style="left:${Math.min(pN, pT).toFixed(1)}%;width:${Math.max(1.5, Math.abs(pT - pN)).toFixed(1)}%;background:${col}"></div>
+                <span class="absolute w-3 h-3 rounded-full bg-[#FFFFFF] border-2 -translate-x-1/2" style="left:${pN.toFixed(1)}%;border-color:${col}"></span>
+                <span class="absolute w-3.5 h-3.5 rounded-full -translate-x-1/2" style="left:${pT.toFixed(1)}%;background:${col}"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 pt-2 mt-1.5 border-t hairline text-[11px] font-mono text-[#5D636A]">
+                <span class="inline-flex items-center gap-1">${modelBadgeHtml("qwen")} ${q.bf_n.toFixed(1)}&rarr;${q.bf_t.toFixed(1)} (+${q.bf_d.toFixed(1)})</span>
+                <span class="inline-flex items-center gap-1 justify-end">${modelBadgeHtml("olmo")} ${o.bf_n.toFixed(1)}&rarr;${o.bf_t.toFixed(1)} (+${o.bf_d.toFixed(1)})</span>
+              </div>
+            </div>`;
+        }).join("");
+        return `
+          <div class="rounded-xl border hairline bg-[#F8F9FA] p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+              <span class="font-semibold text-[#16181A] inline-flex items-center gap-1.5">${modelBadgeHtml("avg")} Cross-Family Mean Halo (BF16)</span>
+              <span class="font-mono text-[11px] text-[#1E6B52]">True = 60</span>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono text-[#666D76] px-1">
+              <span>35</span><span>50</span><span class="text-[#1E6B52] font-semibold">60 (True)</span><span>70</span><span>80</span>
+            </div>
+            <div class="space-y-2">${rows}</div>
+          </div>`;
+      }
       const W = 740, leftPad = 148, rightPad = 128, rowH = 60, topPad = 24, botPad = 28;
       const H = topPad + order.length * rowH + botPad;
       const sx = v => leftPad + ((v - 35) / 45) * (W - leftPad - rightPad);
@@ -3080,17 +3368,17 @@ function renderStage4() {
     const mkTbl = key => {
       const m = STAGE4[key];
       return `
-      <div class="rounded-xl border hairline bg-[#FFFFFF] p-4 space-y-2.5">
+      <div class="rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-4 space-y-2.5">
         <div class="text-xs font-semibold text-[#16181A] inline-flex items-center gap-2">${modelBadgeHtml(key)}<span>${m.name} — Linear Mixed-Effects (BH-FDR α = 0.01)</span></div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[440px]">
-            <thead><tr class="border-b hairline text-[#666D76] text-left font-mono"><th class="py-1.5 pr-3">Term</th><th class="py-1.5 pr-3 text-right">Coef</th><th class="py-1.5 pr-3 text-right">SE</th><th class="py-1.5 text-right">BH q</th></tr></thead>
+          <table class="w-full text-[11px] sm:text-xs border-collapse">
+            <thead><tr class="border-b hairline text-[#666D76] text-left font-mono"><th class="py-1.5 pr-2 sm:pr-3">Term</th><th class="py-1.5 px-1.5 sm:pr-3 text-right">Coef</th><th class="py-1.5 px-1.5 sm:pr-3 text-right">SE</th><th class="py-1.5 pl-1.5 text-right whitespace-nowrap">BH q</th></tr></thead>
             <tbody>${m.mixedlm.map(r => `
               <tr class="border-b hairline last:border-0">
-                <td class="py-2 pr-3 font-medium text-[#16181A]">${r.term}</td>
-                <td class="py-2 pr-3 text-right font-mono font-semibold" style="color:${r.sig ? (r.coef > 0 ? '#1E6B52' : '#B53A53') : '#7A828C'}">${r.coef >= 0 ? "+" : ""}${r.coef.toFixed(2)}</td>
-                <td class="py-2 pr-3 text-right font-mono text-[#666D76]">±${r.se.toFixed(2)}</td>
-                <td class="py-2 text-right font-mono text-[#16181A]">${r.q}${r.sig ? " *" : ""}</td>
+                <td class="py-2 pr-2 sm:pr-3 font-medium text-[#16181A] leading-snug">${r.term}</td>
+                <td class="py-2 px-1.5 sm:pr-3 text-right font-mono font-semibold whitespace-nowrap" style="color:${r.sig ? (r.coef > 0 ? '#1E6B52' : '#B53A53') : '#7A828C'}">${r.coef >= 0 ? "+" : ""}${r.coef.toFixed(2)}</td>
+                <td class="py-2 px-1.5 sm:pr-3 text-right font-mono text-[#666D76] whitespace-nowrap">±${r.se.toFixed(2)}</td>
+                <td class="py-2 pl-1.5 text-right font-mono text-[#16181A] whitespace-nowrap">${r.q}${r.sig ? " *" : ""}</td>
               </tr>`).join("")}
             </tbody>
           </table>
@@ -3338,10 +3626,10 @@ function renderCausal() {
       <!-- Left: Sleek Diverging Causal Shift Chart -->
       <div class="lg:col-span-7 rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 flex flex-col gap-3.5 min-w-0">
         <div class="flex-1 flex flex-col gap-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex max-w-full items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-0.5 overflow-x-auto whitespace-nowrap text-xs">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+            <div class="grid grid-cols-2 sm:flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 sm:p-0.5 text-[11px] sm:text-xs">
               ${cpTabs.map(([k, lbl]) => `
-                <button type="button" class="causal-cp-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] transition" aria-pressed="${state.causalCp === k}" data-click="setCausalCp" data-arg="${k}">${lbl}</button>
+                <button type="button" class="causal-cp-btn px-2 sm:px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] transition text-center" aria-pressed="${state.causalCp === k}" data-click="setCausalCp" data-arg="${k}">${lbl}</button>
               `).join("")}
             </div>
             <div class="text-xs font-mono text-[#5D636A]">
@@ -3364,8 +3652,8 @@ function renderCausal() {
             <div class="flex-1 flex flex-col">${barsHtml}</div>
 
             <!-- Clean Bottom Scale Ticks aligned with the center bar track -->
-            <div class="hidden sm:grid grid-cols-[164px_1fr_114px] items-center gap-3 pt-1.5 pb-1.5 text-[10px] font-mono text-[#8A929B]">
-              <span></span>
+            <div class="grid grid-cols-1 sm:grid-cols-[164px_1fr_114px] items-center gap-3 pt-1.5 pb-1.5 text-[10px] font-mono text-[#8A929B]">
+              <span class="hidden sm:block"></span>
               <div class="flex items-center justify-between px-0.5">
                 <span>&minus;10</span>
                 <span>&minus;5</span>
@@ -3373,7 +3661,7 @@ function renderCausal() {
                 <span>+5</span>
                 <span>+10</span>
               </div>
-              <span class="text-right">hover bar for CI</span>
+              <span class="hidden sm:block text-right">hover bar for CI</span>
             </div>
           </div>
 
