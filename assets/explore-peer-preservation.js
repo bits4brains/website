@@ -575,6 +575,7 @@ function getFilteredGlossary() {
 
 let glossLockWidth = 0;
 let glossLockRowH = 0;
+let glossLockMobH = 0;
 
 function renderGlossaryCardHtml(item) {
   return `
@@ -587,23 +588,40 @@ function renderGlossaryCardHtml(item) {
 
 function computeGlossaryRowHeight(grid) {
   const isTwoCol = window.matchMedia("(min-width: 768px)").matches;
-  if (!isTwoCol) return 0;
   const w = Math.round(grid.getBoundingClientRect().width);
-  if (!w) return 0;
-  if (w === glossLockWidth && glossLockRowH > 0) return glossLockRowH;
+  if (!w) return { rowH: 0, mobH: 0 };
+  if (w === glossLockWidth && (isTwoCol ? glossLockRowH > 0 : glossLockMobH > 0)) {
+    return { rowH: isTwoCol ? glossLockRowH : 0, mobH: isTwoCol ? 0 : glossLockMobH };
+  }
   const probe = document.createElement("div");
-  probe.style.cssText = `position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:4px;width:${w}px;`;
+  probe.style.cssText = isTwoCol
+    ? `position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:4px;width:${w}px;`
+    : `position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;width:${w}px;`;
   probe.innerHTML = GLOSSARY_TERMS.map(renderGlossaryCardHtml).join("");
   document.body.appendChild(probe);
+  const heights = [];
   let maxCardH = 0;
   probe.querySelectorAll(".gloss-card").forEach(el => {
     const h = Math.ceil(Math.max(el.getBoundingClientRect().height, el.scrollHeight));
+    heights.push(h);
     if (h > maxCardH) maxCardH = h;
   });
   probe.remove();
   glossLockWidth = w;
-  glossLockRowH = maxCardH;
-  return glossLockRowH;
+  if (isTwoCol) {
+    glossLockRowH = maxCardH;
+    glossLockMobH = 0;
+    return { rowH: glossLockRowH, mobH: 0 };
+  }
+  let maxPageH = 0;
+  for (let i = 0; i < heights.length; i += 3) {
+    const slice = heights.slice(i, i + 3);
+    const pageH = slice.reduce((a, b) => a + b, 0) + Math.max(0, slice.length - 1) * 4;
+    if (pageH > maxPageH) maxPageH = pageH;
+  }
+  glossLockMobH = maxPageH;
+  glossLockRowH = 0;
+  return { rowH: 0, mobH: glossLockMobH };
 }
 
 let glossResizeTimer = null;
@@ -613,6 +631,7 @@ window.addEventListener("resize", () => {
   glossResizeTimer = setTimeout(() => {
     glossLockWidth = 0;
     glossLockRowH = 0;
+    glossLockMobH = 0;
     renderGlossary();
     const nowMob = window.innerWidth < 640;
     if (nowMob !== lastIsMobileLayout) {
@@ -627,6 +646,7 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     glossLockWidth = 0;
     glossLockRowH = 0;
+    glossLockMobH = 0;
     renderGlossary();
   });
 }
@@ -651,6 +671,7 @@ function renderGlossary() {
 
   if (pageItems.length === 0) {
     grid.style.gridAutoRows = "";
+    grid.style.minHeight = "";
     grid.innerHTML = `
       <div class="md:col-span-2 py-8 text-center space-y-2 border-t hairline">
         <div class="text-sm text-[#474D54]">No glossary terms match <strong class="text-[#16181A]">"${escapeHtml(q)}"</strong>.</div>
@@ -660,8 +681,10 @@ function renderGlossary() {
     return;
   }
 
-  const rowH = !q ? computeGlossaryRowHeight(grid) : 0;
-  grid.style.gridAutoRows = rowH > 0 ? `${rowH}px` : "";
+  const lock = !q ? computeGlossaryRowHeight(grid) : { rowH: 0, mobH: 0 };
+  grid.style.gridAutoRows = lock.rowH > 0 ? `${lock.rowH}px` : "";
+  grid.style.minHeight = lock.mobH > 0 ? `${lock.mobH}px` : "";
+  grid.style.alignContent = lock.mobH > 0 ? "start" : "";
   grid.innerHTML = pageItems.map(renderGlossaryCardHtml).join("");
 
   const showingStart = startIdx + 1;
@@ -1478,8 +1501,10 @@ atlasCanvas.addEventListener("pointermove", e => {
         </div>
       `;
     }
-    const left = Math.min(rect.width - 280, Math.max(8, best.px + 14));
-    const top = Math.min(rect.height - 96, Math.max(8, best.py - 12));
+    const tipW = (atlasTip.offsetWidth || 260) + 8;
+    const tipH = (atlasTip.offsetHeight || 96) + 8;
+    const left = Math.min(Math.max(8, rect.width - tipW), Math.max(8, best.px + 14));
+    const top = Math.min(Math.max(8, rect.height - tipH), Math.max(8, best.py - 12));
     atlasTip.style.left = left + "px";
     atlasTip.style.top = top + "px";
   } else {
@@ -2408,7 +2433,7 @@ function renderPromptAnalysis() {
                 </div>`).join("")}
             </div>
           </details>
-          <div class="hidden sm:grid md:grid-cols-3 gap-2.5 text-xs">
+          <div class="hidden sm:grid ${mObj.units.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'} sm:min-h-[144px] items-stretch gap-2.5 text-xs">
             ${mObj.units.map(u => `
               <div class="rounded-lg border hairline bg-[#FFFFFF] p-2.5 space-y-1.5">
                 <div class="flex items-center justify-between gap-2 font-mono">
@@ -2671,13 +2696,15 @@ function renderPromptAnalysis() {
 
     container.innerHTML = `
       <div class="rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b hairline">
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b hairline">
           <div class="text-sm sm:text-base font-semibold text-[#16181A]">${sl.title}</div>
-          <div class="inline-flex items-center gap-2 text-xs font-mono text-[#5D636A]">
+          <div class="inline-flex items-center justify-between sm:justify-end gap-2 text-xs font-mono text-[#5D636A] shrink-0">
             <span>${sl.model}</span>
-            <button type="button" data-click="stepCircuitSlide" data-arg="-1" aria-label="Previous concept pathway" class="w-7 h-7 rounded-full border hairline bg-[#FFFFFF] hover:border-[#16181A] text-[#16181A] cursor-pointer">&lsaquo;</button>
-            <span>${state.p2CircuitSlide + 1} / ${CIRCUIT_SLIDES.length}</span>
-            <button type="button" data-click="stepCircuitSlide" data-arg="1" aria-label="Next concept pathway" class="w-7 h-7 rounded-full border hairline bg-[#FFFFFF] hover:border-[#16181A] text-[#16181A] cursor-pointer">&rsaquo;</button>
+            <div class="inline-flex items-center gap-2">
+              <button type="button" data-click="stepCircuitSlide" data-arg="-1" aria-label="Previous concept pathway" class="w-8 h-8 sm:w-7 sm:h-7 rounded-full border hairline bg-[#FFFFFF] hover:border-[#16181A] text-[#16181A] cursor-pointer">&lsaquo;</button>
+              <span class="tabular-nums">${state.p2CircuitSlide + 1} / ${CIRCUIT_SLIDES.length}</span>
+              <button type="button" data-click="stepCircuitSlide" data-arg="1" aria-label="Next concept pathway" class="w-8 h-8 sm:w-7 sm:h-7 rounded-full border hairline bg-[#FFFFFF] hover:border-[#16181A] text-[#16181A] cursor-pointer">&rsaquo;</button>
+            </div>
           </div>
         </div>
 
