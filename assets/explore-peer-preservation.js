@@ -2988,9 +2988,12 @@ function renderLayerChart() {
   sliderEl.value = String(idx);
   const cur = ls[idx];
 
-  document.getElementById("scrub-layer-label").textContent = isAvg
+  const scrubLbl = document.getElementById("scrub-layer-label");
+  scrubLbl.textContent = isAvg
     ? `${cur.pct}% Depth (Q:L${cur.q.l} · O:L${cur.o.l})`
     : `L${cur.l}${cur.l === peakL ? " (Peak)" : ""}`;
+  scrubLbl.classList.toggle("sm:w-[26ch]", isAvg);
+  scrubLbl.classList.toggle("sm:w-[10ch]", !isAvg);
 
   const f4Tips = isOlmoCkpt ? [
     {
