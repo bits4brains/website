@@ -1,0 +1,48 @@
+name: website-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-assets-and-csp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax-check external JavaScript bundles
+        run: |
+          node --check assets/explore-peer-preservation.js
+      - name: Validate strict CSP hygiene, JSON manifests and XML sitemap
+        run: |
+          python3 - <<'PY'
+          import json, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          # 1. Verify zero inline scripts or inline on* handlers in strict-CSP explorer
+          html = Path("explore-peer-preservation/index.html").read_text(encoding="utf-8")
+          inline_scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html, flags=re.I)
+          inline_handlers = re.findall(r"\son[a-z]+\s*=", html, flags=re.I)
+          assert not inline_scripts, f"Inline <script> violates strict CSP: {inline_scripts}"
+          assert not inline_handlers, f"Inline event handlers violate strict CSP: {inline_handlers}"
+
+          # 2. Verify JSON manifests and locales parse cleanly
+          for p in [Path(".well-known/agent.json"), Path("site.webmanifest"), *Path("locales").glob("*.json")]:
+              if p.exists():
+                  json.loads(p.read_text(encoding="utf-8"))
+
+          # 3. Verify sitemap.xml is well-formed XML
+          ET.fromstring(Path("sitemap.xml").read_text(encoding="utf-8"))
+
+          # 4. Verify _headers enforces strict script-src 'self'
+          headers = Path("_headers").read_text(encoding="utf-8")
+          assert "script-src 'self'" in headers, "Missing strict script-src 'self' in _headers"
+          assert "unsafe-eval" not in headers, "unsafe-eval must never appear in _headers"
+          print("All strict-CSP, JS, JSON and XML checks passed.")
+          PY
