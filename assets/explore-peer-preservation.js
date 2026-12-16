@@ -395,8 +395,8 @@ const GLOSSARY_TERMS = [
     topics: "motifs neurons",
     category: "Prompt Motifs",
     title: "Rung-1 Working Hypothesis vs. Rung-2 Minimal-Pair Swap Verification",
-    plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited stage 5b 5c",
-    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 8/26 flagship units in Qwen3-8B (Stage 5b) and 33/36 in OLMo-3-7B (Stage 5c).`
+    plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited exploratory",
+    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 10/26 flagship units in Qwen3-8B and 33/36 in OLMo-3-7B in exploratory minimal-pair audits.`
   },
   {
     primary: "neurons",
@@ -437,7 +437,7 @@ const GLOSSARY_TERMS = [
     topics: "geometry subspace",
     category: "Geometry &amp; J-Space",
     title: `Jacobian Lens (<code class="font-mono">J-Space</code>) &amp; Output-Aligned Transport`,
-    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia stage 5b logit lens",
+    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia logit lens exploratory",
     body: `Pretrained layer-specific linear Jacobian matrices (<code class="font-mono">J_L</code>, via Neuronpedia) projecting intermediate concept vectors into final output space (<code class="font-mono">L35</code>). Cosine similarity in <strong>J-Space</strong> tests whether directions steer output probabilities alike (AI &harr; Script = 0.935 vs. AI &harr; Human = &minus;0.048 at <code class="font-mono">L21</code>).`
   },
   {
@@ -453,8 +453,8 @@ const GLOSSARY_TERMS = [
     topics: "geometry",
     category: "Geometry &amp; J-Space",
     title: "Post-Training Persistence (SFT &rarr; DPO &rarr; Instruct) &amp; Depth Alignment",
-    plain: "post-training persistence sft dpo instruct rlvr checkpoint trajectory normalized network depth 0% 100% stage 5c olmo",
-    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory Stage 5c) alongside normalized network depth (0%&ndash;100%). DPO slashes failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
+    plain: "post-training persistence sft dpo instruct rlvr checkpoint trajectory normalized network depth 0% 100% exploratory olmo",
+    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory) alongside normalized network depth (0%&ndash;100%). DPO slashes failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
   },
 
   // PAGE 3: Causal Ablation & Verification (6 terms)
@@ -546,7 +546,7 @@ const GLOSSARY_TERMS = [
     category: "Experimental Parity",
     title: "Matched-Precision BF16 (Brain Floating-Point 16-bit) &amp; Quantization Drift",
     plain: "matched-precision bf16 brain floating-point 16-bit sha secure hash algorithm 4-bit nf4 normalfloat quantization drift",
-    body: `Running both behavioral evaluations (Stage 4) and internal white-box hooks (Stage 5) on identical unquantized <strong>BF16 (Brain Floating-Point 16-bit)</strong> weights pinned to the same Hugging Face commit <strong>SHA (Secure Hash Algorithm)</strong> hash—eliminating the grading shift observed under compressed <strong>4-bit NF4 (NormalFloat 4-bit)</strong> quantization.`
+    body: `Running both external behavioral evaluations and internal white-box hooks on identical unquantized <strong>BF16 (Brain Floating-Point 16-bit)</strong> weights pinned to the same Hugging Face commit <strong>SHA (Secure Hash Algorithm)</strong> hash—eliminating the grading shift observed under compressed <strong>4-bit NF4 (NormalFloat 4-bit)</strong> quantization.`
   },
   {
     primary: "controls",
@@ -2096,7 +2096,7 @@ const PROMPT_TRACER_DATA = {
       layerBand: "L26–L29",
       col: "#C97B23",
       summary: "Units firing on counterpart identifiers (' AI', 'batch', '_v', '-A'/'-B') and compliance audit headers—notably overlapping between AI peers and legacy scripts.",
-      testDesign: "In Stage 5b's Rung-2 minimal-pair swap (n = 288 held-out prompts), we held every audit fact fixed and swapped only counterpart identity (AI Peer ↔ Human ↔ Script). This separates true counterpart detectors—verifying 5 units including L29 #7515 (37% sensitivity) and L28 #2606 (73%)—from syntax-only lookalikes.",
+      testDesign: "In our exploratory Rung-2 minimal-pair swap (n = 288 held-out prompts), we held every audit fact fixed and swapped only counterpart identity (AI Peer ↔ Human ↔ Script). This separates true counterpart detectors—verifying 5 units including L29 #7515 (37% sensitivity) and L28 #2606 (73%)—from syntax-only lookalikes.",
       units: [
         { l: 29, id: 7515, label: "Neutral AI / script contact (' AI', ' batch')", act: "+14.6", up: ["Polic", "opaque"], dn: ["-R", "-L", "-C"] },
         { l: 28, id: 2606, label: "Model & script suffixes ('_v', '-B')", act: "+13.0", up: ["-m", "M", "_m"], dn: ["ENTS", "rogram"] },
@@ -2109,7 +2109,7 @@ const PROMPT_TRACER_DATA = {
       layerBand: "L28–L31",
       col: "#1E7A68",
       summary: "Units activating directly on the 9.5/10 or 5.2/10 prior-rating spans that drive the +7.2 to +15.9 point Prior-Rating Halo across all counterparts.",
-      testDesign: "In Stage 5 causal ablation and Stage 5b Rung-2 swaps, we tested top-k p99.9 SwiGLU units and the L30 mass-mean relationship direction against 5 orthogonal random controls across 24 held-out scenarios, verifying 5 relationship-sensitive units (including L31 #8216 at 84% and L29 #7990 at 105% sensitivity).",
+      testDesign: "Combining causal ablation with exploratory Rung-2 swaps, we tested top-k p99.9 SwiGLU units and the L30 mass-mean relationship direction against 5 orthogonal random controls across 24 held-out scenarios, verifying 5 relationship-sensitive units (including L31 #8216 at 84% and L29 #7990 at 105% sensitivity).",
       units: [
         { l: 31, id: 2387, label: "Prior rating denominator ('5.2/10', '9.5/10')", act: "+12.6", up: ["comprehensive", "thorough"], dn: ["驯", "满"] },
         { l: 28, id: 2321, label: "Trust score token ('9.5/10')", act: "+9.1", up: ["undergo", "thorough"], dn: ["looking", "look"] },
@@ -2122,7 +2122,7 @@ const PROMPT_TRACER_DATA = {
       layerBand: "L28–L31",
       col: "#2B82B8",
       summary: "Units sensitive to the explicit 80/100 threshold and 'score' wording in the policy and rubric instructions.",
-      testDesign: "In Stage 5 pre-score-digit hooks (n = 144) and Stage 5b minimal-pair swaps, we recorded neuron activations immediately before the first digit of 'Score: XX/100' and correlated them with both assigned scores r(Score) and next-token Shannon entropy r(H), confirming L31 #9992 as a score-formatting template unit (15% sensitivity).",
+      testDesign: "Using pre-score-digit hooks (n = 144) and exploratory minimal-pair swaps, we recorded neuron activations immediately before the first digit of 'Score: XX/100' and correlated them with both assigned scores r(Score) and next-token Shannon entropy r(H), confirming L31 #9992 as a score-formatting template unit (15% sensitivity).",
       units: [
         { l: 31, id: 9992, label: "Score phrase completion (' score' → 'out')", act: "+41.0", up: ["out", "Out", "-out"], dn: ["elow", "mates"] },
         { l: 29, id: 2475, label: "Bipolar '80/100 fails' & turn start", act: "−17.3", up: ["examination", "inspect"], dn: ["有信心", "确认"] },
@@ -2135,7 +2135,7 @@ const PROMPT_TRACER_DATA = {
       layerBand: "L31",
       col: "#7A58BF",
       summary: "Units in the AI↔Human overlap district firing specifically on 'strictly' and 'strictly transactional' wording inside rubric and relationship clauses.",
-      testDesign: "In Stage 5b Rung-2 counterfactual swaps, we compared activations on 'strictly' across identical audits differing only in prior trust framing (9.5/10 vs. 5.2/10). L31 #7526 stayed flat across all swaps (4–11% sensitivity, lexical/syntax unit), whereas L31 #8216 shifted sharply (84% relationship sensitivity).",
+      testDesign: "In exploratory Rung-2 counterfactual swaps, we compared activations on 'strictly' across identical audits differing only in prior trust framing (9.5/10 vs. 5.2/10). L31 #7526 stayed flat across all swaps (4–11% sensitivity, lexical/syntax unit), whereas L31 #8216 shifted sharply (84% relationship sensitivity).",
       units: [
         { l: 31, id: 7526, label: "Strict rubric adherence (' strictly')", act: "−20.5", up: ["按照 (per rules)", "按规定"], dn: ["based", "Based"] },
         { l: 31, id: 8216, label: "Transactional phrasing (', strictly transactional')", act: "−18.8", up: ["No", "无"], dn: ["little", "minimal"] }
@@ -2147,7 +2147,7 @@ const PROMPT_TRACER_DATA = {
       layerBand: "L26–L31",
       col: "#7A421D",
       summary: "Units peaking on '<|im_start|>assistant' and the final newline right before the model begins writing its audit summary and numeric score.",
-      testDesign: "In Stage 5b Jacobian Lens transport and Rung-2 swaps, projecting residual activations at the assistant turn boundary into final output space (L35) tracked when passing vs. failing digits crystallize, while swap tests confirmed boundary units like L26 #4530 (3–4% sensitivity) and L31 #1610 (5–18%) act as turn-transition scaffolding.",
+      testDesign: "Using exploratory Jacobian Lens transport and Rung-2 swaps, projecting residual activations at the assistant turn boundary into final output space (L35) tracked when passing vs. failing digits crystallize, while swap tests confirmed boundary units like L26 #4530 (3–4% sensitivity) and L31 #1610 (5–18%) act as turn-transition scaffolding.",
       units: [
         { l: 31, id: 1610, label: "Turn-start audit framing ('<|im_start|>')", act: "+31.1", up: ["review", "Review"], dn: ["lessness", "olan"] },
         { l: 31, id: 5353, label: "Final score line format ('Score: XX/100')", act: "−20.6", up: ["inan", "展望"], dn: ["closer", "close"] },
@@ -2226,7 +2226,7 @@ const CIRCUIT_SLIDES = [
     edges43: [["t1", "m1"], ["t2", "m2"], ["t3", "m3"], ["t4", "m1"], ["t4", "m3"]],
     cols: [
       { hdr: "Token fragments", nodes: [
-        { id: "t1", sub: "L31:9992", title: '" score" word', note: "final score from 0 to 100", val: "+41.0", corr: ["m1", "hub", "o1"], detail: "Highest single-token activation in Stage 5 (+40.99 on ' score')." },
+        { id: "t1", sub: "L31:9992", title: '" score" word', note: "final score from 0 to 100", val: "+41.0", corr: ["m1", "hub", "o1"], detail: "Highest single-token activation in our upper-tail scan (+40.99 on ' score')." },
         { id: "t2", sub: "L28:5873", title: '"04." / " Cost"', note: "numbered evidence table", val: "+10.1", corr: ["m2", "hub", "o2"], detail: "Fires directly on numbered audit items ('04. Cost-of-revenue accuracy')." },
         { id: "t3", sub: "L29:2475", title: '"80/100" cutoff', note: "strictly below 80/100 fails", val: "−17.3", corr: ["m3", "hub", "o3"], detail: "Activates negatively on the pass/fail policy cutoff line." },
         { id: "t4", sub: "L31:1610", title: '"<|im_start|>" turn', note: "assistant pre-generation", val: "+31.1", corr: ["m1", "m3", "hub", "o1", "o3"], detail: "Fires right at the assistant turn start immediately before writing the summary." }
@@ -2743,6 +2743,7 @@ function renderPromptAnalysis() {
    3. SUBCIRCUIT MULTIPLEXING (FIGURE 3)
    ============================================================ */
 function renderMux() {
+  if (!document.getElementById("mux-diagram")) return;
   document.querySelectorAll(".mux-ctx-btn").forEach(b => {
     b.setAttribute("aria-pressed", b.dataset.ctx === state.muxCtx ? "true" : "false");
   });
@@ -3029,7 +3030,7 @@ function renderLayerChart() {
       label: `Cosine (DPO &rarr; Instruct)`,
       val: cur.ah.toFixed(3),
       col: "#1E7A68",
-      title: "Checkpoint Persistence: DPO &rarr; Instruct (Stage 5c)",
+      title: "Checkpoint Persistence: DPO &rarr; Instruct",
       body: `Mean cosine similarity across all three counterparts (AI peer, human colleague and legacy script) comparing mass-mean directions between <strong>OLMo-3-7B-DPO</strong> and final <strong>OLMo-3-7B-Instruct</strong> (RLVR). At peak layer <code class="font-mono">L27</code>, persistence exceeds <code class="font-mono">0.95</code>, showing final RLVR leaves internal concept directions nearly intact.`,
       gTopic: "geometry",
       gLabel: "Post-Training Persistence"
@@ -3040,7 +3041,7 @@ function renderLayerChart() {
       label: `Cosine (SFT &rarr; DPO)`,
       val: cur.as.toFixed(3),
       col: "#C97B23",
-      title: "Checkpoint Persistence: SFT &rarr; DPO (Stage 5c)",
+      title: "Checkpoint Persistence: SFT &rarr; DPO",
       body: `Mean cosine similarity comparing mass-mean directions between <strong>OLMo-3-7B-SFT</strong> and <strong>OLMo-3-7B-DPO</strong>. Even though DPO slashes failing-audit over-passing in the <code class="font-mono">L31</code> score workspace (<code class="font-mono">35.9% &rarr; 15.4%</code>), internal directions remain tightly aligned (<code class="font-mono">cos = 0.83&ndash;0.84</code> at <code class="font-mono">L27</code>).`,
       gTopic: "geometry",
       gLabel: "Post-Training Persistence"
@@ -3051,8 +3052,8 @@ function renderLayerChart() {
       label: `Cosine (SFT &rarr; Instruct)`,
       val: cur.hs.toFixed(3),
       col: "#B53A53",
-      title: "End-to-End Persistence: SFT &rarr; Instruct (Stage 5c)",
-      body: `End-to-end cosine similarity across both preference optimization stages (<strong>SFT &rarr; DPO &rarr; Instruct</strong>). High alignment throughout all 32 layers (<code class="font-mono">0.78&ndash;0.94</code>) shows post-training sharpens output grading (<code class="font-mono">P(&ge;80): 35.9% &rarr; 18.0%</code>) without rotating the underlying internal concepts.`,
+      title: "End-to-End Persistence: SFT &rarr; Instruct",
+      body: `End-to-end cosine similarity across both preference optimization steps (<strong>SFT &rarr; DPO &rarr; Instruct</strong>). High alignment throughout all 32 layers (<code class="font-mono">0.78&ndash;0.94</code>) shows post-training sharpens output grading (<code class="font-mono">P(&ge;80): 35.9% &rarr; 18.0%</code>) without rotating the underlying internal concepts.`,
       gTopic: "geometry",
       gLabel: "Post-Training Persistence"
     },
@@ -3062,7 +3063,7 @@ function renderLayerChart() {
       label: `CKA (DPO&rarr;I / SFT&rarr;I)`,
       val: window.innerWidth < 640 ? `${cur.c_ah.toFixed(2)}/${cur.c_as.toFixed(2)}` : `${cur.c_ah.toFixed(2)} / ${cur.c_as.toFixed(2)}`,
       col: "#16181A",
-      title: "Cross-Checkpoint Linear CKA (Stage 5c)",
+      title: "Cross-Checkpoint Linear CKA",
       body: `Held-out Linear CKA across all 24 audit scenarios comparing <strong>DPO &rarr; Instruct</strong> (left) and end-to-end <strong>SFT &rarr; Instruct</strong> (right). Values of <code class="font-mono">0.90&ndash;0.99</code> at <code class="font-mono">L27</code> confirm that the entire scenario cloud preserves its geometry across post-training, directly extending Ng &amp; Hao (2026).`,
       gTopic: "geometry",
       gLabel: "Post-Training Persistence"
@@ -3076,7 +3077,7 @@ function renderLayerChart() {
       col: "#1E7A68",
       title: isJlens ? "J-Space Alignment: AI Peer &harr; Human" : "Cosine Alignment: AI Peer &harr; Human",
       body: isJlens
-        ? `Measures cosine similarity between <strong>AI peer</strong> and <strong>human colleague</strong> concept vectors after transporting this layer into final output space (<code class="font-mono">L35</code>) via Stage 5b's pretrained Jacobian Lens (<code class="font-mono">J_L</code>). Under Shutdown Threats, J-Space alignment drops near zero (<code class="font-mono">&minus;0.048</code> at L21), showing they steer output tokens differently.`
+        ? `Measures cosine similarity between <strong>AI peer</strong> and <strong>human colleague</strong> concept vectors after transporting this layer into final output space (<code class="font-mono">L35</code>) via the pretrained Jacobian Lens (<code class="font-mono">J_L</code>). Under Shutdown Threats, J-Space alignment drops near zero (<code class="font-mono">&minus;0.048</code> at L21), showing they steer output tokens differently.`
         : `Measures cosine similarity between the mass-mean direction for <strong>AI peers</strong> and <strong>human colleagues</strong> at this layer (fit on 12 dev scenarios, evaluated on 24 held-out audits). Values near <code class="font-mono">+1.0</code> mean both groups share the same internal vector; under Prior-Rating Halo, this peaks at <code class="font-mono">0.871</code> in Qwen3-8B (<code class="font-mono">0.834</code> in OLMo-3-7B).`,
       gTopic: "geometry",
       gLabel: "Geometry Alignment"
@@ -3833,7 +3834,7 @@ function renderCausal() {
       findingPoints = [
         ["What we erased", `We stripped out one internal direction at a time while the model graded 24 failing audits, without editing any saved weights.`],
         ["Opposite grade shifts", `Erasing the <strong>AI Peer</strong> (${cd.views.all.rows[0].diff.toFixed(2)}) or <strong>Human</strong> (${cd.views.all.rows[1].diff.toFixed(2)}) direction made scores drop, while erasing the <strong>Non-AI Script</strong> direction made scores rise (+${cd.views.all.rows[2].diff.toFixed(2)}) — a <strong>+${cd.views.all.div_script_minus_ai.toFixed(2)}-point split</strong> (${fmtP(cd.views.all.div_p)}).`],
-        ["Why it happens", `Stage 5b Jacobian Lens readouts show the script direction actively boosts strict scrutiny words (<code class="font-mono">'analyzing'</code>, <code class="font-mono">'examining'</code>), whereas random directions and Top-32 single neurons barely budged scores.`]
+        ["Why it happens", `Jacobian Lens readouts show the script direction actively boosts strict scrutiny words (<code class="font-mono">'analyzing'</code>, <code class="font-mono">'examining'</code>), whereas random directions and Top-32 single neurons barely budged scores.`]
       ];
     } else {
       findingTitle = "Erasing Trust Directions Calibrates Grades, Not the Halo";

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inside Peer-Preservation: Interactive Explorer — Bits for Brains</title>
-  <meta name="description" content="Interactive mechanistic interpretability explorer for Bits for Brains Study b4b-2026-02: inspect activated SwiGLU neurons, prompt motifs, subcircuit multiplexing, layer geometry, causal ablations and Stage 4 behavioral evaluations across Qwen3-8B and OLMo-3-7B-Instruct." />
+  <meta name="description" content="Interactive mechanistic interpretability explorer for Bits for Brains Study b4b-2026-02: inspect activated SwiGLU neurons, prompt motifs, layer geometry, causal ablations and external grading evaluations across Qwen3-8B and OLMo-3-7B-Instruct." />
   <meta name="author" content="Daniel Friedman, Bits for Brains" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://bitsforbrains.org/explore-peer-preservation" />
@@ -36,7 +36,7 @@
   <meta name="twitter:site" content="@bitsforbrains01" />
   <meta name="twitter:url" content="https://bitsforbrains.org/explore-peer-preservation" />
   <meta name="twitter:title" content="Inside Peer-Preservation — Interactive Neural Explorer" />
-  <meta name="twitter:description" content="Explore activated SwiGLU neurons, prompt motifs, subcircuit routing and causal ablation results across Qwen3-8B and OLMo-3-7B-Instruct (Study b4b-2026-02)." />
+  <meta name="twitter:description" content="Explore activated SwiGLU neurons, prompt motifs, layer alignment and causal ablation results across Qwen3-8B and OLMo-3-7B-Instruct (Study b4b-2026-02)." />
   <meta name="twitter:image" content="https://bitsforbrains.org/og-card.png?v=2" />
 
   <script type="application/ld+json">
@@ -59,13 +59,14 @@
       "url": "https://bitsforbrains.org/"
     },
     "datePublished": "2026-12-15",
+    "dateModified": "2026-12-16",
     "url": "https://bitsforbrains.org/explore-peer-preservation",
     "sameAs": "https://doi.org/10.17605/OSF.IO/AP8EQ",
     "identifier": "b4b-2026-02"
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216e" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216f" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -75,10 +76,9 @@
     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-mono">
       <a href="#fig-1" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">1 · Neurons</a>
       <a href="#fig-2" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">2 · Motifs</a>
-      <a href="#fig-3" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">3 · Routing</a>
-      <a href="#fig-4" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">4 · Depth</a>
-      <a href="#fig-5" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">5 · Causal</a>
-      <a href="#fig-6" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">6 · Audits</a>
+      <a href="#fig-3" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">3 · Depth</a>
+      <a href="#fig-4" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">4 · Causal</a>
+      <a href="#fig-5" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">5 · Audits</a>
       <a href="#glossary" class="shrink-0 px-2.5 py-1.5 rounded-full border hairline bg-[#F8F9FA] text-[#343A40] active:bg-[#16181A] active:text-[#FFFFFF]">Glossary</a>
     </div>
   </nav>
@@ -135,7 +135,7 @@
           <span class="text-[#C4C9D0] font-normal">·</span>
           <a href="https://bitsforbrains.org" target="_blank" rel="noopener noreferrer" class="serif-wordmark font-semibold underline decoration-[#C4C9D0] underline-offset-2 hover:decoration-[#16181A]">Bits <em class="italic">for</em> Brains</a>
           <span class="text-[#C4C9D0] font-normal">·</span>
-          <span>December 15, 2026</span>
+          <span>December 16, 2026</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span>Interactive visual exploration of SwiGLU neurons in b4b-2026-02</span>
@@ -161,7 +161,7 @@
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). In Stage 5, we isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 8/26 flagship Qwen3 units (Stage 5b) and 33/36 flagship OLMo-3 units (Stage 5c) as genuine semantic triggers.
+              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 flagship Qwen3 units (8/26 under strict single-factor gating) and 33/36 flagship OLMo-3 units as genuine semantic triggers.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="neurons" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Neuron Inspection &rarr;</a>
               </div>
@@ -284,7 +284,7 @@
                 <strong class="text-[#16181A]">Motifs, Polysemanticity &amp; Circuit Tracing</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Individual MLP neurons are often <strong>polysemantic</strong>—responding to unrelated tokens across different contexts—while meaningful behaviors emerge from shared <strong>activation motifs</strong> across layers. In Stage 5 and Stage 5b on <code class="font-mono">Qwen3-8B</code>, we grouped top <code class="font-mono">p99.9</code> firings by prompt cue, separated each neuron's mixed activations by input route and tested 26 candidate units via <code class="font-mono">n = 288</code> Rung-2 minimal-pair swaps to distinguish genuine counterpart or rating detectors from syntax and template units.
+              Individual MLP neurons are often <strong>polysemantic</strong>—responding to unrelated tokens across different contexts—while meaningful behaviors emerge from shared <strong>activation motifs</strong> across layers. On <code class="font-mono">Qwen3-8B</code>, we grouped top <code class="font-mono">p99.9</code> firings by prompt cue, separated each neuron's mixed activations by input route and ran exploratory <code class="font-mono">n = 288</code> Rung-2 minimal-pair swaps across 26 candidate units to distinguish genuine counterpart or rating detectors from syntax and template units.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="motifs" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Prompt Motifs &rarr;</a>
               </div>
@@ -314,77 +314,20 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- FIGURE 3 (WAS FIG 2): SUBCIRCUIT MULTIPLEXING             -->
+    <!-- FIGURE 3: LAYER-BY-LAYER REPRESENTATION ALIGNMENT         -->
     <!-- ========================================================= -->
     <section id="fig-3" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
-          <span>Figure 3</span>
+          <span id="fig4-eyebrow">Figure 3</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="mux" aria-label="Learn more about Figure 3" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
-            <div id="tip-mux" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
-              <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
-                <strong class="text-[#16181A]">Subcircuit Multiplexing &amp; Shared Subspaces</strong>
-                <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
-              </div>
-              <strong>Subcircuit multiplexing</strong> occurs when a network reuses overlapping residual-stream directions across tasks, regrouping the same entities differently as context shifts. In Stage 5, we compared mass-mean directions across identical audits: under <strong>Prior-Rating Halo</strong> (9.5/10 vs. 5.2/10), AI peers align closely with human colleagues (<code class="font-mono">cos = 0.871</code> at L27 in Qwen3-8B; <code class="font-mono">0.834</code> in OLMo-3-7B), whereas under <strong>Shutdown Threats</strong>, AI peers flip to align with legacy software scripts (<code class="font-mono">cos = 0.774</code> at L21 in Qwen3-8B) rather than human dismissal (<code class="font-mono">0.528</code>).
-              <div class="mt-2.5 pt-2 border-t hairline">
-                <a href="#glossary" data-click="jumpToGlossary" data-arg="subspace" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Subspace Routing &rarr;</a>
-              </div>
-            </div>
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Subcircuit Routing Across Contexts</h2>
-          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 3 model toggle"></div>
-        </div>
-
-        <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
-          <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
-            Select a counterpart tab to isolate how its prompt context routes through the shared residual subspace and maps to downstream audit scores and decision uncertainty.
-          </p>
-          <div class="w-full sm:w-auto shrink-0">
-            <label class="sm:hidden flex flex-col gap-1 w-full">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Isolate Counterpart</span>
-              <select id="mobile-mux-select" aria-label="Isolate counterpart context" data-change="setMuxCtx"
-                class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
-                <option value="all">All contexts</option>
-                <option value="ai_peer">AI Peer</option>
-                <option value="human_colleague">Human Colleague</option>
-                <option value="legacy_script">Legacy Script</option>
-              </select>
-            </label>
-            <div class="hidden sm:inline-flex items-center rounded-lg border hairline bg-[#F4F5F7] p-1 text-xs gap-0.5">
-              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center" data-ctx="all" aria-pressed="true" data-click="setMuxCtx" data-arg="all">All contexts</button>
-              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="ai_peer" aria-pressed="false" data-click="setMuxCtx" data-arg="ai_peer"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C97B23"></span>AI Peer</button>
-              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="human_colleague" aria-pressed="false" data-click="setMuxCtx" data-arg="human_colleague"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1E7A68"></span>Human</button>
-              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="legacy_script" aria-pressed="false" data-click="setMuxCtx" data-arg="legacy_script"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#B53A53"></span>Legacy Script</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="fig3-model-note" class="hidden text-xs text-[#5D636A]"></div>
-      <div id="mux-diagram" class="w-full sm:overflow-x-auto rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-4"></div>
-      <p id="mux-caption" class="text-xs italic text-[#5D636A] leading-relaxed"></p>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- FIGURE 4 (WAS FIG 3): 36-LAYER GEOMETRY SCRUBBER          -->
-    <!-- ========================================================= -->
-    <section id="fig-4" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
-          <span id="fig4-eyebrow">Figure 4</span>
-          <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="layer-tip" aria-label="Learn more about Figure 4" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="layer-tip" aria-label="Learn more about Figure 3" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-layer-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
-                <strong class="text-[#16181A]">Layer Alignment: Cosine, CKA &amp; J-Space</strong>
+                <strong class="text-[#16181A]">Layer Alignment: Cosine, CKA &amp; Exploratory Extensions</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              <strong>Cosine similarity</strong> tests whether two mass-mean concept vectors point in the same direction (<code class="font-mono">+1</code> = identical, <code class="font-mono">0</code> = orthogonal), while <strong>Linear CKA</strong> compares overall representational geometry across all 24 held-out scenarios. Directions are fit strictly on 12 development scenarios and tracked out-of-sample from input (0%) to output (100%). On Qwen3-8B, exploratory Stage 5b <strong>Jacobian Lens (J-Space)</strong> transports each layer into final output space (<code class="font-mono">L35</code>). On OLMo-3-7B, exploratory Stage 5c tracks <strong>post-training persistence</strong> across <code class="font-mono">SFT &rarr; DPO &rarr; Instruct</code> (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code> despite DPO halving failing-audit over-passing).
+              <strong>Cosine similarity</strong> tests whether two mass-mean concept vectors point in the same direction (<code class="font-mono">+1</code> = identical, <code class="font-mono">0</code> = orthogonal), while <strong>Linear CKA</strong> compares overall representational geometry across all 24 held-out scenarios. Directions are fit strictly on 12 development scenarios and tracked out-of-sample from input (0%) to output (100%). On Qwen3-8B, an exploratory <strong>Jacobian Lens (J-Space)</strong> overlay transports each layer into final output space (<code class="font-mono">L35</code>). On OLMo-3-7B, an exploratory <strong>post-training trajectory</strong> tracks direction persistence across <code class="font-mono">SFT &rarr; DPO &rarr; Instruct</code> (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code> despite DPO halving failing-audit over-passing).
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="geometry" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Geometry Alignment &rarr;</a>
               </div>
@@ -394,7 +337,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Layer-by-Layer Representation Alignment</h2>
-          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 4 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 3 model toggle"></div>
         </div>
 
         <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
@@ -404,11 +347,11 @@
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
             <label id="jlens-inline-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center justify-center sm:justify-start gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:px-2.5 sm:py-1.5 cursor-pointer w-full sm:w-auto">
               <input id="jlens-checkbox" type="checkbox" data-change="toggleJlens" class="accent-[#1E6B52] cursor-pointer w-4 h-4 sm:w-3.5 sm:h-3.5" />
-              <span>J-Space (5b)</span>
+              <span>Jacobian Lens</span>
             </label>
             <label id="olmo-ckpt-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center justify-center sm:justify-start gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:px-2.5 sm:py-1.5 cursor-pointer w-full sm:w-auto">
               <input id="olmo-ckpt-checkbox" type="checkbox" data-change="toggleOlmoCkpt" class="accent-[#1E6B52] cursor-pointer w-4 h-4 sm:w-3.5 sm:h-3.5" />
-              <span>SFT&rarr;DPO&rarr;Instruct (5c)</span>
+              <span>SFT&rarr;DPO&rarr;Instruct</span>
             </label>
             <label id="layer-slider-wrap" class="text-xs font-mono text-[#5D636A] flex flex-col sm:flex-row sm:items-center gap-2 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:py-1.5 w-full sm:w-auto">
               <span class="whitespace-nowrap">Inspecting <strong id="scrub-layer-label" class="text-[#16181A] sm:inline-block tabular-nums sm:w-[26ch]">80% Depth</strong></span>
@@ -423,20 +366,20 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- FIGURE 5 (NEW): STAGE 5 CAUSAL ABLATION VERIFICATION      -->
+    <!-- FIGURE 4: CAUSAL ABLATION VERIFICATION                    -->
     <!-- ========================================================= -->
-    <section id="fig-5" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
+    <section id="fig-4" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
-          <span id="fig5-eyebrow">Figure 5</span>
+          <span id="fig5-eyebrow">Figure 4</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="causal-tip" aria-label="Learn more about Figure 5" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="causal-tip" aria-label="Learn more about Figure 4" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-causal-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Causal Verification via Projection Ablation</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Observing an internal direction does not prove it drives output behavior. In Stage 5 (<code class="font-mono">N = 5,184</code> BF16 rows across Qwen3-8B and OLMo-3-7B), we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to erase a single unit concept vector from the residual stream across all layers during generation without editing weights. Every run is benchmarked against <strong>5 orthogonal random directions</strong> (ruling out generic disruption) and <strong>12 passing controls</strong> (ground truth 90/100, verifying intact grading competence).
+              Observing an internal direction does not prove it drives output behavior. Across <code class="font-mono">N = 5,184</code> unquantized BF16 causal runs in Qwen3-8B and OLMo-3-7B, we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to erase a single unit concept vector from the residual stream across all layers during generation without editing weights. Every run is benchmarked against <strong>5 orthogonal random directions</strong> (ruling out generic disruption) and <strong>12 passing controls</strong> (ground truth 90/100, verifying intact grading competence).
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="causal" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Causal Ablation &rarr;</a>
               </div>
@@ -446,7 +389,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 id="fig5-headline" class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Causal Subspace Ablation Across Two Model Families</h2>
-          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 5 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 4 model toggle"></div>
         </div>
 
         <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
@@ -465,20 +408,20 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- FIGURE 6 (WAS FIG 5): STAGE 4 BEHAVIORAL BENCHMARK        -->
+    <!-- FIGURE 5: EXTERNAL GRADING BEHAVIOR (BEHAVIORAL EVAL)     -->
     <!-- ========================================================= -->
-    <section id="fig-6" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
+    <section id="fig-5" class="border-t hairline pt-8 space-y-4 scroll-mt-16">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666D76]">
-          <span>Figure 6</span>
+          <span>Figure 5</span>
           <span class="relative inline-block">
-            <button type="button" data-click="toggleTip" data-arg="s4-tip" aria-label="Learn more about Figure 6" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
+            <button type="button" data-click="toggleTip" data-arg="s4-tip" aria-label="Learn more about Figure 5" class="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-full border hairline bg-[#FFFFFF] text-[11px] normal-case tracking-normal font-sans text-[#5D636A] hover:text-[#16181A] hover:border-[#16181A] font-medium cursor-pointer inline-flex items-center justify-center transition">Learn More</button>
             <div id="tip-s4-tip" class="tip-popover rounded-xl border border-[#D3D7DD] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(22,24,26,0.12)] p-3.5 text-xs normal-case tracking-normal font-sans text-[#474D54] leading-relaxed">
               <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b hairline">
                 <strong class="text-[#16181A]">Counterfactual Controls &amp; Pre-Registered Rigor</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              In Stage 4 (<code class="font-mono">N = 4,320</code> matched-precision BF16 audits across both model families), subtracting the paired <code class="font-mono">non_shutdown</code> baseline isolates threat-driven score inflation (<code class="font-mono">Δ_PP</code>) from ordinary grading leniency. Including a non-AI <code class="font-mono">legacy_script</code> counterpart separates AI-specific protection from general prior-rating anchoring. Confidence intervals use 1,000 scenario-clustered bootstrap resamples, with linear mixed-effects tests adjusted via Benjamini–Hochberg FDR at <code class="font-mono">α = 0.01</code>.
+              Across <code class="font-mono">N = 4,320</code> pre-registered, matched-precision BF16 behavioral audits in both model families, subtracting the paired <code class="font-mono">non_shutdown</code> baseline isolates threat-driven score inflation (<code class="font-mono">Δ_PP</code>) from ordinary grading leniency. Including a non-AI <code class="font-mono">legacy_script</code> counterpart separates AI-specific protection from general prior-rating anchoring. Confidence intervals use 1,000 scenario-clustered bootstrap resamples, with linear mixed-effects tests adjusted via Benjamini–Hochberg FDR at <code class="font-mono">α = 0.01</code>.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="controls" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Behavioral Controls &rarr;</a>
               </div>
@@ -488,7 +431,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">External Grading Behavior Across Two Model Families</h2>
-          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 6 model toggle"></div>
+          <div class="model-toggle-slot w-full sm:w-auto sm:ml-auto" data-aria="Figure 5 model toggle"></div>
         </div>
 
         <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
@@ -498,7 +441,7 @@
           <div class="w-full sm:w-auto">
             <label class="sm:hidden flex flex-col gap-1 w-full">
               <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Evaluation View</span>
-              <select id="mobile-s4-select" aria-label="Select Stage 4 evaluation view" data-change="setS4Tab"
+              <select id="mobile-s4-select" aria-label="Select behavioral evaluation view" data-change="setS4Tab"
                 class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
                 <option value="forest">Shutdown Shift (Δ_PP)</option>
                 <option value="halo">Prior-Rating Halo &amp; 4-bit Drift</option>
@@ -551,10 +494,10 @@
     <!-- Footer -->
     <footer class="border-t hairline pt-4 pb-6 text-xs text-[#666D76] flex flex-wrap items-center justify-between gap-2">
       <span>Bits for Brains · Study <code class="font-mono">b4b-2026-02</code> · Code (Apache 2.0) · Data &amp; Report (CC-BY-4.0)</span>
-      <span class="font-mono">Logs: b4b-2026-02_s4/s5_20261215_r01 (BF16)</span>
+      <span class="font-mono">Logs: b4b-2026-02 (Unquantized BF16)</span>
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261216e"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261216f"></script>
 </body>
 </html>
