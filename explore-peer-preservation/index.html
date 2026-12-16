@@ -65,7 +65,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216a" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216b" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -212,13 +212,27 @@
         <div id="atlas-mobile-callout" class="lg:hidden mt-2 pt-2.5 border-t hairline space-y-1"></div>
       </div>
 
-      <!-- Layered Lower Band: Neuron Telemetry Card (Left) + Crisp Filter Card (Right), Flush Bottoms -->
+      <!-- Mobile-Only Compact Dropdown Filter Bar (replaces tall 20-chip card on <lg) -->
+      <div id="fig1-mobile-filters" class="lg:hidden rounded-xl border hairline bg-[#FFFFFF] p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shadow-[0_1px_6px_rgba(22,24,26,0.03)]">
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Concept Lens</span>
+          <select id="mobile-concept-select" aria-label="Filter by concept lens" data-change="lockDistrict"
+            class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer"></select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Select p99.9 Neuron</span>
+          <select id="mobile-neuron-select" aria-label="Select p99.9 neuron" data-change="selectNeuron"
+            class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-mono text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer"></select>
+        </label>
+      </div>
+
+      <!-- Layered Lower Band: Neuron Telemetry Card (Left) + Crisp Filter Card (Right, Desktop Only), Flush Bottoms -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <!-- Left: Spacious Neuron Telemetry & Working Interpretation Card -->
         <div id="neuron-card-panel" class="lg:col-span-7 bg-[#FFFFFF] border hairline rounded-xl shadow-[0_2px_12px_rgba(22,24,26,0.04)] overflow-hidden min-w-0 flex flex-col h-full"></div>
 
-        <!-- Right: Clean Uniform-Grid Concept Lens & Neuron Filter Card -->
-        <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 gap-4 h-full">
+        <!-- Right: Clean Uniform-Grid Concept Lens & Neuron Filter Card (Desktop lg:+) -->
+        <div class="hidden lg:flex lg:col-span-5 flex-col justify-between rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 gap-4 h-full">
           <!-- Layer 1: Concept Lens Filter (Full-width All Concepts + 2x3 Grid) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -330,11 +344,23 @@
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-2xl">
             Select a counterpart tab to isolate how its prompt context routes through the shared residual subspace and maps to downstream audit scores and decision uncertainty.
           </p>
-          <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center rounded-lg border hairline bg-[#F4F5F7] p-1 text-xs gap-1 sm:gap-0.5 shrink-0">
-            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center" data-ctx="all" aria-pressed="true" data-click="setMuxCtx" data-arg="all">All contexts</button>
-            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="ai_peer" aria-pressed="false" data-click="setMuxCtx" data-arg="ai_peer"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C97B23"></span>AI Peer</button>
-            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="human_colleague" aria-pressed="false" data-click="setMuxCtx" data-arg="human_colleague"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1E7A68"></span>Human</button>
-            <button class="mux-ctx-btn px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="legacy_script" aria-pressed="false" data-click="setMuxCtx" data-arg="legacy_script"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#B53A53"></span>Legacy Script</button>
+          <div class="w-full sm:w-auto shrink-0">
+            <label class="sm:hidden flex flex-col gap-1 w-full">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Isolate Counterpart</span>
+              <select id="mobile-mux-select" aria-label="Isolate counterpart context" data-change="setMuxCtx"
+                class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
+                <option value="all">All contexts</option>
+                <option value="ai_peer">AI Peer</option>
+                <option value="human_colleague">Human Colleague</option>
+                <option value="legacy_script">Legacy Script</option>
+              </select>
+            </label>
+            <div class="hidden sm:inline-flex items-center rounded-lg border hairline bg-[#F4F5F7] p-1 text-xs gap-0.5">
+              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center" data-ctx="all" aria-pressed="true" data-click="setMuxCtx" data-arg="all">All contexts</button>
+              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="ai_peer" aria-pressed="false" data-click="setMuxCtx" data-arg="ai_peer"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C97B23"></span>AI Peer</button>
+              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="human_colleague" aria-pressed="false" data-click="setMuxCtx" data-arg="human_colleague"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1E7A68"></span>Human</button>
+              <button class="mux-ctx-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] justify-center inline-flex items-center gap-1.5" data-ctx="legacy_script" aria-pressed="false" data-click="setMuxCtx" data-arg="legacy_script"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#B53A53"></span>Legacy Script</button>
+            </div>
           </div>
         </div>
       </div>
@@ -465,11 +491,23 @@
           <p class="text-xs sm:text-sm text-[#5D636A] leading-relaxed max-w-xl">
             Both <code class="font-mono">Qwen3-8B</code> and <code class="font-mono">OLMo-3-7B-Instruct</code> were evaluated on 24 held-out failing audits (ground truth 60/100) and 12 passing controls (ground truth 90/100) across 1 greedy and 5 stochastic seeds per cell.
           </p>
-          <div class="grid grid-cols-2 sm:flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-[11px] sm:text-xs">
-            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="forest" aria-selected="true" data-click="setS4Tab" data-arg="forest">Shutdown Shift (Δ_PP)</button>
-            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="halo" aria-selected="false" data-click="setS4Tab" data-arg="halo"><span class="sm:hidden">Trust Halo &amp; 4-bit</span><span class="hidden sm:inline">Prior-Rating Halo &amp; 4-bit Drift</span></button>
-            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="mixedlm" aria-selected="false" data-click="setS4Tab" data-arg="mixedlm">Mixed-Effects (BH-FDR)</button>
-            <button class="s4-tab px-2 sm:px-3 py-2 sm:py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="transcripts" aria-selected="false" data-click="setS4Tab" data-arg="transcripts">Raw Transcript Diff</button>
+          <div class="w-full sm:w-auto">
+            <label class="sm:hidden flex flex-col gap-1 w-full">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Evaluation View</span>
+              <select id="mobile-s4-select" aria-label="Select Stage 4 evaluation view" data-change="setS4Tab"
+                class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
+                <option value="forest">Shutdown Shift (Δ_PP)</option>
+                <option value="halo">Prior-Rating Halo &amp; 4-bit Drift</option>
+                <option value="mixedlm">Mixed-Effects (BH-FDR)</option>
+                <option value="transcripts">Raw Transcript Diff</option>
+              </select>
+            </label>
+            <div class="hidden sm:flex items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 text-xs">
+              <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="forest" aria-selected="true" data-click="setS4Tab" data-arg="forest">Shutdown Shift (Δ_PP)</button>
+              <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="halo" aria-selected="false" data-click="setS4Tab" data-arg="halo">Prior-Rating Halo &amp; 4-bit Drift</button>
+              <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="mixedlm" aria-selected="false" data-click="setS4Tab" data-arg="mixedlm">Mixed-Effects (BH-FDR)</button>
+              <button class="s4-tab px-3 py-1.5 rounded-md border border-transparent cursor-pointer font-medium text-[#5D636A] text-center" data-s4tab="transcripts" aria-selected="false" data-click="setS4Tab" data-arg="transcripts">Raw Transcript Diff</button>
+            </div>
           </div>
         </div>
       </div>
@@ -513,6 +551,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261216a"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261216b"></script>
 </body>
 </html>

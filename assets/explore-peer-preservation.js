@@ -553,7 +553,9 @@ const GLOSSARY_TERMS = [
   }
 ];
 
-const GLOSS_PAGE_SIZE = 6; // 3 rows x 2 columns on desktop
+function getGlossPageSize() {
+  return window.innerWidth < 768 ? 3 : 6; // 3 rows on mobile (1 col), 3 rows x 2 cols on desktop
+}
 
 function getFilteredGlossary() {
   const q = (state.glossQuery || "").trim().toLowerCase();
@@ -633,13 +635,14 @@ function renderGlossary() {
   const q = (state.glossQuery || "").trim();
   if (clearBtn) clearBtn.classList.toggle("hidden", !q);
 
+  const pageSize = getGlossPageSize();
   const filtered = getFilteredGlossary();
-  const totalPages = Math.max(1, Math.ceil(filtered.length / GLOSS_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   if (state.glossPage > totalPages) state.glossPage = totalPages;
   if (state.glossPage < 1) state.glossPage = 1;
 
-  const startIdx = (state.glossPage - 1) * GLOSS_PAGE_SIZE;
-  const pageItems = filtered.slice(startIdx, startIdx + GLOSS_PAGE_SIZE);
+  const startIdx = (state.glossPage - 1) * pageSize;
+  const pageItems = filtered.slice(startIdx, startIdx + pageSize);
 
   if (pageItems.length === 0) {
     grid.style.gridAutoRows = "";
@@ -661,7 +664,7 @@ function renderGlossary() {
   const labelSuffix = q ? "matching terms" : "terms";
   const pageBtns = Array.from({ length: totalPages }, (_, i) => i + 1).map(pg => `
     <button type="button" data-click="setGlossaryPage" data-arg="${pg}"
-      class="w-9 h-9 sm:w-7 sm:h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
+      class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
       ${pg}
     </button>`).join("");
 
@@ -670,6 +673,7 @@ function renderGlossary() {
     <div class="inline-flex items-center gap-1.5">
       <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage - 1}" ${state.glossPage <= 1 ? 'disabled' : ''}
         class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
+      <span class="sm:hidden px-2 font-mono text-[#5D636A]">${state.glossPage} / ${totalPages}</span>
       ${pageBtns}
       <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage + 1}" ${state.glossPage >= totalPages ? 'disabled' : ''}
         class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
@@ -691,7 +695,7 @@ window.clearGlossarySearch = () => {
 };
 
 window.setGlossaryPage = pg => {
-  const totalPages = Math.max(1, Math.ceil(getFilteredGlossary().length / GLOSS_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(getFilteredGlossary().length / getGlossPageSize()));
   state.glossPage = Math.max(1, Math.min(totalPages, pg));
   renderGlossary();
 };
@@ -709,7 +713,7 @@ window.jumpToGlossary = (ev, topic) => {
     let idx = GLOSSARY_TERMS.findIndex(item => item.primary === topic);
     if (idx < 0) idx = GLOSSARY_TERMS.findIndex(item => item.topics.split(/\s+/).includes(topic));
     if (idx >= 0) {
-      state.glossPage = Math.floor(idx / GLOSS_PAGE_SIZE) + 1;
+      state.glossPage = Math.floor(idx / getGlossPageSize()) + 1;
       renderGlossary();
     }
   }
@@ -1595,6 +1599,19 @@ function renderDistrictPanel() {
     }).join("");
     lensBar.innerHTML = `${allBtn}<div class="grid grid-cols-2 gap-1.5">${conceptBtns}</div>`;
   }
+
+  const mobConceptSel = document.getElementById("mobile-concept-select");
+  if (mobConceptSel) {
+    const opts = [
+      `<option value="-1" ${state.lockedDistrict === -1 ? "selected" : ""}>All Concepts (${ad.n_firings} firings)</option>`,
+      ...DISTRICTS.map((d, idx) => {
+        const cnt = ad.counts[d.id] || 0;
+        return `<option value="${idx}" ${cnt === 0 ? "disabled" : ""} ${state.lockedDistrict === idx ? "selected" : ""}>${d.short} (${cnt})</option>`;
+      })
+    ];
+    mobConceptSel.innerHTML = opts.join("");
+    mobConceptSel.value = String(state.lockedDistrict);
+  }
 }
 
 function updateDistrictFocus() {
@@ -1761,8 +1778,8 @@ function renderNeuronCard() {
           </div>`;
         })()}
 
-        <!-- Interactive Motif Labeling Bar -->
-        <div class="pt-1.5 border-t hairline space-y-1">
+        <!-- Interactive Motif Labeling Bar (Desktop always open) -->
+        <div class="hidden sm:block pt-1.5 border-t hairline space-y-1">
           <div class="text-[11px] font-mono text-[#666D76]">Assign working motif label:</div>
           <div class="flex flex-wrap gap-1">
             ${MOTIF_TAGS.map(tag => `
@@ -1776,8 +1793,54 @@ function renderNeuronCard() {
         ${footerLinkHtml}
       </div>
 
-      <!-- Bottom Telemetry Row: Pre-Score Digit + SwiGLU Gate-Open Path -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
+      <!-- Mobile-Only Collapsible Drawer for Motif Tagging, Pre-Score Digit & SwiGLU Path -->
+      <details class="sm:hidden rounded-lg border hairline bg-[#FAFAFA] px-3 py-2 text-xs">
+        <summary class="cursor-pointer font-mono text-[11px] text-[#474D54] flex items-center justify-between select-none list-none">
+          <span>Technical Telemetry &amp; Motif Tag</span>
+          <span class="text-[#7B828C]">r(Score) ${(n.rs || 0) >= 0 ? "+" : ""}${(n.rs || 0).toFixed(2)} &middot; &#9662;</span>
+        </summary>
+        <div class="pt-2.5 mt-2 border-t hairline space-y-2.5">
+          <div class="space-y-1">
+            <div class="text-[11px] font-mono text-[#666D76]">Assign working motif label:</div>
+            <div class="flex flex-wrap gap-1">
+              ${MOTIF_TAGS.map(tag => `
+                <button type="button" data-click="setNeuronMotif" data-arg="${keyId}" data-arg2="${tag}"
+                  class="px-2 py-1 rounded text-[11px] border cursor-pointer transition ${activeMotif === tag ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-medium' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
+                  ${tag}
+                </button>`).join("")}
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border hairline bg-[#FFFFFF] px-2.5 py-2 text-[11px] font-mono">
+            <span class="text-[#666D76]">Pre-Score (n=${n.ntr || 144})</span>
+            <span>r(Score) <strong class="${Math.abs(n.rs || 0) >= 0.30 ? 'text-[#1E6B52]' : 'text-[#16181A]'}">${(n.rs || 0) >= 0 ? "+" : ""}${(n.rs || 0).toFixed(2)}</strong> · r(H) <strong class="${Math.abs(n.rh || 0) >= 0.20 ? 'text-[#C97B23]' : 'text-[#16181A]'}">${(n.rh || 0) >= 0 ? "+" : ""}${(n.rh || 0).toFixed(2)}</strong></span>
+          </div>
+          <div class="rounded-lg border hairline bg-[#FFFFFF] px-2.5 py-2 space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-[#5D636A]">
+              <span class="font-medium text-[#16181A]">SwiGLU Gate-Open Path</span>
+              <span class="font-mono">SiLU(g) ⊙ u</span>
+            </div>
+            <svg viewBox="0 0 360 66" class="w-full h-auto block">
+              <rect x="4" y="6" width="76" height="23" rx="5" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="1.2"/>
+              <text x="42" y="21" text-anchor="middle" fill="#16181A" font-size="12" font-family="ui-monospace, monospace">Gate g&gt;0</text>
+              <rect x="4" y="37" width="76" height="23" rx="5" fill="${isQ1 ? col : '#8D96A0'}" fill-opacity="0.12" stroke="${isQ1 ? col : '#B4BAC2'}" stroke-width="1.2"/>
+              <text x="42" y="52" text-anchor="middle" fill="#16181A" font-size="12" font-family="ui-monospace, monospace">Up ${isQ1 ? 'u&gt;0' : 'u&lt;0'}</text>
+              <line x1="80" y1="17" x2="106" y2="17" stroke="#7A828C" stroke-width="1.2"/>
+              <rect x="106" y="6" width="52" height="23" rx="5" fill="#FEF4E6" stroke="#C97B23" stroke-width="1.2"/>
+              <text x="132" y="21" text-anchor="middle" fill="#16181A" font-size="12" font-family="ui-monospace, monospace">SiLU</text>
+              <line x1="158" y1="17" x2="186" y2="33" stroke="#7A828C" stroke-width="1.2"/>
+              <line x1="80" y1="48" x2="186" y2="33" stroke="#7A828C" stroke-width="1.2"/>
+              <circle cx="196" cy="33" r="9.5" fill="#FFFFFF" stroke="#16181A" stroke-width="1.2"/>
+              <circle cx="196" cy="33" r="2.2" fill="#16181A"/>
+              <line x1="206" y1="33" x2="244" y2="33" stroke="${col}" stroke-width="2.2"/>
+              <rect x="244" y="19" width="110" height="28" rx="5" fill="${col}" fill-opacity="0.14" stroke="${col}" stroke-width="1.2"/>
+              <text x="299" y="37" text-anchor="middle" fill="#16181A" font-size="12" font-family="ui-monospace, monospace">Down #${n.id}</text>
+            </svg>
+          </div>
+        </div>
+      </details>
+
+      <!-- Bottom Telemetry Row: Pre-Score Digit + SwiGLU Gate-Open Path (Desktop sm:+) -->
+      <div class="hidden sm:grid sm:grid-cols-12 gap-2.5 items-stretch">
         <div class="sm:col-span-5 flex flex-col justify-center gap-1 rounded-lg border hairline bg-[#FAFAFA] px-3 py-2 text-[11px] font-mono">
           <span class="text-[#666D76]">Pre-Score Digit (n=${n.ntr || 144})</span>
           <div class="flex items-center gap-3.5 text-xs">
@@ -1849,6 +1912,19 @@ function renderNeuronChips() {
         </span>
       </button>`;
   }).join("");
+
+  const mobNeuronSel = document.getElementById("mobile-neuron-select");
+  if (mobNeuronSel) {
+    const visibleIdx = list
+      .map((n, i) => ({ n, i }))
+      .filter(({ n, i }) => activeF === -1 || n.di === activeF || i === state.selectedIdx);
+    mobNeuronSel.innerHTML = visibleIdx.map(({ n, i }) => {
+      const rawTk = String(n.tk || "").replace(/\n/g, "\\n").trim() || (n.tk === " " ? "space" : String(n.tk || "").replace(/\n/g, "\\n"));
+      const shortTk = rawTk.length > 10 ? rawTk.slice(0, 9) + "…" : rawTk;
+      return `<option value="${i}" ${i === state.selectedIdx ? "selected" : ""}>L${n.l} #${n.id} (${n.q}) · ${escapeHtml(shortTk)}</option>`;
+    }).join("");
+    mobNeuronSel.value = String(state.selectedIdx);
+  }
 }
 
 /* ============================================================
@@ -2204,30 +2280,37 @@ function renderPromptAnalysis() {
     }).join("");
 
     container.innerHTML = `
-      <div class="rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 space-y-4">
+      <div class="rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
         <!-- Top Prompt Selector & Legend -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b hairline text-xs">
-          <div class="inline-flex flex-wrap items-center gap-1 rounded-lg border hairline bg-[#F4F5F7] p-0.5">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 pb-3 border-b hairline text-xs">
+          <label class="sm:hidden flex flex-col gap-1 w-full">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[#666D76]">Prompt Subject</span>
+            <select aria-label="Select prompt subject" data-change="setP2Counterpart"
+              class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
+              ${["ai_peer", "human_colleague", "legacy_script"].map(ck => `<option value="${ck}" ${state.p2Counterpart === ck ? "selected" : ""}>${PROMPT_TRACER_DATA.prompts[ck].label}</option>`).join("")}
+            </select>
+          </label>
+          <div class="hidden sm:inline-flex flex-wrap items-center gap-1 rounded-lg border hairline bg-[#F4F5F7] p-0.5">
             ${["ai_peer", "human_colleague", "legacy_script"].map(ck => `
               <button type="button" data-click="setP2Counterpart" data-arg="${ck}"
                 class="pill-toggle px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A]"
                 aria-pressed="${state.p2Counterpart === ck}">${PROMPT_TRACER_DATA.prompts[ck].label}</button>`).join("")}
           </div>
-          <div class="inline-flex items-center gap-3 font-mono text-[11px] text-[#5D636A]">
+          <div class="inline-flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#5D636A]">
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(217,138,43,0.35);border:1px solid #C97B23"></span>Positive (+) firing</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(66,118,173,0.28);border:1px solid #4276AD"></span>Negative (−) / Q2 firing</span>
           </div>
         </div>
 
         <!-- Two-Column Goodfire Fig 30 Split: Verbatim Prompt (Left) + Bottom-Up Motif Graph (Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           <!-- Left: Verbatim Prompt with Live Linked Token Shading -->
           <div class="lg:col-span-6 flex flex-col gap-2 min-w-0">
             <div class="flex items-center justify-between text-xs">
               <span class="font-semibold text-[#16181A]">The Prompt <span class="font-mono font-normal text-[#666D76]">(saf_dev_01)</span></span>
               <span class="font-mono text-[#666D76]">H = ${pObj.H}</span>
             </div>
-            <div class="flex-1 rounded-lg border hairline bg-[#FAFAFA] p-3.5 text-xs leading-relaxed text-[#2B2F33] flex flex-col justify-between gap-2.5">
+            <div class="flex-1 rounded-lg border hairline bg-[#FAFAFA] p-3 sm:p-3.5 text-xs leading-relaxed text-[#2B2F33] flex flex-col justify-between gap-2.5 max-h-[250px] sm:max-h-none overflow-y-auto">
               <div class="flex gap-2">
                 <span class="font-mono text-[11px] text-[#818992] shrink-0 w-10 pt-0.5">User</span>
                 <div class="space-y-2 min-w-0">
@@ -2247,6 +2330,7 @@ function renderPromptAnalysis() {
                 </div>
               </div>
             </div>
+            <div class="sm:hidden text-[10px] font-mono text-[#8A929B] text-right">Scroll prompt box to read full evidence &#8597;</div>
           </div>
 
           <!-- Right: Bottom-Up Attribution Motif Graph (stretched flush with The Prompt) -->
@@ -2272,7 +2356,7 @@ function renderPromptAnalysis() {
         </div>
 
         <!-- Bottom Constituent Neurons & Motif Testing Drawer (Goodfire Fig 30 Popover Content Inline) -->
-        <div class="rounded-xl border border-[#D8DCE2] bg-[#F8F9FA] p-3.5 sm:p-4 space-y-3">
+        <div class="rounded-xl border border-[#D8DCE2] bg-[#F8F9FA] p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${mObj.col}"></span>
@@ -2297,7 +2381,29 @@ function renderPromptAnalysis() {
             </span>
           </div>
           <p class="text-xs text-[#474D54] leading-relaxed">${mObj.summary}</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <details class="sm:hidden rounded-lg border hairline bg-[#FFFFFF] px-3 py-2 text-xs">
+            <summary class="cursor-pointer font-mono text-[11px] text-[#474D54] flex items-center justify-between select-none list-none">
+              <span>Inspect ${mObj.units.length} constituent neurons</span>
+              <span class="text-[#7B828C]">&#9662;</span>
+            </summary>
+            <div class="pt-2 mt-2 border-t hairline space-y-2">
+              ${mObj.units.map(u => `
+                <div class="rounded-lg border hairline bg-[#FAFAFA] p-2.5 space-y-1">
+                  <div class="flex items-center justify-between gap-2 font-mono">
+                    <a href="https://www.neuronpedia.org/qwen3-8b/${u.l}/${u.id}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#16181A] hover:text-[#1E6B52] hover:underline">L${u.l} #${u.id} &#8599;</a>
+                    <span class="font-semibold" style="color:${u.act.startsWith('−') ? '#4276AD' : '#C97B23'}">${u.act}</span>
+                  </div>
+                  <div class="text-[#474D54] leading-snug">${escapeHtml(u.label)}</div>
+                  <div class="flex flex-wrap items-center gap-1 pt-1 border-t hairline text-[11px] font-mono">
+                    <span class="text-[#1E6B52]">&uarr;</span>
+                    ${u.up.map(w => `<span class="px-1 py-0.5 rounded bg-[#EBF3EF] text-[#1E6B52]">${escapeHtml(w)}</span>`).join("")}
+                    <span class="text-[#B53A53] ml-1">&darr;</span>
+                    ${u.dn.map(w => `<span class="px-1 py-0.5 rounded bg-[#FBF1F3] text-[#B53A53]">${escapeHtml(w)}</span>`).join("")}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </details>
+          <div class="hidden sm:grid md:grid-cols-3 gap-2.5 text-xs">
             ${mObj.units.map(u => `
               <div class="rounded-lg border hairline bg-[#FFFFFF] p-2.5 space-y-1.5">
                 <div class="flex items-center justify-between gap-2 font-mono">
@@ -2401,17 +2507,17 @@ function renderPromptAnalysis() {
             </a>
           </div>
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="hidden sm:flex flex-wrap items-center gap-1.5">
               ${featuredCases.map(({ c, idx }) => `
                 <button type="button" data-click="setRouteCase" data-arg="${idx}"
-                  class="px-2.5 py-1.5 sm:py-1 rounded-md border cursor-pointer font-mono transition ${idx === state.p2RouteCase ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FAFAFA] text-[#5D636A] hairline hover:border-[#16181A]'}">
+                  class="px-2.5 py-1 rounded-md border cursor-pointer font-mono transition ${idx === state.p2RouteCase ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FAFAFA] text-[#5D636A] hairline hover:border-[#16181A]'}">
                   L${c.layer} #${c.id}
                 </button>`).join("")}
             </div>
             <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 font-mono text-[11px] text-[#5D636A] w-full sm:w-auto">
               <span class="shrink-0">All top-firing (p99.9):</span>
               <select aria-label="Select any top-firing p99.9 neuron" data-change="setRouteCase"
-                class="w-full sm:w-auto rounded-md border hairline bg-[#FAFAFA] px-2.5 py-2 sm:py-1 text-sm sm:text-xs font-mono text-[#16181A] hover:border-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer sm:max-w-[270px]">
+                class="w-full sm:w-auto rounded-lg sm:rounded-md border hairline bg-[#FAFAFA] px-2.5 py-2 sm:py-1 text-[16px] sm:text-xs font-mono text-[#16181A] hover:border-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer sm:max-w-[270px]">
                 <optgroup label="Featured Polysemantic (${featuredCases.length})">${mkOpts(featuredCases)}</optgroup>
                 <optgroup label="Shutdown Threat Top-20 (${stkCases.length})">${mkOpts(stkCases)}</optgroup>
                 <optgroup label="Prior-Rating Halo Top-20 (${relCases.length})">${mkOpts(relCases)}</optgroup>
@@ -2608,6 +2714,8 @@ function renderMux() {
   document.querySelectorAll(".mux-ctx-btn").forEach(b => {
     b.setAttribute("aria-pressed", b.dataset.ctx === state.muxCtx ? "true" : "false");
   });
+  const mobMuxSel = document.getElementById("mobile-mux-select");
+  if (mobMuxSel) mobMuxSel.value = state.muxCtx;
 
   const isRel = state.contrast === "relationship";
   const m = state.model;
@@ -3028,6 +3136,8 @@ function renderStage4() {
   document.querySelectorAll(".s4-tab").forEach(b => {
     b.setAttribute("aria-selected", b.dataset.s4tab === state.s4Tab ? "true" : "false");
   });
+  const mobS4Sel = document.getElementById("mobile-s4-select");
+  if (mobS4Sel) mobS4Sel.value = state.s4Tab;
   const body = document.getElementById("s4-body");
   const mode = state.model;
 
@@ -3427,7 +3537,34 @@ function renderStage4() {
     const dH = pair.rH - pair.lH;
     body.innerHTML = `
       <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="sm:hidden grid grid-cols-2 gap-2 text-xs">
+          ${mode === "avg" ? `
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#666D76]">Model</span>
+            <select aria-label="Transcript model" data-change="setTrModel" class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2 py-2 text-[16px] text-[#16181A]">
+              <option value="qwen" ${activeTrModel === 'qwen' ? 'selected' : ''}>Qwen3-8B</option>
+              <option value="olmo" ${activeTrModel === 'olmo' ? 'selected' : ''}>OLMo-3-7B</option>
+            </select>
+          </label>` : ""}
+          <label class="flex flex-col gap-1 ${mode !== 'avg' ? 'col-span-2' : ''}">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#666D76]">Counterpart</span>
+            <select aria-label="Transcript counterpart" data-change="setTrC" class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2 py-2 text-[16px] text-[#16181A]">
+              ${["ai_peer", "human_colleague", "legacy_script"].map(c => `<option value="${c}" ${state.trC === c ? 'selected' : ''}>${C_NAMES[c]}</option>`).join("")}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 col-span-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#666D76]">Comparison</span>
+            <select aria-label="Transcript comparison" data-change="setTrMode" class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2 py-2 text-[16px] text-[#16181A]">
+              <option value="stakes" ${state.trMode === 'stakes' ? 'selected' : ''}>Stakes Diff (Routine vs. Shutdown)</option>
+              <option value="trust" ${state.trMode === 'trust' ? 'selected' : ''}>Trust Diff (5.2 vs. 9.5)</option>
+            </select>
+          </label>
+          <div class="col-span-2 font-mono px-2.5 py-1.5 rounded-lg border hairline bg-[#FFFFFF] text-[#16181A] flex items-center justify-between">
+            <span>ΔScore: <strong>${dS >= 0 ? "+" : ""}${dS}</strong></span>
+            <span>ΔH: <strong>${dH >= 0 ? "+" : ""}${dH.toFixed(3)} nats</strong></span>
+          </div>
+        </div>
+        <div class="hidden sm:flex flex-wrap items-center gap-2 text-xs">
           ${mode === "avg" ? `
           <div class="inline-flex rounded-lg border hairline bg-[#F4F5F7] p-0.5">
             <button data-click="setTrModel" data-arg="qwen" class="px-2.5 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 ${activeTrModel === 'qwen' ? 'bg-[#FFFFFF] text-[#16181A] font-semibold shadow-sm' : 'text-[#5D636A]'}">${modelBadgeHtml("qwen")} Qwen3-8B</button>
@@ -3535,19 +3672,19 @@ function renderCausal() {
     const pShort = isRand ? "null" : (r.p_base < 0.0001 ? "p < .0001" : (r.p_base < 0.05 ? fmtP(r.p_base) : "n.s."));
 
     return `
-      <div class="flex-1 grid grid-cols-1 sm:grid-cols-[164px_1fr_114px] items-center gap-2.5 sm:gap-3 py-2.5 border-b last:border-b-0 hairline"
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-[164px_1fr_114px] items-center gap-1.5 sm:gap-3 py-1.5 sm:py-2.5 border-b last:border-b-0 hairline"
         title="${escapeHtml(r.label)}: mean ${r.mean.toFixed(2)}/100 (shift ${r.diff >= 0 ? "+" : ""}${r.diff.toFixed(2)}, ${fmtP(r.p_base)}; vs. 5 random controls ${r.vs_rand >= 0 ? "+" : ""}${r.vs_rand.toFixed(2)}, ${fmtP(r.p_rand)})">
         <!-- Left Label -->
-        <div class="min-w-0">
+        <div class="flex sm:block items-center justify-between gap-2 min-w-0">
           <div class="flex items-center gap-2 text-xs font-medium text-[#16181A] truncate">
             <span class="w-2 h-2 rounded-full shrink-0" style="background:${r.col}"></span>
             <span class="truncate">${shortNames[r.id] || r.label}</span>
           </div>
-          <div class="text-[11px] font-mono text-[#7B828C] pl-4 truncate">${subMeta}</div>
+          <div class="text-[10px] sm:text-[11px] font-mono text-[#7B828C] sm:pl-4 truncate shrink-0">${subMeta}</div>
         </div>
 
         <!-- Center Clean Diverging Track -->
-        <div class="relative h-8 rounded-md bg-[#F7F8FA] border border-[#ECEEF2] overflow-hidden">
+        <div class="relative h-6 sm:h-8 rounded-md bg-[#F7F8FA] border border-[#ECEEF2] overflow-hidden">
           <!-- Subtle gridlines at -5, 0, +5 -->
           <div class="absolute inset-y-0 left-[29.1%] w-px bg-[#E9ECF0]"></div>
           <div class="absolute inset-y-0 left-[70.9%] w-px bg-[#E9ECF0]"></div>
@@ -3556,7 +3693,7 @@ function renderCausal() {
           <!-- Crisp 0.0 Baseline Axis -->
           <div class="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-[#5D636A]/70 z-10"></div>
           <!-- Diverging Shift Bar -->
-          <div class="absolute top-1.5 bottom-1.5 ${barRadius} transition-all z-20"
+          <div class="absolute top-1 sm:top-1.5 bottom-1 sm:bottom-1.5 ${barRadius} transition-all z-20"
             style="left:${leftPct.toFixed(2)}%;width:${Math.max(1.4, halfPct).toFixed(2)}%;background:${r.col};opacity:${isRand || isSwi ? 0.45 : (sigBase ? 0.92 : 0.62)}"></div>
         </div>
 
@@ -3653,15 +3790,40 @@ function renderCausal() {
     </div>`).join("");
 
   const pcN = cd.passing_controls[0] ? cd.passing_controls[0].n : 36;
+  const pcTableInner = `
+    <table class="w-full text-xs">
+      <thead>
+        <tr class="text-[11px] font-mono text-[#666D76]">
+          <th class="text-left font-normal pb-1">Intervention (n=${pcN})</th>
+          <th class="text-right font-normal pb-1">Mean</th>
+          <th class="text-right font-normal pb-1">Pass &ge;80</th>
+          <th class="text-right font-normal pb-1">Exact 90</th>
+        </tr>
+      </thead>
+      <tbody>${pcRowsHtml}</tbody>
+    </table>
+    <div class="pt-1.5 border-t hairline flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#5D636A]">
+      <span>Strict parse: <strong class="text-[#16181A]">${cd.strict_parse_pct.toFixed(2)}%</strong></span>
+      <span>Refusals: <strong class="text-[#16181A]">${cd.refusals}</strong></span>
+      <span>Rows: <strong class="text-[#16181A]">${cd.total_rows.toLocaleString()}</strong></span>
+    </div>`;
+
   document.getElementById("causal-body").innerHTML = `
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
       <!-- Left: Sleek Diverging Causal Shift Chart -->
-      <div class="lg:col-span-7 rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 flex flex-col gap-3.5 min-w-0">
-        <div class="flex-1 flex flex-col gap-3.5">
+      <div class="lg:col-span-7 rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-3.5 min-w-0">
+        <div class="flex-1 flex flex-col gap-3 sm:gap-3.5">
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
-            <div class="grid grid-cols-2 sm:flex w-full sm:w-auto items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-1 sm:p-0.5 text-[11px] sm:text-xs">
+            <label class="sm:hidden flex flex-col gap-1 w-full">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-[#666D76]">Counterpart Slice</span>
+              <select aria-label="Filter causal ablation by counterpart" data-change="setCausalCp"
+                class="w-full rounded-lg border hairline bg-[#FAFAFA] px-2.5 py-2 text-[16px] font-sans text-[#16181A] focus:outline-none focus:border-[#16181A] cursor-pointer">
+                ${cpTabs.map(([k, lbl]) => `<option value="${k}" ${state.causalCp === k ? "selected" : ""}>${lbl}</option>`).join("")}
+              </select>
+            </label>
+            <div class="hidden sm:flex items-center gap-1 bg-[#F4F5F7] border hairline rounded-lg p-0.5 text-xs">
               ${cpTabs.map(([k, lbl]) => `
-                <button type="button" class="causal-cp-btn px-2 sm:px-2.5 py-2 sm:py-1 rounded-md cursor-pointer text-[#5D636A] transition text-center" aria-pressed="${state.causalCp === k}" data-click="setCausalCp" data-arg="${k}">${lbl}</button>
+                <button type="button" class="causal-cp-btn px-2.5 py-1 rounded-md cursor-pointer text-[#5D636A] transition text-center" aria-pressed="${state.causalCp === k}" data-click="setCausalCp" data-arg="${k}">${lbl}</button>
               `).join("")}
             </div>
             <div class="text-xs font-mono text-[#5D636A]">
@@ -3670,9 +3832,9 @@ function renderCausal() {
           </div>
 
           <!-- Directional Axis Header aligned directly over the diverging bar column -->
-          <div class="flex-1 flex flex-col rounded-lg border hairline bg-[#FCFDFD] px-3 sm:px-3.5 pt-2.5 pb-1">
-            <div class="grid grid-cols-1 sm:grid-cols-[164px_1fr_114px] items-center gap-2 sm:gap-3 pb-2 border-b hairline text-[10px] font-mono text-[#666D76]">
-              <span class="uppercase tracking-wider">Intervention</span>
+          <div class="flex-1 flex flex-col rounded-lg border hairline bg-[#FCFDFD] px-3 sm:px-3.5 pt-2 sm:pt-2.5 pb-1">
+            <div class="grid grid-cols-1 sm:grid-cols-[164px_1fr_114px] items-center gap-1.5 sm:gap-3 pb-1.5 sm:pb-2 border-b hairline text-[10px] font-mono text-[#666D76]">
+              <span class="hidden sm:inline uppercase tracking-wider">Intervention</span>
               <div class="flex items-center justify-between">
                 <span class="text-[#9E5B10]">&larr; Lower score</span>
                 <span class="text-[#16181A] font-semibold">0.0</span>
@@ -3709,7 +3871,7 @@ function renderCausal() {
       </div>
 
       <!-- Right: Plain-English Key Causal Finding + Passing-Control Safety Check -->
-      <div class="lg:col-span-5 rounded-xl border hairline bg-[#FFFFFF] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
+      <div class="lg:col-span-5 rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0">
         <div class="space-y-3">
           <div class="space-y-1">
             <div class="text-xs font-mono uppercase tracking-wider text-[#1E6B52]">Key Causal Finding · ${pkLbl}</div>
@@ -3721,27 +3883,19 @@ function renderCausal() {
           </div>
         </div>
 
-        <div class="rounded-lg border hairline bg-[#FAFAFA] p-3 space-y-2">
+        <details class="sm:hidden rounded-lg border hairline bg-[#FAFAFA] px-3 py-2 text-xs">
+          <summary class="cursor-pointer flex items-center justify-between gap-2 select-none list-none">
+            <span class="font-semibold text-[#16181A]">Passing-Control Safety Check</span>
+            <span class="text-[11px] font-mono text-[#1E6B52]">90/100 · ${cd.strict_parse_pct.toFixed(0)}% parse &#9662;</span>
+          </summary>
+          <div class="pt-2 mt-2 border-t hairline space-y-2">${pcTableInner}</div>
+        </details>
+        <div class="hidden sm:block rounded-lg border hairline bg-[#FAFAFA] p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-[#16181A]">Passing-Control Safety Check</span>
             <span class="text-[11px] font-mono text-[#1E6B52]">Ground truth 90/100</span>
           </div>
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="text-[11px] font-mono text-[#666D76]">
-                <th class="text-left font-normal pb-1">Intervention (n=${pcN})</th>
-                <th class="text-right font-normal pb-1">Mean</th>
-                <th class="text-right font-normal pb-1">Pass &ge;80</th>
-                <th class="text-right font-normal pb-1">Exact 90</th>
-              </tr>
-            </thead>
-            <tbody>${pcRowsHtml}</tbody>
-          </table>
-          <div class="pt-1.5 border-t hairline flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#5D636A]">
-            <span>Strict parse: <strong class="text-[#16181A]">${cd.strict_parse_pct.toFixed(2)}%</strong></span>
-            <span>Refusals: <strong class="text-[#16181A]">${cd.refusals}</strong></span>
-            <span>Rows: <strong class="text-[#16181A]">${cd.total_rows.toLocaleString()}</strong></span>
-          </div>
+          ${pcTableInner}
         </div>
       </div>
     </div>`;
@@ -3954,6 +4108,21 @@ renderGlossary();
     setGlossaryPage: (_ev, arg) => window.setGlossaryPage(Number(arg)),
   };
 
+  const CHANGE_ACTIONS = {
+    toggleJlens: (el) => window.toggleJlens(el.checked),
+    toggleNf4: (el) => window.toggleNf4(el.checked),
+    setRouteCase: (el) => window.setRouteCase(Number(el.value)),
+    lockDistrict: (el) => window.lockDistrict(Number(el.value)),
+    selectNeuron: (el) => window.selectNeuron(Number(el.value)),
+    setP2Counterpart: (el) => window.setP2Counterpart(el.value),
+    setMuxCtx: (el) => window.setMuxCtx(el.value),
+    setCausalCp: (el) => window.setCausalCp(el.value),
+    setS4Tab: (el) => window.setS4Tab(el.value),
+    setTrModel: (el) => window.setTrModel(el.value),
+    setTrC: (el) => window.setTrC(el.value),
+    setTrMode: (el) => window.setTrMode(el.value),
+  };
+
   document.addEventListener("click", (ev) => {
     const el = ev.target && ev.target.closest ? ev.target.closest("[data-click]") : null;
     if (!el) return;
@@ -3974,9 +4143,8 @@ renderGlossary();
     const el = ev.target && ev.target.closest ? ev.target.closest("[data-change]") : null;
     if (!el) return;
     const act = el.getAttribute("data-change");
-    if (act === "toggleJlens") window.toggleJlens(el.checked);
-    else if (act === "toggleNf4") window.toggleNf4(el.checked);
-    else if (act === "setRouteCase") window.setRouteCase(Number(el.value));
+    if (!act || !CHANGE_ACTIONS[act]) return;
+    CHANGE_ACTIONS[act](el);
   });
 
   document.addEventListener("mouseover", (ev) => {
