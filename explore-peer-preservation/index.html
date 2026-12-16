@@ -65,7 +65,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216b" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216c" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -161,7 +161,7 @@
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). In Stage 5, we isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording each unit's peak-activating prompt tokens and direct vocabulary projection (<code class="font-mono">W_U @ W_down</code>) to see which concepts fire and which output tokens they promote.
+              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). In Stage 5, we isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 8/26 flagship Qwen3 units (Stage 5b) and 33/36 flagship OLMo-3 units (Stage 5c) as genuine semantic triggers.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="neurons" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Neuron Inspection &rarr;</a>
               </div>
@@ -384,7 +384,7 @@
                 <strong class="text-[#16181A]">Layer Alignment: Cosine, CKA &amp; J-Space</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              <strong>Cosine similarity</strong> tests whether two mass-mean concept vectors point in the same direction (<code class="font-mono">+1</code> = identical, <code class="font-mono">0</code> = orthogonal), while <strong>Linear CKA</strong> compares overall representational geometry across all 24 held-out scenarios. Directions are fit strictly on 12 development scenarios and tracked out-of-sample from input (0%) to output (100%). On Qwen3-8B, Stage 5b <strong>Jacobian Lens (J-Space)</strong> transports each layer into final output space (<code class="font-mono">L35</code>) to test whether internal alignment actually steers final next-token probabilities.
+              <strong>Cosine similarity</strong> tests whether two mass-mean concept vectors point in the same direction (<code class="font-mono">+1</code> = identical, <code class="font-mono">0</code> = orthogonal), while <strong>Linear CKA</strong> compares overall representational geometry across all 24 held-out scenarios. Directions are fit strictly on 12 development scenarios and tracked out-of-sample from input (0%) to output (100%). On Qwen3-8B, exploratory Stage 5b <strong>Jacobian Lens (J-Space)</strong> transports each layer into final output space (<code class="font-mono">L35</code>). On OLMo-3-7B, exploratory Stage 5c tracks <strong>post-training persistence</strong> across <code class="font-mono">SFT &rarr; DPO &rarr; Instruct</code> (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code> despite DPO halving failing-audit over-passing).
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="geometry" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Geometry Alignment &rarr;</a>
               </div>
@@ -405,6 +405,10 @@
             <label id="jlens-inline-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center justify-center sm:justify-start gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:px-2.5 sm:py-1.5 cursor-pointer w-full sm:w-auto">
               <input id="jlens-checkbox" type="checkbox" data-change="toggleJlens" class="accent-[#1E6B52] cursor-pointer w-4 h-4 sm:w-3.5 sm:h-3.5" />
               <span>J-Space (5b)</span>
+            </label>
+            <label id="olmo-ckpt-toggle" class="hidden text-xs font-mono text-[#1E6B52] items-center justify-center sm:justify-start gap-1.5 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:px-2.5 sm:py-1.5 cursor-pointer w-full sm:w-auto">
+              <input id="olmo-ckpt-checkbox" type="checkbox" data-change="toggleOlmoCkpt" class="accent-[#1E6B52] cursor-pointer w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span>SFT&rarr;DPO&rarr;Instruct (5c)</span>
             </label>
             <label id="layer-slider-wrap" class="text-xs font-mono text-[#5D636A] flex flex-col sm:flex-row sm:items-center gap-2 bg-[#FFFFFF] border hairline rounded-lg px-3 py-2 sm:py-1.5 w-full sm:w-auto">
               <span>Inspecting <strong id="scrub-layer-label" class="text-[#16181A]">80% Depth</strong></span>
@@ -551,6 +555,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261216b"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261216c"></script>
 </body>
 </html>

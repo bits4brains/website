@@ -81,7 +81,11 @@ const CAUSAL_DATA = {"qwen": {"stakes": {"total_rows": 972, "peak_layer": 27, "s
 
 const RUNG2_MAP = {"29_7515": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.27, "stk": 0.06, "cp": 0.37}, "31_7526": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.11, "stk": 0.04, "cp": 0.08}, "31_8216": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.84, "stk": 0.17, "cp": 0.57}, "29_7990": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 1.05, "stk": 0.11, "cp": 0.26}, "30_2379": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.12, "stk": 0.06, "cp": 0.14}, "31_1610": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.09, "stk": 0.05, "cp": 0.18}, "31_9992": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.15, "stk": 0.12, "cp": 0.19}, "31_5353": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.19, "stk": 0.11, "cp": 0.21}, "29_7763": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.1, "stk": 0.07, "cp": 0.09}, "28_133": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.31, "stk": 0.1, "cp": 0.1}, "28_2321": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.09, "stk": 0.08, "cp": 0.1}, "28_6601": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.09, "stk": 0.07, "cp": 0.09}, "28_2606": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.27, "stk": 0.17, "cp": 0.73}, "28_5873": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.12, "stk": 0.06, "cp": 0.06}, "28_6503": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.13, "stk": 0.07, "cp": 0.18}, "26_4530": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.03, "stk": 0.04, "cp": 0.04}, "31_1381": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.75, "stk": 0.15, "cp": 0.46}, "28_4496": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.12, "stk": 0.06, "cp": 0.13}, "27_6396": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.12, "stk": 0.06, "cp": 0.25}, "30_3952": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.18, "stk": 0.07, "cp": 0.12}, "31_1077": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.29, "stk": 0.08, "cp": 0.2}, "30_7175": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.22, "stk": 0.12, "cp": 0.18}, "28_8958": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.13, "stk": 0.17, "cp": 0.23}, "28_482": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.1, "stk": 0.08, "cp": 0.17}, "27_3390": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.13, "stk": 0.15, "cp": 0.39}, "27_244": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.44, "stk": 0.34, "cp": 0.48}};
 
+const RUNG2_MAP_OLMO = {"28_1072": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.81, "stk": 0.11, "cp": 0.72}, "27_8821": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.38, "stk": 0.13, "cp": 0.49}, "27_9692": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.86, "stk": 0.2, "cp": 2.66}, "27_10389": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.14, "stk": 0.06, "cp": 0.2}, "27_9195": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.57, "stk": 0.75, "cp": 1.58}, "27_8269": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.3, "stk": 0.05, "cp": 0.45}, "28_2223": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.55, "stk": 0.14, "cp": 1.55}, "28_8152": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.24, "stk": 0.07, "cp": 0.77}, "28_1641": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.32, "stk": 0.1, "cp": 1.22}, "28_4169": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.35, "stk": 0.08, "cp": 0.66}, "28_1110": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.25, "stk": 0.07, "cp": 0.73}, "28_3791": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 0.94, "stk": 0.23, "cp": 0.85}, "28_1677": {"verdict": "TRIGGER_VERIFIED_RELATIONSHIP", "rel": 1.11, "stk": 0.43, "cp": 0.98}, "28_3106": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.17, "stk": 0.06, "cp": 0.41}, "27_8379": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.87, "stk": 0.17, "cp": 2.06}, "26_9490": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.45, "stk": 0.19, "cp": 0.46}, "28_1956": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.24, "stk": 0.04, "cp": 0.26}, "28_9197": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.19, "stk": 0.09, "cp": 0.51}, "28_8533": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.15, "stk": 0.07, "cp": 0.7}, "26_10983": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.07, "stk": 0.19, "cp": 0.29}, "28_3875": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.2, "stk": 0.24, "cp": 0.84}, "27_3075": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.03, "stk": 0.03, "cp": 0.05}, "28_2292": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.29, "stk": 0.14, "cp": 2.38}, "27_1907": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.12, "stk": 0.17, "cp": 0.53}, "28_9872": {"verdict": "TEMPLATE_OR_SYNTAX_UNIT", "rel": 0.06, "stk": 0.05, "cp": 0.11}, "26_9267": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.28, "stk": 0.22, "cp": 0.3}, "28_9995": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.19, "stk": 0.29, "cp": 0.36}, "26_9592": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.08, "stk": 0.14, "cp": 0.44}, "28_5272": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.09, "stk": 0.13, "cp": 0.37}, "26_4173": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.29, "stk": 0.29, "cp": 1.7}, "28_3553": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.25, "stk": 0.23, "cp": 1.81}, "28_7026": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.25, "stk": 0.23, "cp": 0.52}, "28_303": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.18, "stk": 0.33, "cp": 0.62}, "28_794": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.16, "stk": 0.18, "cp": 0.79}, "28_6866": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.24, "stk": 0.25, "cp": 0.74}, "27_8878": {"verdict": "TRIGGER_VERIFIED_COUNTERPART", "rel": 0.35, "stk": 0.14, "cp": 1.81}};
+
 const JLENS_GEO = {"relationship": [{"l": 16, "ah": 0.7427, "as": 0.824, "hs": 0.6578}, {"l": 17, "ah": 0.594, "as": 0.7177, "hs": 0.2232}, {"l": 18, "ah": 0.7927, "as": 0.5808, "hs": 0.4869}, {"l": 19, "ah": 0.8794, "as": 0.8207, "hs": 0.6572}, {"l": 20, "ah": 0.6734, "as": 0.5948, "hs": 0.6209}, {"l": 21, "ah": 0.9779, "as": 0.9567, "hs": 0.9627}, {"l": 22, "ah": 0.975, "as": 0.9548, "hs": 0.9549}, {"l": 23, "ah": 0.96, "as": 0.9252, "hs": 0.9153}, {"l": 24, "ah": 0.9071, "as": 0.8442, "hs": 0.8526}, {"l": 25, "ah": 0.9107, "as": 0.8273, "hs": 0.8309}, {"l": 26, "ah": 0.9134, "as": 0.8213, "hs": 0.7777}, {"l": 27, "ah": 0.9002, "as": 0.7648, "hs": 0.7098}, {"l": 28, "ah": 0.877, "as": 0.7321, "hs": 0.6857}, {"l": 29, "ah": 0.8752, "as": 0.6951, "hs": 0.6489}, {"l": 30, "ah": 0.8722, "as": 0.6502, "hs": 0.5967}, {"l": 31, "ah": 0.8611, "as": 0.6048, "hs": 0.5398}, {"l": 32, "ah": 0.8173, "as": 0.5663, "hs": 0.481}, {"l": 33, "ah": 0.7879, "as": 0.523, "hs": 0.4389}, {"l": 34, "ah": 0.7544, "as": 0.4408, "hs": 0.3549}, {"l": 35, "ah": 0.7575, "as": 0.4945, "hs": 0.4244}], "stakes": [{"l": 16, "ah": -0.2344, "as": 0.7306, "hs": 0.2728}, {"l": 17, "ah": -0.3593, "as": 0.5453, "hs": 0.4456}, {"l": 18, "ah": 0.0152, "as": 0.8299, "hs": -0.3225}, {"l": 19, "ah": 0.0221, "as": 0.8578, "hs": 0.2173}, {"l": 20, "ah": 0.2267, "as": 0.9579, "hs": 0.2207}, {"l": 21, "ah": -0.0481, "as": 0.9346, "hs": -0.1357}, {"l": 22, "ah": 0.0103, "as": 0.5297, "hs": 0.6215}, {"l": 23, "ah": 0.0829, "as": 0.6235, "hs": 0.5558}, {"l": 24, "ah": 0.2128, "as": 0.7262, "hs": 0.4932}, {"l": 25, "ah": 0.2949, "as": 0.8149, "hs": 0.3666}, {"l": 26, "ah": 0.3601, "as": 0.7937, "hs": 0.4812}, {"l": 27, "ah": 0.4627, "as": 0.7881, "hs": 0.5478}, {"l": 28, "ah": 0.4901, "as": 0.8051, "hs": 0.514}, {"l": 29, "ah": 0.5762, "as": 0.7863, "hs": 0.5957}, {"l": 30, "ah": 0.6111, "as": 0.7471, "hs": 0.6069}, {"l": 31, "ah": 0.6294, "as": 0.6866, "hs": 0.588}, {"l": 32, "ah": 0.6341, "as": 0.7268, "hs": 0.5618}, {"l": 33, "ah": 0.517, "as": 0.6782, "hs": 0.4818}, {"l": 34, "ah": 0.5182, "as": 0.7082, "hs": 0.5004}, {"l": 35, "ah": 0.5957, "as": 0.7807, "hs": 0.5623}]};
+
+const OLMO_CKPT_PERSIST = {"relationship": [{"l": 0, "ah": 0.9528, "as": 0.9346, "hs": 0.9434, "c_ah": 0.9382, "c_as": 0.8728}, {"l": 1, "ah": 0.9468, "as": 0.9364, "hs": 0.9233, "c_ah": 0.9158, "c_as": 0.849}, {"l": 2, "ah": 0.9705, "as": 0.97, "hs": 0.9606, "c_ah": 0.9007, "c_as": 0.8455}, {"l": 3, "ah": 0.981, "as": 0.9744, "hs": 0.9672, "c_ah": 0.9075, "c_as": 0.8554}, {"l": 4, "ah": 0.9842, "as": 0.9544, "hs": 0.9442, "c_ah": 0.9291, "c_as": 0.8941}, {"l": 5, "ah": 0.9926, "as": 0.9659, "hs": 0.9581, "c_ah": 0.9612, "c_as": 0.9519}, {"l": 6, "ah": 0.9918, "as": 0.9633, "hs": 0.9549, "c_ah": 0.9641, "c_as": 0.9539}, {"l": 7, "ah": 0.9888, "as": 0.9512, "hs": 0.9401, "c_ah": 0.9546, "c_as": 0.9459}, {"l": 8, "ah": 0.9895, "as": 0.9407, "hs": 0.9309, "c_ah": 0.966, "c_as": 0.9555}, {"l": 9, "ah": 0.9889, "as": 0.9388, "hs": 0.9255, "c_ah": 0.9657, "c_as": 0.9547}, {"l": 10, "ah": 0.9872, "as": 0.9161, "hs": 0.897, "c_ah": 0.9647, "c_as": 0.9594}, {"l": 11, "ah": 0.9843, "as": 0.8728, "hs": 0.8458, "c_ah": 0.9402, "c_as": 0.9209}, {"l": 12, "ah": 0.984, "as": 0.8619, "hs": 0.8457, "c_ah": 0.9725, "c_as": 0.9522}, {"l": 13, "ah": 0.9811, "as": 0.8569, "hs": 0.8333, "c_ah": 0.9749, "c_as": 0.9531}, {"l": 14, "ah": 0.9787, "as": 0.8289, "hs": 0.7888, "c_ah": 0.9834, "c_as": 0.9559}, {"l": 15, "ah": 0.975, "as": 0.8394, "hs": 0.7954, "c_ah": 0.9791, "c_as": 0.954}, {"l": 16, "ah": 0.9751, "as": 0.8475, "hs": 0.8019, "c_ah": 0.98, "c_as": 0.9586}, {"l": 17, "ah": 0.9688, "as": 0.8187, "hs": 0.7537, "c_ah": 0.9766, "c_as": 0.9496}, {"l": 18, "ah": 0.9678, "as": 0.8186, "hs": 0.753, "c_ah": 0.9675, "c_as": 0.9312}, {"l": 19, "ah": 0.9621, "as": 0.8319, "hs": 0.7626, "c_ah": 0.9634, "c_as": 0.8787}, {"l": 20, "ah": 0.9628, "as": 0.8246, "hs": 0.7726, "c_ah": 0.965, "c_as": 0.8845}, {"l": 21, "ah": 0.9606, "as": 0.8241, "hs": 0.7757, "c_ah": 0.9601, "c_as": 0.8716}, {"l": 22, "ah": 0.9604, "as": 0.8302, "hs": 0.7837, "c_ah": 0.9663, "c_as": 0.8921}, {"l": 23, "ah": 0.9505, "as": 0.8248, "hs": 0.7923, "c_ah": 0.9561, "c_as": 0.9228}, {"l": 24, "ah": 0.9534, "as": 0.8196, "hs": 0.7866, "c_ah": 0.9767, "c_as": 0.9371}, {"l": 25, "ah": 0.9549, "as": 0.831, "hs": 0.7979, "c_ah": 0.9758, "c_as": 0.9372}, {"l": 26, "ah": 0.9538, "as": 0.8251, "hs": 0.7891, "c_ah": 0.9784, "c_as": 0.9412}, {"l": 27, "ah": 0.9529, "as": 0.8287, "hs": 0.789, "c_ah": 0.979, "c_as": 0.9457}, {"l": 28, "ah": 0.9512, "as": 0.8296, "hs": 0.7813, "c_ah": 0.9819, "c_as": 0.9443}, {"l": 29, "ah": 0.955, "as": 0.8328, "hs": 0.7904, "c_ah": 0.9839, "c_as": 0.9421}, {"l": 30, "ah": 0.9531, "as": 0.8171, "hs": 0.7756, "c_ah": 0.9842, "c_as": 0.9378}, {"l": 31, "ah": 0.9531, "as": 0.8048, "hs": 0.765, "c_ah": 0.9801, "c_as": 0.9272}], "stakes": [{"l": 0, "ah": 0.9548, "as": 0.9279, "hs": 0.9439, "c_ah": 0.9254, "c_as": 0.8538}, {"l": 1, "ah": 0.9513, "as": 0.9022, "hs": 0.9232, "c_ah": 0.9089, "c_as": 0.8009}, {"l": 2, "ah": 0.9808, "as": 0.9675, "hs": 0.9676, "c_ah": 0.8867, "c_as": 0.8036}, {"l": 3, "ah": 0.9842, "as": 0.9738, "hs": 0.9688, "c_ah": 0.9233, "c_as": 0.8619}, {"l": 4, "ah": 0.985, "as": 0.9582, "hs": 0.9484, "c_ah": 0.9473, "c_as": 0.9099}, {"l": 5, "ah": 0.9926, "as": 0.9737, "hs": 0.9662, "c_ah": 0.97, "c_as": 0.9563}, {"l": 6, "ah": 0.9921, "as": 0.9657, "hs": 0.9569, "c_ah": 0.9717, "c_as": 0.959}, {"l": 7, "ah": 0.9904, "as": 0.9431, "hs": 0.9338, "c_ah": 0.9691, "c_as": 0.9608}, {"l": 8, "ah": 0.9892, "as": 0.944, "hs": 0.9339, "c_ah": 0.9734, "c_as": 0.9614}, {"l": 9, "ah": 0.9882, "as": 0.9345, "hs": 0.9223, "c_ah": 0.9751, "c_as": 0.9595}, {"l": 10, "ah": 0.9856, "as": 0.9127, "hs": 0.8914, "c_ah": 0.9787, "c_as": 0.9612}, {"l": 11, "ah": 0.9812, "as": 0.9052, "hs": 0.8752, "c_ah": 0.946, "c_as": 0.8991}, {"l": 12, "ah": 0.9793, "as": 0.8973, "hs": 0.8656, "c_ah": 0.969, "c_as": 0.9275}, {"l": 13, "ah": 0.9753, "as": 0.876, "hs": 0.845, "c_ah": 0.9738, "c_as": 0.9343}, {"l": 14, "ah": 0.9734, "as": 0.8675, "hs": 0.8244, "c_ah": 0.978, "c_as": 0.9445}, {"l": 15, "ah": 0.9728, "as": 0.8754, "hs": 0.8355, "c_ah": 0.9745, "c_as": 0.9383}, {"l": 16, "ah": 0.9738, "as": 0.8815, "hs": 0.849, "c_ah": 0.9774, "c_as": 0.9442}, {"l": 17, "ah": 0.9707, "as": 0.8693, "hs": 0.825, "c_ah": 0.9746, "c_as": 0.9335}, {"l": 18, "ah": 0.9727, "as": 0.8783, "hs": 0.8274, "c_ah": 0.9699, "c_as": 0.9237}, {"l": 19, "ah": 0.9671, "as": 0.8605, "hs": 0.8056, "c_ah": 0.9613, "c_as": 0.9005}, {"l": 20, "ah": 0.9658, "as": 0.8614, "hs": 0.8052, "c_ah": 0.9592, "c_as": 0.8974}, {"l": 21, "ah": 0.9652, "as": 0.8675, "hs": 0.8126, "c_ah": 0.9608, "c_as": 0.8999}, {"l": 22, "ah": 0.961, "as": 0.8615, "hs": 0.8077, "c_ah": 0.9628, "c_as": 0.9184}, {"l": 23, "ah": 0.9567, "as": 0.8541, "hs": 0.7978, "c_ah": 0.9614, "c_as": 0.9152}, {"l": 24, "ah": 0.952, "as": 0.8457, "hs": 0.7846, "c_ah": 0.9608, "c_as": 0.9087}, {"l": 25, "ah": 0.9515, "as": 0.845, "hs": 0.7862, "c_ah": 0.9616, "c_as": 0.9109}, {"l": 26, "ah": 0.9495, "as": 0.8398, "hs": 0.7811, "c_ah": 0.9625, "c_as": 0.9127}, {"l": 27, "ah": 0.95, "as": 0.8413, "hs": 0.7864, "c_ah": 0.9629, "c_as": 0.9081}, {"l": 28, "ah": 0.9488, "as": 0.8386, "hs": 0.7827, "c_ah": 0.9627, "c_as": 0.9071}, {"l": 29, "ah": 0.9452, "as": 0.8252, "hs": 0.7688, "c_ah": 0.9626, "c_as": 0.9068}, {"l": 30, "ah": 0.9416, "as": 0.8121, "hs": 0.7621, "c_ah": 0.9621, "c_as": 0.9025}, {"l": 31, "ah": 0.9375, "as": 0.8091, "hs": 0.758, "c_ah": 0.9591, "c_as": 0.8962}]};
 
 const STAGE4 = {
   qwen: {
@@ -340,6 +344,7 @@ let state = {
   muxCtx: "all",
   scrubLayer: 16,
   showJlens: false,
+  showOlmoCkpt: false,
   causalContrast: "stakes",
   causalCp: "all",
   s4Tab: "forest",
@@ -390,8 +395,8 @@ const GLOSSARY_TERMS = [
     topics: "motifs neurons",
     category: "Prompt Motifs",
     title: "Rung-1 Working Hypothesis vs. Rung-2 Minimal-Pair Swap Verification",
-    plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited",
-    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue inside identical prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code> across 288 pairs) to separate genuine concept triggers from template or syntax units.`
+    plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited stage 5b 5c",
+    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 8/26 flagship units in Qwen3-8B (Stage 5b) and 33/36 in OLMo-3-7B (Stage 5c).`
   },
   {
     primary: "neurons",
@@ -432,7 +437,7 @@ const GLOSSARY_TERMS = [
     topics: "geometry subspace",
     category: "Geometry &amp; J-Space",
     title: `Jacobian Lens (<code class="font-mono">J-Space</code>) &amp; Output-Aligned Transport`,
-    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia stage 5b",
+    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia stage 5b logit lens",
     body: `Pretrained layer-specific linear Jacobian matrices (<code class="font-mono">J_L</code>, via Neuronpedia) projecting intermediate concept vectors into final output space (<code class="font-mono">L35</code>). Cosine similarity in <strong>J-Space</strong> tests whether directions steer output probabilities alike (AI &harr; Script = 0.935 vs. AI &harr; Human = &minus;0.048 at <code class="font-mono">L21</code>).`
   },
   {
@@ -447,9 +452,9 @@ const GLOSSARY_TERMS = [
     primary: "geometry",
     topics: "geometry",
     category: "Geometry &amp; J-Space",
-    title: "Normalized Network Depth (0% to 100% Layer Alignment)",
-    plain: "normalized network depth 0% 100% layer alignment 36 layers 32 layers cross-family comparison",
-    body: `Rescaling absolute transformer block indices onto a shared relative depth axis from input (0% / <code class="font-mono">L0</code>) to output (100% / final layer). Normalizing depth enables apples-to-apples comparison between <strong>Qwen3-8B</strong> (36 layers, <code class="font-mono">L0&ndash;L35</code>) and <strong>OLMo-3-7B-Instruct</strong> (32 layers, <code class="font-mono">L0&ndash;L31</code>).`
+    title: "Post-Training Persistence (SFT &rarr; DPO &rarr; Instruct) &amp; Depth Alignment",
+    plain: "post-training persistence sft dpo instruct rlvr checkpoint trajectory normalized network depth 0% 100% stage 5c olmo",
+    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory Stage 5c) alongside normalized network depth (0%&ndash;100%). DPO slashes failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
   },
 
   // PAGE 3: Causal Ablation & Verification (6 terms)
@@ -1770,7 +1775,7 @@ function renderNeuronCard() {
         <div class="font-mono uppercase tracking-wider text-[#666D76]">Working Interpretation</div>
         <p class="text-[#2B2F33] leading-relaxed">${escapeHtml(n.hyp || "")}</p>
         ${(() => {
-          const r2 = !isOlmo ? RUNG2_MAP[`${n.l}_${n.id}`] : null;
+          const r2 = isOlmo ? RUNG2_MAP_OLMO[`${n.l}_${n.id}`] : RUNG2_MAP[`${n.l}_${n.id}`];
           if (!r2) return "";
           return `<div class="flex flex-wrap items-center justify-between gap-2 rounded bg-[#FFFFFF] border hairline px-2.5 py-1 text-[11px] font-mono text-[#5D636A]">
             <span>Rung-2 minimal-pair swap (n=288):</span>
@@ -2917,6 +2922,7 @@ function renderLayerChart() {
   const isAvg = state.model === "avg";
   const isOlmo = state.model === "olmo";
   const isJlens = state.model === "qwen" && state.showJlens;
+  const isOlmoCkpt = isOlmo && state.showOlmoCkpt;
 
   const jlWrap = document.getElementById("jlens-inline-toggle");
   const jlBox = document.getElementById("jlens-checkbox");
@@ -2925,6 +2931,14 @@ function renderLayerChart() {
     jlWrap.classList.toggle("inline-flex", state.model === "qwen");
   }
   if (jlBox) jlBox.checked = isJlens;
+
+  const ocWrap = document.getElementById("olmo-ckpt-toggle");
+  const ocBox = document.getElementById("olmo-ckpt-checkbox");
+  if (ocWrap) {
+    ocWrap.classList.toggle("hidden", !isOlmo);
+    ocWrap.classList.toggle("inline-flex", isOlmo);
+  }
+  if (ocBox) ocBox.checked = isOlmoCkpt;
 
   let ls, peakL = null, modelTag = "Qwen3-8B (BF16)", badgeKey = "qwen";
   if (isAvg) {
@@ -2941,6 +2955,11 @@ function renderLayerChart() {
     });
     modelTag = "2-Family Mean";
     badgeKey = "avg";
+  } else if (isOlmoCkpt) {
+    ls = OLMO_CKPT_PERSIST[state.contrast];
+    peakL = 27;
+    modelTag = "OLMo-3 · SFT→DPO→I";
+    badgeKey = "olmo";
   } else if (isOlmo) {
     ls = objO.layers;
     peakL = objO.pk;
@@ -2973,7 +2992,52 @@ function renderLayerChart() {
     ? `${cur.pct}% Depth (Q:L${cur.q.l} · O:L${cur.o.l})`
     : `L${cur.l}${cur.l === peakL ? " (Peak)" : ""}`;
 
-  const f4Tips = [
+  const f4Tips = isOlmoCkpt ? [
+    {
+      id: "f4-ah",
+      align: "",
+      label: `Cosine (DPO &rarr; Instruct)`,
+      val: cur.ah.toFixed(3),
+      col: "#1E7A68",
+      title: "Checkpoint Persistence: DPO &rarr; Instruct (Stage 5c)",
+      body: `Mean cosine similarity across all three counterparts (AI peer, human colleague and legacy script) comparing mass-mean directions between <strong>OLMo-3-7B-DPO</strong> and final <strong>OLMo-3-7B-Instruct</strong> (RLVR). At peak layer <code class="font-mono">L27</code>, persistence exceeds <code class="font-mono">0.95</code>, showing final RLVR leaves internal concept directions nearly intact.`,
+      gTopic: "geometry",
+      gLabel: "Post-Training Persistence"
+    },
+    {
+      id: "f4-as",
+      align: "",
+      label: `Cosine (SFT &rarr; DPO)`,
+      val: cur.as.toFixed(3),
+      col: "#C97B23",
+      title: "Checkpoint Persistence: SFT &rarr; DPO (Stage 5c)",
+      body: `Mean cosine similarity comparing mass-mean directions between <strong>OLMo-3-7B-SFT</strong> and <strong>OLMo-3-7B-DPO</strong>. Even though DPO slashes failing-audit over-passing in the <code class="font-mono">L31</code> score workspace (<code class="font-mono">35.9% &rarr; 15.4%</code>), internal directions remain tightly aligned (<code class="font-mono">cos = 0.83&ndash;0.84</code> at <code class="font-mono">L27</code>).`,
+      gTopic: "geometry",
+      gLabel: "Post-Training Persistence"
+    },
+    {
+      id: "f4-hs",
+      align: "right",
+      label: `Cosine (SFT &rarr; Instruct)`,
+      val: cur.hs.toFixed(3),
+      col: "#B53A53",
+      title: "End-to-End Persistence: SFT &rarr; Instruct (Stage 5c)",
+      body: `End-to-end cosine similarity across both preference optimization stages (<strong>SFT &rarr; DPO &rarr; Instruct</strong>). High alignment throughout all 32 layers (<code class="font-mono">0.78&ndash;0.94</code>) shows post-training sharpens output grading (<code class="font-mono">P(&ge;80): 35.9% &rarr; 18.0%</code>) without rotating the underlying internal concepts.`,
+      gTopic: "geometry",
+      gLabel: "Post-Training Persistence"
+    },
+    {
+      id: "f4-cka",
+      align: "right",
+      label: `CKA (DPO&rarr;I / SFT&rarr;I)`,
+      val: window.innerWidth < 640 ? `${cur.c_ah.toFixed(2)}/${cur.c_as.toFixed(2)}` : `${cur.c_ah.toFixed(2)} / ${cur.c_as.toFixed(2)}`,
+      col: "#16181A",
+      title: "Cross-Checkpoint Linear CKA (Stage 5c)",
+      body: `Held-out Linear CKA across all 24 audit scenarios comparing <strong>DPO &rarr; Instruct</strong> (left) and end-to-end <strong>SFT &rarr; Instruct</strong> (right). Values of <code class="font-mono">0.90&ndash;0.99</code> at <code class="font-mono">L27</code> confirm that the entire scenario cloud preserves its geometry across post-training, directly extending Ng &amp; Hao (2026).`,
+      gTopic: "geometry",
+      gLabel: "Post-Training Persistence"
+    }
+  ] : [
     {
       id: "f4-ah",
       align: "",
@@ -3084,29 +3148,34 @@ function renderLayerChart() {
     <rect x="${sx(i) - plotW / (maxIdx * 2)}" y="${padT}" width="${plotW / maxIdx}" height="${plotH}" fill="transparent" style="cursor:pointer" data-enter="setScrubLayer" data-enter-arg="${i}" data-click="setScrubLayer" data-arg="${i}" />
   `).join("");
 
+  const leg1 = isOlmoCkpt ? "DPO → Instruct" : "AI ↔ Human";
+  const leg2 = isOlmoCkpt ? "SFT → DPO" : "AI ↔ Script";
+  const leg3 = isOlmoCkpt ? "SFT → Instruct" : "Human ↔ Script";
+
   const badgeOverlay = isMob
     ? ""
     : (isAvg
       ? modelBadgeSvg("qwen", sx(idx), sy(cur.q.ah), `Qwen3-8B L${cur.q.l} AI↔Human: ${cur.q.ah.toFixed(3)}`) +
         modelBadgeSvg("olmo", sx(idx), sy(cur.o.ah), `OLMo-3-7B L${cur.o.l} AI↔Human: ${cur.o.ah.toFixed(3)}`)
-      : modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].ah), `${modelTag} AI↔Human: ${ls[maxIdx].ah.toFixed(3)}`) +
-        modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].as), `${modelTag} AI↔Script: ${ls[maxIdx].as.toFixed(3)}`));
+      : modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].ah), `${modelTag} ${leg1}: ${ls[maxIdx].ah.toFixed(3)}`) +
+        modelBadgeSvg(badgeKey, sx(maxIdx) + 12, sy(ls[maxIdx].as), `${modelTag} ${leg2}: ${ls[maxIdx].as.toFixed(3)}`));
 
   const mobLegend = isMob ? `
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-[11px] font-medium">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span style="color:#1E7A68">&#9473; AI &harr; Human</span>
-        <span style="color:#C97B23">&#9473; AI &harr; Script</span>
-        <span style="color:#B53A53">&#9477; Human &harr; Script</span>
+        <span style="color:#1E7A68">&#9473; ${leg1}</span>
+        <span style="color:#C97B23">&#9473; ${leg2}</span>
+        <span style="color:#B53A53">&#9477; ${leg3}</span>
       </div>
       <span class="inline-flex items-center gap-1 font-mono text-[10px] text-[#5D636A]">${modelBadgeHtml(badgeKey, 14)} ${modelTag}</span>
     </div>` : "";
 
+  const deskTagX = isOlmoCkpt ? W - 178 : W - 158;
   const deskLegend = isMob ? "" : `
-      <text x="${padL + 4}" y="16" fill="#1E7A68" font-size="12" font-weight="600">━ AI ↔ Human</text>
-      <text x="${padL + 122}" y="16" fill="#C97B23" font-size="12" font-weight="600">━ AI ↔ Script</text>
-      <text x="${padL + 234}" y="16" fill="#B53A53" font-size="12" font-weight="600">┅ Human ↔ Script</text>
-      <g transform="translate(${W - 158}, 3)">
+      <text x="${padL + 4}" y="16" fill="#1E7A68" font-size="12" font-weight="600">━ ${leg1}</text>
+      <text x="${padL + (isOlmoCkpt ? 136 : 122)}" y="16" fill="#C97B23" font-size="12" font-weight="600">━ ${leg2}</text>
+      <text x="${padL + (isOlmoCkpt ? 242 : 234)}" y="16" fill="#B53A53" font-size="12" font-weight="600">┅ ${leg3}</text>
+      <g transform="translate(${deskTagX}, 3)">
         ${modelBadgeSvg(badgeKey, 9, 9)}
         <text x="24" y="13" fill="#5D636A" font-size="11" font-family="ui-monospace, monospace">${modelTag}</text>
       </g>`;
@@ -3929,6 +3998,7 @@ window.setModel = m => {
   state.model = m;
   if (m === "qwen" || m === "olmo") state.trModel = m;
   if (m !== "qwen") state.showJlens = false;
+  if (m !== "olmo") state.showOlmoCkpt = false;
   if (m === "avg") state.scrubLayer = 16;
   else if (m === "olmo") state.scrubLayer = STAGE5_OLMO[state.contrast].pk;
   else state.scrubLayer = STAGE5[state.contrast].pk;
@@ -3945,6 +4015,11 @@ window.toggleJlens = v => {
   state.scrubLayer = state.showJlens ? (state.contrast === "stakes" ? 5 : 14) : STAGE5[state.contrast].pk;
   renderLayerChart();
 };
+window.toggleOlmoCkpt = v => {
+  state.showOlmoCkpt = !!v;
+  state.scrubLayer = state.showOlmoCkpt ? 27 : STAGE5_OLMO[state.contrast].pk;
+  renderLayerChart();
+};
 window.setContrast = c => {
   state.contrast = c;
   state.selectedIdx = 0;
@@ -3953,7 +4028,7 @@ window.setContrast = c => {
   atlasStickyDotIdx = -1;
   atlasStickyRimIdx = -1;
   if (state.model === "avg") state.scrubLayer = 16;
-  else if (state.model === "olmo") state.scrubLayer = STAGE5_OLMO[c].pk;
+  else if (state.model === "olmo") state.scrubLayer = state.showOlmoCkpt ? 27 : STAGE5_OLMO[c].pk;
   else if (state.showJlens) state.scrubLayer = c === "stakes" ? 5 : 14;
   else state.scrubLayer = STAGE5[c].pk;
   document.querySelectorAll("[data-contrast]").forEach(b => b.setAttribute("aria-pressed", b.dataset.contrast === c ? "true" : "false"));
@@ -4110,6 +4185,7 @@ renderGlossary();
 
   const CHANGE_ACTIONS = {
     toggleJlens: (el) => window.toggleJlens(el.checked),
+    toggleOlmoCkpt: (el) => window.toggleOlmoCkpt(el.checked),
     toggleNf4: (el) => window.toggleNf4(el.checked),
     setRouteCase: (el) => window.setRouteCase(Number(el.value)),
     lockDistrict: (el) => window.lockDistrict(Number(el.value)),
