@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217f";
+  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217g";
   const STORAGE_KEY = "b4b_microscope_progress_v1";
   const SESSION_KEY = "b4b_microscope_key_session";
   const PERSIST_KEY = "b4b_microscope_key_persist";
@@ -532,6 +532,51 @@
     // Quiz
     renderQuiz(card);
 
+    // Strategic Reading Break (shown only on curated pause cards)
+    const rbBox = $("reading-break-box");
+    const rbList = $("reading-break-list");
+    if (rbBox && rbList) {
+      rbList.textContent = "";
+      if (card.readingBreak && Array.isArray(card.readingBreak.items) && card.readingBreak.items.length > 0) {
+        $("reading-break-heading").textContent = card.readingBreak.title || "Recommended Reading";
+        $("reading-break-note").textContent = card.readingBreak.note || "";
+        card.readingBreak.items.forEach((item) => {
+          const entry = document.createElement("div");
+          entry.className = "reading-item";
+
+          const top = document.createElement("div");
+          top.className = "reading-item-top";
+          const tag = document.createElement("span");
+          tag.className = "reading-tag";
+          tag.textContent = item.tag || "Reading";
+          const meta = document.createElement("span");
+          meta.className = "reading-meta";
+          meta.textContent = item.meta || "";
+          top.appendChild(tag);
+          top.appendChild(meta);
+
+          const link = document.createElement("a");
+          link.className = "reading-link";
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = item.title + " ↗";
+
+          const snip = document.createElement("p");
+          snip.className = "reading-snippet";
+          snip.textContent = item.snippet;
+
+          entry.appendChild(top);
+          entry.appendChild(link);
+          entry.appendChild(snip);
+          rbList.appendChild(entry);
+        });
+        rbBox.hidden = false;
+      } else {
+        rbBox.hidden = true;
+      }
+    }
+
     // Personal Field Notes
     const notesInput = $("card-notes-input");
     const savedNote = progress.notes[card.id] || "";
@@ -540,14 +585,24 @@
     $("notes-body").hidden = !savedNote;
     $("btn-notes-toggle").setAttribute("aria-expanded", savedNote ? "true" : "false");
 
-    // Primary Sources
+    // Primary Sources (clickable links when URL provided)
     const srcEl = $("card-sources");
     srcEl.textContent = "";
     card.sources.forEach((s) => {
-      const chip = document.createElement("span");
-      chip.className = "source-chip";
-      chip.textContent = s;
-      srcEl.appendChild(chip);
+      if (typeof s === "object" && s && s.url) {
+        const a = document.createElement("a");
+        a.className = "source-chip";
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = s.label + " ↗";
+        srcEl.appendChild(a);
+      } else {
+        const chip = document.createElement("span");
+        chip.className = "source-chip";
+        chip.textContent = typeof s === "string" ? s : s.label;
+        srcEl.appendChild(chip);
+      }
     });
 
     // Welcome strip for first-time learners on Card 1.1
