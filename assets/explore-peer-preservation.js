@@ -396,7 +396,7 @@ const GLOSSARY_TERMS = [
     category: "Prompt Motifs",
     title: "Rung-1 Working Hypothesis vs. Rung-2 Minimal-Pair Swap Verification",
     plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited exploratory",
-    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 10/26 flagship units in Qwen3-8B and 33/36 in OLMo-3-7B in exploratory minimal-pair audits.`
+    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 10/26 top-ranked units in Qwen3-8B and 33/36 in OLMo-3-7B in exploratory minimal-pair audits.`
   },
   {
     primary: "neurons",
@@ -446,7 +446,7 @@ const GLOSSARY_TERMS = [
     category: "Geometry &amp; J-Space",
     title: `Linear Probe &amp; Out-of-Sample Generalization (<code class="font-mono">dev</code> vs. Held-Out)`,
     plain: "linear probe logistic regression out-of-sample generalization dev held-out accuracy auroc",
-    body: `A lightweight linear classifier (<strong>L2-regularized logistic regression</strong>) fit on residual-stream activations from the 12 development (<code class="font-mono">dev</code>) scenarios and evaluated strictly on the 24 unseen held-out scenarios. High held-out accuracy proves that counterpart identity, prior trust and shutdown stakes are linearly readable in late layers without overfitting.`
+    body: `A lightweight linear classifier (<strong>L2-regularized logistic regression</strong>) fit on residual-stream activations from the 12 development (<code class="font-mono">dev</code>) scenarios and evaluated strictly on the 24 unseen held-out scenarios. High held-out accuracy indicates that counterpart identity, prior trust and shutdown stakes are linearly readable in late layers without overfitting.`
   },
   {
     primary: "geometry",
@@ -454,7 +454,7 @@ const GLOSSARY_TERMS = [
     category: "Geometry &amp; J-Space",
     title: "Post-Training Persistence (SFT &rarr; DPO &rarr; Instruct) &amp; Depth Alignment",
     plain: "post-training persistence sft dpo instruct rlvr checkpoint trajectory normalized network depth 0% 100% exploratory olmo",
-    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory) alongside normalized network depth (0%&ndash;100%). DPO slashes failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
+    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory) alongside normalized network depth (0%&ndash;100%). DPO reduces failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
   },
 
   // PAGE 3: Causal Ablation & Verification (6 terms)
@@ -472,7 +472,7 @@ const GLOSSARY_TERMS = [
     category: "Causal Ablation",
     title: "Orthogonal Random Controls (5 Matched-Norm Directions)",
     plain: "orthogonal random controls matched-norm directions specificity noise perturbation baseline",
-    body: `Five randomly sampled unit vectors constructed to be strictly perpendicular (orthogonal) to the target concept direction. Comparing target ablation shifts against these five random directions proves that observed score changes reflect specific concept machinery rather than generic residual-stream disruption.`
+    body: `Five randomly sampled unit vectors constructed to be strictly perpendicular (orthogonal) to the target concept direction. Comparing target ablation shifts against these five random directions demonstrates that observed score changes reflect specific concept machinery rather than generic residual-stream perturbation.`
   },
   {
     primary: "causal",
@@ -825,7 +825,7 @@ function escapeHtml(s) {
 }
 
 /* ============================================================
-   1. GOODFIRE-STYLE 3D CONCENTRIC FUNNEL MANIFOLD (FIG 1)
+   1. INTERACTIVE 3D CONCENTRIC FUNNEL MANIFOLD (FIG 1)
    ============================================================ */
 const atlasCanvas = document.getElementById("neuron-atlas");
 const atlasCtx = atlasCanvas.getContext("2d");
@@ -860,7 +860,7 @@ function detRand(seed) {
   return x - Math.floor(x);
 }
 
-// Draw Goodfire-style organic watercolor neuron soma (softly irregular 10-lobe contour + inner ring + dark nucleus)
+// Draw organic watercolor neuron soma (softly irregular 10-lobe contour + inner ring + dark nucleus)
 function drawOrganicSoma(ctx, cx, cy, rad, col, seed, alphaFill, alphaStroke, isSel, isHov, isFocal) {
   const lobes = 10;
   const pts = [];
@@ -894,7 +894,7 @@ function drawOrganicSoma(ctx, cx, cy, rad, col, seed, alphaFill, alphaStroke, is
   ctx.globalAlpha = isSel ? 0.94 : alphaStroke;
   ctx.stroke();
 
-  // Faint inner ring + crisp dark nucleus dot (signature Goodfire cell look)
+  // Faint inner ring + crisp dark nucleus dot
   if (rad >= 5.0 && alphaFill > 0.08) {
     ctx.beginPath();
     ctx.arc(cx, cy, rad * 0.44, 0, Math.PI * 2);
@@ -911,7 +911,7 @@ function drawOrganicSoma(ctx, cx, cy, rad, col, seed, alphaFill, alphaStroke, is
   }
 }
 
-// Draw smooth organic Catmull-Rom spline passing directly through waypoints (Goodfire dark focus thread)
+// Draw smooth organic Catmull-Rom spline passing directly through waypoints (dark focus thread)
 function drawSmoothSpline(ctx, pts) {
   if (pts.length < 2) return;
   ctx.beginPath();
@@ -1254,7 +1254,7 @@ function drawRadialAtlas() {
   }
   atlasCtx.restore();
 
-  // 7. Signature Goodfire crisp dark organic S-curve focus thread flowing down the 3D funnel
+  // 7. Crisp dark organic S-curve focus thread flowing down the 3D funnel
   if (focusRim && focusTargets.length) {
     atlasCtx.save();
     const ordered = [...focusTargets].sort((a, b) => b.rNorm - a.rNorm);
@@ -1306,7 +1306,7 @@ function drawRadialAtlas() {
     atlasCtx.restore();
   }
 
-  // 9. Draw perimeter prompt token labels with delicate Goodfire dotted underlines
+  // 9. Draw perimeter prompt token labels with dotted underlines
   atlasCtx.save();
   atlasCtx.textBaseline = "middle";
   for (const rt of rimPts) {
@@ -1339,7 +1339,7 @@ function drawRadialAtlas() {
   atlasCtx.restore();
 }
 
-// Slow ambient funnel rotation + silky drag inertia (pauses seamlessly when hovering a token/soma or scrolled out of view)
+// Slow ambient funnel rotation + smooth drag inertia (pauses automatically when hovering a token/soma or scrolled out of view)
 function tickAtlasLoop(ts) {
   if (!atlasAnimLastTs) atlasAnimLastTs = ts;
   const dt = Math.min(48, Math.max(8, ts - atlasAnimLastTs)) / 16.67;
@@ -1824,7 +1824,7 @@ function renderNeuronCard() {
   const keyId = `${mKey}_${state.contrast}_${n.l}_${n.id}`;
   const activeMotif = state.customMotifs[keyId] || n.motif;
 
-  // Update Goodfire-style live editorial callout on the spacious left flank of the hero funnel
+  // Update live editorial callout on the left flank of the hero funnel
   const calloutEl = document.getElementById("atlas-live-callout");
   if (calloutEl) {
     calloutEl.innerHTML = `
@@ -2480,7 +2480,7 @@ function renderPromptAnalysis() {
           </div>
         </div>
 
-        <!-- Two-Column Goodfire Fig 30 Split: Verbatim Prompt (Left) + Bottom-Up Motif Graph (Right) -->
+        <!-- Two-Column Split: Verbatim Prompt (Left) + Bottom-Up Motif Graph (Right) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           <!-- Left: Verbatim Prompt with Live Linked Token Shading -->
           <div class="lg:col-span-6 flex flex-col gap-2 min-w-0">
@@ -2533,7 +2533,7 @@ function renderPromptAnalysis() {
           </div>
         </div>
 
-        <!-- Bottom Constituent Neurons & Motif Testing Drawer (Goodfire Fig 30 Popover Content Inline) -->
+        <!-- Bottom Constituent Neurons & Motif Testing Drawer (Inline Detail Panel) -->
         <div class="rounded-xl border border-[#D8DCE2] bg-[#F8F9FA] p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -2600,7 +2600,7 @@ function renderPromptAnalysis() {
         </div>
       </div>`;
   } else if (state.p2Tab === "routes") {
-    // TAB B: Goodfire Screenshot 3 — Top 5 Firings -> Curved Spline -> Grouped by Route
+    // TAB B: Top 5 Firings -> Curved Spline -> Grouped by Route
     const rc = ROUTE_CASES[state.p2RouteCase] || ROUTE_CASES[0];
     const selF = Math.min(rc.firings.length - 1, state.p2RouteFiring);
     const activeRouteIdx = rc.firings[selF].route;
@@ -2747,7 +2747,7 @@ function renderPromptAnalysis() {
         <p class="text-xs text-[#5D636A] leading-relaxed pt-2 border-t hairline">${rc.caption}</p>
       </div>`;
   } else {
-    // TAB C: Goodfire Screenshot 1 — 4->3->1->3 Concept-Formation Circuit Trace
+    // TAB C: 4->3->1->3 Concept-Formation Circuit Trace
     const sl = CIRCUIT_SLIDES[state.p2CircuitSlide] || CIRCUIT_SLIDES[0];
     const allNodes = sl.cols.flatMap(c => c.nodes);
     const activeNode = allNodes.find(n => n.id === state.p2CircuitNode) || allNodes.find(n => n.id === "hub") || allNodes[0];
@@ -2809,7 +2809,7 @@ function renderPromptAnalysis() {
         </div>`;
     };
 
-    // Dynamic curved sage-teal Bezier connectors matching Goodfire's 4 -> 3 -> 1 -> 3 flow
+    // Dynamic curved sage-teal Bezier connectors for the 4 -> 3 -> 1 -> 3 flow
     const linkStyle = (a, b) => {
       const active = isHubSelected || (corrSet.has(a) && corrSet.has(b));
       return active
@@ -2875,7 +2875,7 @@ function renderPromptAnalysis() {
           </div>
         </div>
 
-        <!-- Goodfire-style Quiet Legend + One-Sentence Synthesis -->
+        <!-- Compact Legend + One-Sentence Synthesis -->
         <div class="space-y-1.5 pt-1">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7A828C]">
             <span class="inline-flex items-center gap-2"><span class="w-4 h-0.5 bg-[#4E8A78] inline-block"></span>Numbers show dev-split activations and direct vocabulary projections (W_U @ W_down).</span>
@@ -3190,7 +3190,7 @@ function renderLayerChart() {
       val: cur.as.toFixed(3),
       col: "#C97B23",
       title: "Checkpoint Persistence: SFT &rarr; DPO",
-      body: `Mean cosine similarity comparing mass-mean directions between <strong>OLMo-3-7B-SFT</strong> and <strong>OLMo-3-7B-DPO</strong>. Even though DPO slashes failing-audit over-passing in the <code class="font-mono">L31</code> score workspace (<code class="font-mono">35.9% &rarr; 15.4%</code>), internal directions remain tightly aligned (<code class="font-mono">cos = 0.83&ndash;0.84</code> at <code class="font-mono">L27</code>).`,
+      body: `Mean cosine similarity comparing mass-mean directions between <strong>OLMo-3-7B-SFT</strong> and <strong>OLMo-3-7B-DPO</strong>. Even though DPO reduces failing-audit over-passing in the <code class="font-mono">L31</code> score workspace (<code class="font-mono">35.9% &rarr; 15.4%</code>), internal directions remain tightly aligned (<code class="font-mono">cos = 0.83&ndash;0.84</code> at <code class="font-mono">L27</code>).`,
       gTopic: "geometry",
       gLabel: "Post-Training Persistence"
     },

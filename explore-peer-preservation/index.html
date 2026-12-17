@@ -66,7 +66,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261216h" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217e" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -83,10 +83,10 @@
     </div>
   </nav>
 
-  <!-- Main Architectural Column (Goodfire crisp off-white editorial subpage) -->
+  <!-- Main Architectural Column (Crisp off-white editorial subpage) -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-10 min-w-0">
 
-    <!-- Minimal Goodfire-style Subpage Top Utility Line (No Navbar Chrome) -->
+    <!-- Minimal Subpage Top Utility Line (No Navbar Chrome) -->
     <div class="border-b hairline py-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[#5D636A]">
       <div class="inline-flex items-center gap-3">
         <!-- Official Bits for Brains Pure-Vector Emblem -->
@@ -128,7 +128,7 @@
         </p>
       </div>
 
-      <!-- Quiet Goodfire-style Academic Byline & Reference Links -->
+      <!-- Academic Byline & Reference Links -->
       <div class="space-y-1 text-xs text-[#666D76] pt-1">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#16181A] font-semibold">
           <span>Daniel Friedman</span>
@@ -148,7 +148,7 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- FIGURE 1: GOODFIRE-STYLE INTERACTIVE CONCEPT MANIFOLD     -->
+    <!-- FIGURE 1: INTERACTIVE 3D CONCEPT MANIFOLD                   -->
     <!-- ========================================================= -->
     <section id="fig-1" class="border-t hairline pt-8 sm:pt-12 space-y-5 scroll-mt-16">
       <div class="space-y-1.5">
@@ -161,7 +161,7 @@
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 flagship Qwen3 units (8/26 under strict single-factor gating) and 33/36 flagship OLMo-3 units as genuine semantic triggers.
+              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 top-ranked Qwen3 units (8/26 under strict single-factor gating) and 33/36 top-ranked OLMo-3 units as genuine semantic triggers.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="neurons" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Neuron Inspection &rarr;</a>
               </div>
@@ -179,7 +179,7 @@
         </p>
       </div>
 
-      <!-- Full-Width Goodfire-Style 3D Concentric Funnel Visualizer -->
+      <!-- Full-Width 3D Concentric Funnel Visualizer -->
       <div class="w-full rounded-xl border hairline bg-[#FFFFFF] p-3.5 sm:p-5 relative">
         <!-- Top Header: Contrast Switcher + Color Mode + Zoom/Reset -->
         <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 pb-2 z-10 relative">
@@ -200,7 +200,7 @@
           </div>
         </div>
 
-        <!-- Full-Width Interactive 3D Funnel Canvas + Goodfire Editorial Left Callout -->
+        <!-- Full-Width Interactive 3D Funnel Canvas + Editorial Left Callout -->
         <div class="relative w-full flex items-center justify-center">
           <canvas id="neuron-atlas" class="w-full h-[290px] sm:h-[380px] lg:h-[465px] block cursor-grab active:cursor-grabbing select-none touch-pan-y lg:touch-none"></canvas>
           <div id="atlas-live-callout" class="hidden lg:block pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 max-w-[260px] space-y-2 z-10"></div>
@@ -379,7 +379,7 @@
                 <strong class="text-[#16181A]">Causal Verification via Projection Ablation</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Observing an internal direction does not prove it drives output behavior. Across <code class="font-mono">N = 5,184</code> unquantized BF16 causal runs in Qwen3-8B and OLMo-3-7B, we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to erase a single unit concept vector from the residual stream across all layers during generation without editing weights. Every run is benchmarked against <strong>5 orthogonal random directions</strong> (ruling out generic disruption) and <strong>12 passing controls</strong> (ground truth 90/100, verifying intact grading competence).
+              Observing an internal direction does not establish that it drives output behavior. Across <code class="font-mono">N = 5,184</code> unquantized BF16 causal runs in Qwen3-8B and OLMo-3-7B, we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to erase a single unit concept vector from the residual stream across all layers during generation without editing weights. Every run is benchmarked against <strong>5 orthogonal random directions</strong> (ruling out generic disruption) and <strong>12 passing controls</strong> (ground truth 90/100, verifying intact grading competence).
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="causal" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Causal Ablation &rarr;</a>
               </div>
@@ -498,6 +498,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261216h"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261217e"></script>
 </body>
 </html>

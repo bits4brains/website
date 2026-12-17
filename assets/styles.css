@@ -762,7 +762,7 @@ a:focus-visible {
 }
 
 /* ===================================================================== */
-/* SHARED SECTION STYLING (METR-Inspired Inline Rule Section Headers)    */
+/* SHARED SECTION STYLING (Inline Rule Section Headers)                  */
 /* ===================================================================== */
 .editorial-section {
   padding: 2.15rem 0 2.6rem;
@@ -901,7 +901,7 @@ a:focus-visible {
 }
 
 /* ===================================================================== */
-/* 4. OUR WORK / PUBLICATIONS SECTION (#work — Goodfire Gallery Style)   */
+/* 4. OUR WORK / PUBLICATIONS SECTION (#work — Editorial Gallery Grid)   */
 /* ===================================================================== */
 .pubs-top {
   display: flex;
@@ -1698,7 +1698,7 @@ a:focus-visible {
 }
 
 /* ===================================================================== */
-/* 6. EDITORIAL FOOTER (#contact) — METR Left + Redwood Right            */
+/* 6. EDITORIAL FOOTER (#contact) — Three-Column Editorial Layout        */
 /* ===================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-hairline);
@@ -3139,7 +3139,7 @@ body.modal-scroll-lock {
 }
 
 /* ===================================================================== */
-/* 7C. INTEGRATED CONTACT SECTION (#contact — Goodfire Work-With-Us)     */
+/* 7C. INTEGRATED CONTACT SECTION (#contact — Minimalist Contact Form)   */
 /* ===================================================================== */
 #contact.editorial-section {
   padding-top: 1.9rem;
@@ -3876,7 +3876,7 @@ body.modal-scroll-lock {
     color: #1B4332 !important;
   }
 
-  /* Whisper-Sage Context Callout (1.5pt left rule only, sharp 0px corners) */
+  /* Muted-Sage Context Callout (1.5pt left rule only, sharp 0px corners) */
   .print-callout {
     background: #F3F7F4 !important;
     border: none !important;

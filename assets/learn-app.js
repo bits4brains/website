@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217c";
+  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217e";
   const STORAGE_KEY = "b4b_microscope_progress_v1";
   const SESSION_KEY = "b4b_microscope_key_session";
   const PERSIST_KEY = "b4b_microscope_key_persist";
@@ -506,7 +506,7 @@
       intList.appendChild(box);
     });
 
-    // Through Cammarata's Lens
+    // Native-Basis Empirical Lens
     $("card-lens-body").textContent = card.lens;
 
     // Math Drawer
@@ -986,7 +986,7 @@
   const PLACEMENT_QS = [
     { id: "math", q: "1. How comfortable are you with vectors, dot products and matrix multiplication?", opts: ["New to me", "Rusty / refresher helps", "Fluent"] },
     { id: "tf", q: "2. Have you built or traced a Transformer's QK/OV attention heads and residual stream?", opts: ["No", "Conceptually", "Yes, in code"] },
-    { id: "sae", q: "3. Are you familiar with Superposition, Sparse Autoencoders and SwiGLU sign quadrants?", opts: ["No", "Heard of SAEs", "Yes, deeply"] },
+    { id: "sae", q: "3. Are you familiar with Superposition, Sparse Autoencoders and SwiGLU sign quadrants?", opts: ["No", "Heard of SAEs", "Yes, in practice"] },
     { id: "causal", q: "4. Have you run activation patching or counterfactual resample ablation experiments?", opts: ["Not yet", "Once or twice", "Regularly"] }
   ];
   const placementScores = { math: 0, tf: 0, sae: 0, causal: 0 };
@@ -1026,13 +1026,13 @@
 
   function evaluatePlacement() {
     let recId = "1.1";
-    let msg = "Recommended Start: Track 1 (The Microscope Mindset) — builds visual intuition and Cammarata's lens before introducing math step-by-step.";
+    let msg = "Recommended Start: Track 1 (The Microscope Method) — builds visual intuition and native-basis empirical habits before introducing math step-by-step.";
     if (placementScores.math === 2 && placementScores.tf < 2) {
       recId = "4.1";
-      msg = "Recommended Start: Track 4 (Anatomy of a Modern Transformer) — skip introductory linear algebra and dive straight into residual streams, QK/OV circuits and SwiGLU.";
+      msg = "Recommended Start: Track 4 (Anatomy of a Modern Transformer) — skip introductory linear algebra and go directly to residual streams, QK/OV circuits and SwiGLU.";
     } else if (placementScores.tf === 2 && placementScores.sae < 2) {
       recId = "5.1";
-      msg = "Recommended Start: Track 5 (Reading the Native Basis) — jump directly into Cammarata's 2026 microscope toolkit, SwiGLU Q3 traps and language motifs.";
+      msg = "Recommended Start: Track 5 (Reading the Native Basis) — start directly with native-basis inspection methods (Cammarata, 2026; Tigges et al., 2026), SwiGLU Q3 sign regimes and language motifs.";
     } else if (placementScores.sae === 2 && placementScores.causal < 2) {
       recId = "7.1";
       msg = "Recommended Start: Track 7 (Circuits & Causal Intervention Rigor) — sharpen counterfactual resample ablation, KL guards, Hydra self-repair and MAP auditing.";

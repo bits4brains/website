@@ -1343,7 +1343,7 @@ body.is-focus-mode .stage-view {
 }
 
 /* ===================================================================== */
-/* 6. CORE INTUITION, CAMMARATA LENS & MATH DRAWER                       */
+/* 6. CORE INTUITION, EMPIRICAL LENS & MATH DRAWER                       */
 /* ===================================================================== */
 .section-h2 {
   font-family: var(--font-serif);
@@ -1398,8 +1398,8 @@ body.is-focus-mode .stage-view {
   line-height: 1.56;
 }
 
-/* Cammarata Lens Box */
-.cammarata-lens-box {
+/* Native-Basis Empirical Lens Box */
+.empirical-lens-box {
   background-color: var(--forest-tint);
   border: 1px solid var(--forest-border);
   border-left: 3px solid var(--forest);

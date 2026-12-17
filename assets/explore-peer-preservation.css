@@ -83,7 +83,7 @@ body {
       margin-right: -0.5rem;
       border-radius: 0 6px 6px 0;
     }
-    /* Goodfire-style inline prompt token highlighting */
+    /* Inline prompt token highlighting */
     .ptok {
       display: inline;
       padding: 1px 2px;

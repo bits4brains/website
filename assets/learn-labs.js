@@ -564,7 +564,7 @@
         const msg = clarity < 0.35
           ? "High-frequency static. Appears random under untuned gradient ascent."
           : clarity < 0.72
-          ? "Partial structure, with optimization reward hacking in deep layers."
+          ? "Partial structure, with optimization shortcuts in deep layers."
           : "Curved canister feature resolved cleanly under tuned regularization.";
         wrapText(ctx, msg, rx, barY + (narrow ? 24 : 40), rw, narrow ? 15 : 19);
 
@@ -1281,7 +1281,7 @@
     "arch-legibility": (mount) => {
       let arch = "convnext";
       const data = {
-        inception: { name: "InceptionV1 (2014)", bars: [92, 85, 68, 42, 18, 5], note: "No residuals/LayerNorm: late layers overflow into messy drift." },
+        inception: { name: "InceptionV1 (2014)", bars: [92, 85, 68, 42, 18, 5], note: "No residuals/LayerNorm: late layers exhibit diffuse activation drift." },
         retrained: { name: "InceptionV1 + Modern Reg", bars: [95, 91, 86, 79, 74, 70], note: "Same architecture, modern regularization: legibility jumps to ~70%." },
         convnext: { name: "ConvNeXt (Residuals + Norm)", bars: [98, 97, 98, 99, 99, 99], note: "Parameter-matched with residual stream + LayerNorm: 99% legible final layer" }
       };
@@ -1430,7 +1430,7 @@
       return registerResize(stage, render);
     },
 
-    /* 3.5 Watching Neurons Grow Over Training (Cammarata Rapeseed Field) */
+    /* 3.5 Training-Checkpoint Neuron Trajectory (Cammarata, 2026) */
     "checkpoint-tree": (mount) => {
       let stepIdx = 3;
       const epochs = ["Epoch 0.7", "Epoch 1.5", "Epoch 3.0", "Epoch 12.0"];
@@ -1517,7 +1517,7 @@
       const chips = makeChips([
         { label: "Prose", value: "mi" },
         { label: "Python Code", value: "code" },
-        { label: "Decimal Trap (9.11 vs 9.9)", value: "math" }
+        { label: "Decimal Split (9.11 vs 9.9)", value: "math" }
       ], "mi", (v) => { key = v; sel = 0; renderTokens(); renderCanvas(); });
       controls.appendChild(chips.row);
       const tokenStrip = el("div", { class: "lab-token-strip" });
@@ -1955,7 +1955,7 @@
       return registerResize(stage, render);
     },
 
-    /* 5.2 SwiGLU Double-Negative Trap (Q3) */
+    /* 5.2 SwiGLU Double-Negative Sign Regime (Q3) */
     "swiglu-q3-trap": (mount) => {
       let split = true;
       const examples = [
@@ -2297,7 +2297,7 @@
         const coh = Math.max(12, Math.round(100 - Math.max(0, Math.abs(alpha) - 1.6) * 52));
         setMetric(refs.pRefuse, expr + "%");
         setMetric(refs.coher, coh + "%", coh > 75 ? "good" : "warn");
-        setMetric(refs.regime, Math.abs(alpha) > 2.2 ? "Off-manifold garbling" : Math.abs(alpha) > 0.5 ? "Clean linear steer" : "Baseline", Math.abs(alpha) > 2.2 ? "warn" : "good");
+        setMetric(refs.regime, Math.abs(alpha) > 2.2 ? "Off-manifold degradation" : Math.abs(alpha) > 0.5 ? "Clean linear steer" : "Baseline", Math.abs(alpha) > 2.2 ? "warn" : "good");
       }
       render();
       return registerResize(stage, render);
@@ -2422,7 +2422,7 @@
         ctx.fillText("L0 Active Features (Sparsity ← → Density)", (padL + w - padR) / 2, h - 12);
 
         const deadPct = Math.max(2, Math.round(48 * Math.exp(-l0 / 26)));
-        const risk = l0 < 16 ? "High reconstruction loss & dead latents" : l0 > 96 ? "Dense / noisy latents (splitting)" : "Sweet-spot Pareto zone";
+        const risk = l0 < 16 ? "High reconstruction loss & dead latents" : l0 > 96 ? "Dense / noisy latents (splitting)" : "Balanced Pareto regime";
         setMetric(refs.ce, (curRec * 100).toFixed(1) + "%", curRec > 0.88 ? "good" : "warn");
         setMetric(refs.dead, deadPct + "%", deadPct < 15 ? "good" : "warn");
         setMetric(refs.risk, risk);
@@ -2532,7 +2532,7 @@
         const boxes = [
           { lbl: "Native SwiGLU Basis", active: basisAlign >= 0.45, sub: "Zero reconstruction error · Direct causal switches" },
           { lbl: "Pretrained SAE / Transcoder", active: basisAlign < 0.45 && hasSae, sub: "Unfolds distributed low-alignment subspace" },
-          { lbl: "Native Subspace Probe (Scoped)", active: basisAlign < 0.45 && !hasSae, sub: "Document native-basis scope; never train SAE blindly" }
+          { lbl: "Native Subspace Probe (Scoped)", active: basisAlign < 0.45 && !hasSae, sub: "Document native-basis scope; justify any SAE run empirically" }
         ];
         boxes.forEach((b, i) => {
           const y = 18 + i * 54;
@@ -2560,7 +2560,7 @@
       return registerResize(stage, render);
     },
 
-    /* 7.1 Correlation vs Causation Confounder Trap */
+    /* 7.1 Correlation vs Causation Confounder Check */
     "confounder-trap": (mount) => {
       let target = "spurious", intervened = false;
       const controls = el("div", { class: "lab-controls" });
@@ -2797,7 +2797,7 @@
 
         setMetric(refs.rms, cur.rms, method === "resample" ? "good" : method === "zero" ? "warn" : null);
         setMetric(refs.kl, cur.kl, method === "resample" ? "good" : method === "zero" ? "warn" : null);
-        setMetric(refs.status, method === "resample" ? "Gold Standard (MAP)" : method === "zero" ? "OOD Artifact Risk" : "Approximate", method === "resample" ? "good" : "warn");
+        setMetric(refs.status, method === "resample" ? "Exact Counterfactual (MAP)" : method === "zero" ? "OOD Artifact Risk" : "Approximate", method === "resample" ? "good" : "warn");
       }
       render();
       return registerResize(stage, render);
