@@ -519,10 +519,11 @@
         ctx.fillRect(0, 0, w, h);
 
         const clarity = 0.55 * reg + 0.45 * ctxWin;
+        const narrow = w < 430;
         const gridN = 16;
-        const cell = Math.min(11, Math.floor((h - 54) / gridN));
-        const ox = Math.max(24, w * 0.25 - (gridN * cell) / 2);
-        const oy = (h - gridN * cell) / 2;
+        const cell = narrow ? 8 : Math.min(11, Math.floor((h - 54) / gridN));
+        const ox = narrow ? (w - gridN * cell) / 2 : Math.max(24, w * 0.25 - (gridN * cell) / 2);
+        const oy = narrow ? 14 : (h - gridN * cell) / 2;
 
         for (let y = 0; y < gridN; y++) {
           for (let x = 0; x < gridN; x++) {
@@ -540,30 +541,32 @@
           }
         }
 
-        // Right panel interpretation
-        const rx = ox + gridN * cell + 28;
-        const rw = Math.max(120, w - rx - 20);
+        // Right panel (desktop) or stacked bottom panel (mobile)
+        const rx = narrow ? 18 : ox + gridN * cell + 28;
+        const ry = narrow ? oy + gridN * cell + 16 : oy;
+        const rw = narrow ? w - 36 : Math.max(120, w - rx - 20);
         ctx.textAlign = "left";
-        ctx.font = "600 12px 'IBM Plex Mono', monospace";
+        ctx.font = (narrow ? "600 10px" : "600 12px") + " 'IBM Plex Mono', monospace";
         ctx.fillStyle = COLORS.ink;
-        ctx.fillText("SAME NEURON · DIFFERENT LENS", rx, oy + 20);
+        ctx.fillText(narrow ? "SAME NEURON · CLARITY " + Math.round(clarity * 100) + "%" : "SAME NEURON · DIFFERENT LENS", rx, ry + (narrow ? 10 : 20));
 
-        const barW = Math.min(rw, 260);
+        const barW = Math.min(rw, 280);
+        const barY = ry + (narrow ? 18 : 36);
         ctx.fillStyle = COLORS.grid;
-        drawRoundedRect(ctx, rx, oy + 36, barW, 14, 4);
+        drawRoundedRect(ctx, rx, barY, barW, narrow ? 10 : 14, 4);
         ctx.fill();
         ctx.fillStyle = clarity > 0.72 ? COLORS.forest : clarity > 0.42 ? COLORS.ochre : COLORS.terracotta;
-        drawRoundedRect(ctx, rx, oy + 36, barW * clarity, 14, 4);
+        drawRoundedRect(ctx, rx, barY, barW * clarity, narrow ? 10 : 14, 4);
         ctx.fill();
 
-        ctx.font = "13px 'Inter', sans-serif";
+        ctx.font = (narrow ? "11px" : "13px") + " 'Inter', sans-serif";
         ctx.fillStyle = COLORS.muted;
         const msg = clarity < 0.35
-          ? "High-frequency static! Looks completely random."
+          ? "High-frequency static. Appears random under untuned gradient ascent."
           : clarity < 0.72
-          ? "Partial structure, but reward-hacking adds spurious dog textures."
-          : "Crisp metal canister / curved vessel detector resolved cleanly.";
-        wrapText(ctx, msg, rx, oy + 76, rw, 19);
+          ? "Partial structure, with optimization reward hacking in deep layers."
+          : "Curved canister feature resolved cleanly under tuned regularization.";
+        wrapText(ctx, msg, rx, barY + (narrow ? 24 : 40), rw, narrow ? 15 : 19);
 
         setMetric(refs.clarity, Math.round(clarity * 100) + "%", clarity > 0.72 ? "good" : clarity < 0.35 ? "warn" : null);
         setMetric(refs.verdict, clarity < 0.35 ? "False 'Uninterpretable'" : clarity < 0.72 ? "False 'Polysemantic'" : "Clean Native Feature", clarity > 0.72 ? "good" : "warn");
@@ -617,14 +620,16 @@
 
         const cx = w / 2;
         const cy = h / 2;
-        const rx = Math.min(165, w * 0.34);
-        const ry = 76;
+        const narrow = w < 430;
+        const boxW = narrow ? 82 : 106;
+        const rx = narrow ? Math.min(108, w * 0.31) : Math.min(165, w * 0.34);
+        const ry = narrow ? 74 : 76;
         const positions = [
-          { id: "up", x: cx - rx, y: cy - ry * 0.55, title: "UPSTREAM" },
-          { id: "max", x: cx, y: cy - ry, title: "MAX EXAMPLES" },
-          { id: "down", x: cx + rx, y: cy - ry * 0.55, title: "DOWNSTREAM" },
-          { id: "neg", x: cx - rx * 0.8, y: cy + ry * 0.72, title: "NEG POLE (N-)" },
-          { id: "steer", x: cx + rx * 0.8, y: cy + ry * 0.72, title: "STEERING" }
+          { id: "up", x: cx - rx, y: cy - ry * 0.45, title: "UPSTREAM" },
+          { id: "max", x: cx, y: cy - ry, title: narrow ? "MAX EX." : "MAX EXAMPLES" },
+          { id: "down", x: cx + rx, y: cy - ry * 0.45, title: narrow ? "READERS" : "DOWNSTREAM" },
+          { id: "neg", x: cx - rx * 0.78, y: cy + ry * 0.76, title: narrow ? "NEG POLE" : "NEG POLE (N-)" },
+          { id: "steer", x: cx + rx * 0.78, y: cy + ry * 0.76, title: "STEERING" }
         ];
 
         const activeCount = Object.values(checked).filter(Boolean).length;
@@ -639,7 +644,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          drawRoundedRect(ctx, p.x - 52, p.y - 16, 104, 32, 6);
+          drawRoundedRect(ctx, p.x - boxW / 2, p.y - 15, boxW, 30, 6);
           ctx.fillStyle = on ? COLORS.forestLight : COLORS.white;
           ctx.fill();
           ctx.strokeStyle = on ? COLORS.forest : COLORS.hairline;
@@ -647,9 +652,9 @@
           ctx.stroke();
 
           ctx.fillStyle = on ? COLORS.forest : COLORS.subtle;
-          ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 9.5px") + " 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(p.title, p.x, p.y + 3.5);
+          ctx.fillText(p.title, p.x, p.y + 3);
         });
 
         // Center target neuron
@@ -952,7 +957,7 @@
 
         const det = a * d - b * c;
         setMetric(refs.det, det.toFixed(2), Math.abs(det) < 0.08 ? "warn" : "good");
-        setMetric(refs.rank, Math.abs(det) < 0.08 ? "Collapses to 1D line!" : det < 0 ? "Flips orientation" : "Preserves 2D space");
+        setMetric(refs.rank, Math.abs(det) < 0.08 ? "Collapses to 1D line" : det < 0 ? "Flips orientation" : "Preserves 2D space");
         setMetric(refs.mat, "[" + a.toFixed(1) + ", " + b.toFixed(1) + " ; " + c.toFixed(1) + ", " + d.toFixed(1) + "]");
       }
       render();
@@ -1026,7 +1031,7 @@
           ctx.fillStyle = COLORS.terracotta; ctx.fill();
 
           ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
-          ctx.fillStyle = COLORS.forest; ctx.fillText("SiLU(g) dips negative near g = -1.28!", x0 + 6, y1 + 14);
+          ctx.fillStyle = COLORS.forest; ctx.fillText("SiLU(g) dips negative near g = -1.28", x0 + 6, y1 + 14);
           ctx.fillStyle = COLORS.subtle; ctx.fillText("ReLU(g) = max(0, g)", x0 + 6, y1 + 30);
         } else {
           // 2D Quadrant Heatmap
@@ -1066,10 +1071,10 @@
         }
 
         const out = silu(gate) * up;
-        const quad = gate >= 0 && up >= 0 ? "Q1 (+/+)" : gate >= 0 && up < 0 ? "Q2 (+/-)" : gate < 0 && up < 0 ? "Q3 (-/- Double Neg!)" : "Q4 (-/+)";
+        const quad = gate >= 0 && up >= 0 ? "Q1 (+/+)" : gate >= 0 && up < 0 ? "Q2 (+/-)" : gate < 0 && up < 0 ? "Q3 (-/- Double Neg)" : "Q4 (-/+)";
         setMetric(refs.out, (out >= 0 ? "+" : "") + out.toFixed(2), out > 0.3 ? "good" : out < -0.3 ? "warn" : null);
         setMetric(refs.quad, quad, quad.indexOf("Q3") === 0 ? "warn" : null);
-        setMetric(refs.note, quad.indexOf("Q3") === 0 ? "Two negatives yield positive leak!" : out > 0 ? "Fires along +W_down" : "Fires along -W_down");
+        setMetric(refs.note, quad.indexOf("Q3") === 0 ? "Two negatives yield positive leak" : out > 0 ? "Fires along +W_down" : "Fires along -W_down");
       }
       render();
       return registerResize(stage, render);
@@ -1131,7 +1136,7 @@
 
         setMetric(refs.p0, (pCur[0] * 100).toFixed(1) + "%");
         setMetric(refs.ent, ent.toFixed(2) + " nats");
-        setMetric(refs.kl, kl.toFixed(2) + " nats" + (kl > 0.5 ? " (OOD!)" : " (Safe)"), kl <= 0.5 ? "good" : "warn");
+        setMetric(refs.kl, kl.toFixed(2) + " nats" + (kl > 0.5 ? " (OOD)" : " (Safe)"), kl <= 0.5 ? "good" : "warn");
       }
       render();
       return registerResize(stage, render);
@@ -1232,14 +1237,17 @@
           { lbl: "L=" + loss.toFixed(2), sub: "target=5", x: w * 0.86 }
         ];
         const cy = h / 2;
+        const narrow = w < 430;
+        const bw = narrow ? Math.min(54, w * 0.17) : 68;
+        const half = bw / 2;
 
         for (let i = 0; i < nodes.length - 1; i++) {
-          drawArrow(ctx, nodes[i].x + 36, cy - 12, nodes[i + 1].x - 36, cy - 12, COLORS.forest, 2);
-          drawArrow(ctx, nodes[i + 1].x - 36, cy + 14, nodes[i].x + 36, cy + 14, dydz ? COLORS.terracotta : COLORS.hairline, 2);
+          drawArrow(ctx, nodes[i].x + half + 2, cy - 11, nodes[i + 1].x - half - 2, cy - 11, COLORS.forest, 1.8);
+          drawArrow(ctx, nodes[i + 1].x - half - 2, cy + 13, nodes[i].x + half + 2, cy + 13, dydz ? COLORS.terracotta : COLORS.hairline, 1.8);
         }
 
         nodes.forEach((n) => {
-          drawRoundedRect(ctx, n.x - 34, cy - 26, 68, 52, 7);
+          drawRoundedRect(ctx, n.x - half, cy - 25, bw, 50, 6);
           ctx.fillStyle = COLORS.white;
           ctx.fill();
           ctx.strokeStyle = COLORS.ink;
@@ -1247,11 +1255,11 @@
           ctx.stroke();
           ctx.textAlign = "center";
           ctx.fillStyle = COLORS.ink;
-          ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 10.5px") + " 'IBM Plex Mono', monospace";
           ctx.fillText(n.lbl, n.x, cy - 3);
           ctx.fillStyle = COLORS.subtle;
-          ctx.font = "10px 'IBM Plex Mono', monospace";
-          ctx.fillText(n.sub, n.x, cy + 14);
+          ctx.font = (narrow ? "8.5px" : "10px") + " 'IBM Plex Mono', monospace";
+          ctx.fillText(n.sub, n.x, cy + 13);
         });
 
         ctx.textAlign = "center";
@@ -1259,7 +1267,7 @@
         ctx.fillStyle = COLORS.forest;
         ctx.fillText("FORWARD ACTIVATIONS →", w / 2, 26);
         ctx.fillStyle = dydz ? COLORS.terracotta : COLORS.subtle;
-        ctx.fillText(dydz ? "← BACKWARD GRADIENTS (∂L/∂w = " + dLdw.toFixed(2) + ")" : "← DEAD RELU: ZERO GRADIENT FLOW!", w / 2, h - 18);
+        ctx.fillText(dydz ? "← BACKWARD GRADIENTS (∂L/∂w = " + dLdw.toFixed(2) + ")" : "← DEAD RELU: ZERO GRADIENT FLOW", w / 2, h - 18);
 
         setMetric(refs.pred, y.toFixed(2));
         setMetric(refs.gradw, dLdw.toFixed(2), dydz ? "good" : "warn");
@@ -1275,7 +1283,7 @@
       const data = {
         inception: { name: "InceptionV1 (2014)", bars: [92, 85, 68, 42, 18, 5], note: "No residuals/LayerNorm: late layers overflow into messy drift." },
         retrained: { name: "InceptionV1 + Modern Reg", bars: [95, 91, 86, 79, 74, 70], note: "Same architecture, modern regularization: legibility jumps to ~70%." },
-        convnext: { name: "ConvNeXt (Residuals + Norm)", bars: [98, 97, 98, 99, 99, 99], note: "Parameter-matched with residual stream + LayerNorm: 99% legible final layer!" }
+        convnext: { name: "ConvNeXt (Residuals + Norm)", bars: [98, 97, 98, 99, 99, 99], note: "Parameter-matched with residual stream + LayerNorm: 99% legible final layer" }
       };
       const { stage, resize } = setupCanvas(mount, 235);
       const controls = el("div", { class: "lab-controls" });
@@ -1456,16 +1464,17 @@
         ctx.fillStyle = COLORS.paper;
         ctx.fillRect(0, 0, w, h);
 
-        const padL = 112, midGap = 24;
-        const halfW = Math.max(50, (w - padL - midGap - 24) / 2);
+        const narrow = w < 430;
+        const padL = narrow ? 98 : 112, midGap = narrow ? 14 : 24;
+        const halfW = Math.max(48, (w - padL - midGap - 18) / 2);
         const top = 34, rowH = (h - 52) / cats.length;
 
-        ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
+        ctx.font = (narrow ? "600 9px" : "600 10.5px") + " 'IBM Plex Mono', monospace";
         ctx.textAlign = "left";
         ctx.fillStyle = COLORS.terracotta;
-        ctx.fillText("INCEPTION V1 (DRIFT)", padL, 20);
+        ctx.fillText(narrow ? "INCEPTION V1" : "INCEPTION V1 (DRIFT)", padL, 20);
         ctx.fillStyle = COLORS.forest;
-        ctx.fillText("CONVNEXT (PRUNES)", padL + halfW + midGap, 20);
+        ctx.fillText(narrow ? "CONVNEXT" : "CONVNEXT (PRUNES)", padL + halfW + midGap, 20);
 
         cats.forEach((c, i) => {
           const y = top + i * rowH;
@@ -1542,32 +1551,36 @@
         const cur = presets[key];
         const id = cur.ids[sel];
 
+        const narrow = w < 440;
         // Left: Embedding vector bars W_E[id]
-        ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
+        ctx.font = (narrow ? "600 9.5px" : "600 10.5px") + " 'IBM Plex Mono', monospace";
         ctx.fillStyle = COLORS.ink;
         ctx.textAlign = "left";
-        ctx.fillText("W_E[" + id + "] EMBEDDING VECTOR (d_model)", 18, 22);
-        const nBars = 18;
-        const bw = (w * 0.45) / nBars;
+        ctx.fillText(narrow ? "W_E[" + id + "] EMBED" : "W_E[" + id + "] EMBEDDING VECTOR (d_model)", 16, 22);
+        const nBars = narrow ? 14 : 18;
+        const bw = (w * 0.44) / nBars;
         const midY = 105;
         for (let i = 0; i < nBars; i++) {
           const val = Math.sin(id * 0.13 + i * 1.7) * 0.85;
-          const bh = val * 48;
+          const bh = val * 44;
           ctx.fillStyle = val >= 0 ? COLORS.forest : COLORS.terracotta;
-          ctx.fillRect(18 + i * bw, val >= 0 ? midY - bh : midY, bw - 3, Math.abs(bh));
+          ctx.fillRect(16 + i * bw, val >= 0 ? midY - bh : midY, Math.max(2, bw - 3), Math.abs(bh));
         }
 
         // Right: Top W_U unembedding logits
-        const rx = w * 0.54;
+        const rx = w * 0.52;
         ctx.fillStyle = COLORS.ink;
-        ctx.fillText("TOP NEXT TOKENS (W_U · h_L)", rx, 22);
+        ctx.fillText(narrow ? "W_U NEXT LOGITS" : "TOP NEXT TOKENS (W_U · h_L)", rx, 22);
         cur.next.forEach((item, i) => {
           const y = 44 + i * 32;
           ctx.fillStyle = COLORS.muted;
-          ctx.fillText(item[0], rx, y + 13);
+          const lbl = item[0].trim().slice(0, narrow ? 8 : 12);
+          ctx.fillText(lbl, rx, y + 13);
           ctx.fillStyle = COLORS.forest;
-          const barW = ((w - rx - 95) * item[1]) / 65;
-          drawRoundedRect(ctx, rx + 76, y + 2, Math.max(8, barW), 14, 3);
+          const barX = rx + (narrow ? 62 : 76);
+          const avail = Math.max(24, w - barX - 16);
+          const barW = (avail * item[1]) / 65;
+          drawRoundedRect(ctx, barX, y + 2, Math.max(8, barW), 14, 3);
           ctx.fill();
         });
 
@@ -1738,7 +1751,7 @@
       const chips = makeChips([
         { label: "Step 1: Layer 0 Prev-Token Head", value: 0 },
         { label: "Step 2: Layer 1 K-Composition", value: 1 },
-        { label: "Step 3: OV Copies 'ley'!", value: 2 }
+        { label: "Step 3: OV Copies 'ley'", value: 2 }
       ], 2, (v) => { stageStep = v; render(); });
       controls.appendChild(chips.row);
       mount.appendChild(controls);
@@ -1767,9 +1780,10 @@
           ctx.strokeStyle = isHighlight ? (i === 2 ? COLORS.forest : COLORS.ochre) : COLORS.hairline;
           ctx.stroke();
           ctx.fillStyle = COLORS.ink;
-          ctx.font = "600 10px 'IBM Plex Mono', monospace";
+          ctx.font = (w < 430 ? "600 8px" : "600 10px") + " 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(t, x, yTok + 4);
+          const disp = w < 430 ? t.replace("[BOS]", "BOS").replace("Privet", "Priv").replace("lived", "live") : t;
+          ctx.fillText(disp, x, yTok + 3.5);
         });
 
         // Arc 1: Prev-token head (1 -> 2)
@@ -1837,21 +1851,24 @@
         ctx.fillRect(0, 0, w, h);
 
         const act = silu(g / normScale) * (u / normScale);
+        const narrow = w < 440;
+        const bw = narrow ? Math.min(58, w * 0.185) : 80;
+        const half = bw / 2;
         const nodes = [
-          { x: w * 0.14, y: h / 2, lbl: "RMSNorm", sub: normScale.toFixed(1) + "×", col: Math.abs(normScale - 1) > 0.3 ? COLORS.terracotta : COLORS.ink },
-          { x: w * 0.40, y: h * 0.30, lbl: "SiLU(W_gate)", sub: silu(g / normScale).toFixed(2), col: COLORS.blue },
-          { x: w * 0.40, y: h * 0.70, lbl: "W_up·x", sub: (u / normScale).toFixed(2), col: COLORS.ochre },
-          { x: w * 0.66, y: h / 2, lbl: "⊙ Multiply", sub: act.toFixed(2), col: COLORS.forest },
+          { x: w * 0.12, y: h / 2, lbl: narrow ? "Norm" : "RMSNorm", sub: normScale.toFixed(1) + "×", col: Math.abs(normScale - 1) > 0.3 ? COLORS.terracotta : COLORS.ink },
+          { x: w * 0.38, y: h * 0.28, lbl: narrow ? "SiLU(g)" : "SiLU(W_gate)", sub: silu(g / normScale).toFixed(2), col: COLORS.blue },
+          { x: w * 0.38, y: h * 0.72, lbl: narrow ? "W_up·x" : "W_up·x", sub: (u / normScale).toFixed(2), col: COLORS.ochre },
+          { x: w * 0.64, y: h / 2, lbl: narrow ? "⊙ Gate" : "⊙ Multiply", sub: act.toFixed(2), col: COLORS.forest },
           { x: w * 0.88, y: h / 2, lbl: "W_down", sub: "→ Resid", col: COLORS.ink }
         ];
-        drawArrow(ctx, nodes[0].x + 38, nodes[0].y, nodes[1].x - 42, nodes[1].y, COLORS.subtle, 1.6);
-        drawArrow(ctx, nodes[0].x + 38, nodes[0].y, nodes[2].x - 42, nodes[2].y, COLORS.subtle, 1.6);
-        drawArrow(ctx, nodes[1].x + 42, nodes[1].y, nodes[3].x - 36, nodes[3].y, COLORS.blue, 1.8);
-        drawArrow(ctx, nodes[2].x + 42, nodes[2].y, nodes[3].x - 36, nodes[3].y, COLORS.ochre, 1.8);
-        drawArrow(ctx, nodes[3].x + 36, nodes[3].y, nodes[4].x - 34, nodes[4].y, COLORS.forest, 2.2);
+        drawArrow(ctx, nodes[0].x + half, nodes[0].y, nodes[1].x - half, nodes[1].y, COLORS.subtle, 1.5);
+        drawArrow(ctx, nodes[0].x + half, nodes[0].y, nodes[2].x - half, nodes[2].y, COLORS.subtle, 1.5);
+        drawArrow(ctx, nodes[1].x + half, nodes[1].y, nodes[3].x - half, nodes[3].y, COLORS.blue, 1.6);
+        drawArrow(ctx, nodes[2].x + half, nodes[2].y, nodes[3].x - half, nodes[3].y, COLORS.ochre, 1.6);
+        drawArrow(ctx, nodes[3].x + half, nodes[3].y, nodes[4].x - half, nodes[4].y, COLORS.forest, 2.0);
 
         nodes.forEach((n) => {
-          drawRoundedRect(ctx, n.x - 40, n.y - 24, 80, 48, 6);
+          drawRoundedRect(ctx, n.x - half, n.y - 23, bw, 46, 6);
           ctx.fillStyle = COLORS.white;
           ctx.fill();
           ctx.strokeStyle = n.col;
@@ -1859,15 +1876,15 @@
           ctx.stroke();
           ctx.textAlign = "center";
           ctx.fillStyle = n.col;
-          ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 9.5px") + " 'IBM Plex Mono', monospace";
           ctx.fillText(n.lbl, n.x, n.y - 3);
           ctx.fillStyle = COLORS.ink;
-          ctx.fillText(n.sub, n.x, n.y + 13);
+          ctx.fillText(n.sub, n.x, n.y + 12);
         });
 
         setMetric(refs.act, act.toFixed(2), act > 0.2 ? "good" : null);
         setMetric(refs.rms, normScale.toFixed(2) + "×", Math.abs(normScale - 1) <= 0.2 ? "good" : "warn");
-        setMetric(refs.warn, Math.abs(normScale - 1) <= 0.2 ? "Clean scale parity" : "Denominator shift distorts all units!", Math.abs(normScale - 1) <= 0.2 ? "good" : "warn");
+        setMetric(refs.warn, Math.abs(normScale - 1) <= 0.2 ? "Clean scale parity" : "Denominator shift distorts all units", Math.abs(normScale - 1) <= 0.2 ? "good" : "warn");
       }
       render();
       return registerResize(stage, render);
@@ -2056,6 +2073,8 @@
         const padL = 18, padR = 18, baseY = h - 38, maxH = h - 72;
         const step = (w - padL - padR) / toks.length;
 
+        const narrow = w < 440;
+        const shortToks = ["The", "stm", "pull", "into", "harb", ",", "wait", "the", "boat"];
         toks.forEach((item, i) => {
           const x = padL + i * step + step * 0.14;
           const bw = step * 0.72;
@@ -2064,23 +2083,24 @@
           ctx.fillStyle = strong ? COLORS.forest : mode === "full" ? COLORS.blueLight : "#E4E0D5";
           drawRoundedRect(ctx, x, baseY - bh, bw, bh, 3);
           ctx.fill();
-          ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 9.5px") + " 'IBM Plex Mono', monospace";
           ctx.fillStyle = strong ? COLORS.ink : COLORS.subtle;
           ctx.textAlign = "center";
-          ctx.fillText(item.t, x + bw / 2, baseY + 15);
+          ctx.fillText(narrow ? shortToks[i] : item.t, x + bw / 2, baseY + 15);
         });
 
         if (mode === "full") {
           const xComma = padL + 5.5 * step;
           const xThe = padL + 7.5 * step;
           const xBoat = padL + 8.5 * step;
-          ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 9.5px") + " 'IBM Plex Mono', monospace";
           ctx.fillStyle = COLORS.forest;
-          ctx.textAlign = "center";
-          ctx.fillText("Clause Summary", xComma, 20);
-          drawArrow(ctx, xThe, 34, xBoat, 34, COLORS.terracotta, 2);
+          ctx.textAlign = narrow ? "right" : "center";
+          ctx.fillText(narrow ? "Summary" : "Clause Summary", narrow ? xComma + 12 : xComma, 19);
+          drawArrow(ctx, xThe, 32, xBoat, 32, COLORS.terracotta, 2);
           ctx.fillStyle = COLORS.terracotta;
-          ctx.fillText("Predicts 'boat'", (xThe + xBoat) / 2 - 14, 20);
+          ctx.textAlign = narrow ? "right" : "center";
+          ctx.fillText(narrow ? "Next: 'boat'" : "Predicts 'boat'", narrow ? w - 14 : (xThe + xBoat) / 2 - 14, 19);
         }
 
         strip.textContent = "";
@@ -2109,7 +2129,7 @@
       const branches = [
         { id: 0, title: "Core Root: 'iy' bigram", route: "L3 token orthography → L9 'iy'", pct: "54%", ex: "Miyazaki, Riyadh, Diyala" },
         { id: 1, title: "Branch 1: 'diy' craft context", route: "L9 'iy' + L14 hardware/crafts", pct: "31%", ex: "diy shelving, diy solar panel" },
-        { id: 2, title: "Branch 2: 'do it yourself' (no 'iy'!)", route: "L14 crafts + L19 idiom bridge", pct: "15%", ex: "do it yourself weekend guide" }
+        { id: 2, title: "Branch 2: 'do it yourself' (no 'iy')", route: "L14 crafts + L19 idiom bridge", pct: "15%", ex: "do it yourself weekend guide" }
       ];
       const { stage, resize } = setupCanvas(mount, 225);
       const controls = el("div", { class: "lab-controls" });
@@ -2128,31 +2148,33 @@
         ctx.fillStyle = COLORS.paper;
         ctx.fillRect(0, 0, w, h);
 
-        const n0 = { x: w * 0.18, y: h * 0.5, lbl: '"iy"' };
-        const n1 = { x: w * 0.50, y: h * 0.35, lbl: '"diy"' };
-        const n2 = { x: w * 0.82, y: h * 0.35, lbl: '"do it yourself"' };
-        const n3 = { x: w * 0.50, y: h * 0.74, lbl: '"Miyazaki"' };
+        const narrow = w < 440;
+        const w0 = narrow ? 46 : 66, w1 = narrow ? 52 : 68, w2 = narrow ? 96 : 112, w3 = narrow ? 74 : 84;
+        const n0 = { x: w * 0.14, y: h * 0.5, lbl: '"iy"' };
+        const n1 = { x: w * 0.43, y: h * 0.34, lbl: '"diy"' };
+        const n2 = { x: w * 0.79, y: h * 0.34, lbl: '"do it yourself"' };
+        const n3 = { x: w * 0.45, y: h * 0.72, lbl: '"Miyazaki"' };
 
-        drawArrow(ctx, n0.x + 34, n0.y - 6, n1.x - 36, n1.y, activeBranch >= 1 ? COLORS.forest : COLORS.hairline, 2.2);
-        drawArrow(ctx, n1.x + 36, n1.y, n2.x - 56, n2.y, activeBranch === 2 ? COLORS.terracotta : COLORS.hairline, 2.4);
-        drawArrow(ctx, n0.x + 34, n0.y + 8, n3.x - 42, n3.y, activeBranch === 0 ? COLORS.forest : COLORS.hairline, 2);
+        drawArrow(ctx, n0.x + w0 / 2 + 2, n0.y - 6, n1.x - w1 / 2 - 2, n1.y, activeBranch >= 1 ? COLORS.forest : COLORS.hairline, 2);
+        drawArrow(ctx, n1.x + w1 / 2 + 2, n1.y, n2.x - w2 / 2 - 2, n2.y, activeBranch === 2 ? COLORS.terracotta : COLORS.hairline, 2.2);
+        drawArrow(ctx, n0.x + w0 / 2 + 2, n0.y + 8, n3.x - w3 / 2 - 2, n3.y, activeBranch === 0 ? COLORS.forest : COLORS.hairline, 1.8);
 
         [
-          { n: n0, w: 66, on: true, col: COLORS.forest },
-          { n: n1, w: 68, on: activeBranch >= 1, col: COLORS.forest },
-          { n: n2, w: 112, on: activeBranch === 2, col: COLORS.terracotta },
-          { n: n3, w: 84, on: activeBranch === 0, col: COLORS.blue }
+          { n: n0, w: w0, on: true, col: COLORS.forest },
+          { n: n1, w: w1, on: activeBranch >= 1, col: COLORS.forest },
+          { n: n2, w: w2, on: activeBranch === 2, col: COLORS.terracotta },
+          { n: n3, w: w3, on: activeBranch === 0, col: COLORS.blue }
         ].forEach((item) => {
-          drawRoundedRect(ctx, item.n.x - item.w / 2, item.n.y - 18, item.w, 36, 6);
+          drawRoundedRect(ctx, item.n.x - item.w / 2, item.n.y - 17, item.w, 34, 6);
           ctx.fillStyle = item.on ? COLORS.white : COLORS.surface;
           ctx.fill();
           ctx.strokeStyle = item.on ? item.col : COLORS.hairline;
           ctx.lineWidth = item.on ? 2 : 1;
           ctx.stroke();
           ctx.fillStyle = item.on ? COLORS.ink : COLORS.subtle;
-          ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8.5px" : "600 10.5px") + " 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(item.n.lbl, item.n.x, item.n.y + 4);
+          ctx.fillText(item.n.lbl, item.n.x, item.n.y + 3.5);
         });
 
         ctx.fillStyle = COLORS.muted;
@@ -2275,7 +2297,7 @@
         const coh = Math.max(12, Math.round(100 - Math.max(0, Math.abs(alpha) - 1.6) * 52));
         setMetric(refs.pRefuse, expr + "%");
         setMetric(refs.coher, coh + "%", coh > 75 ? "good" : "warn");
-        setMetric(refs.regime, Math.abs(alpha) > 2.2 ? "Off-manifold garbling!" : Math.abs(alpha) > 0.5 ? "Clean linear steer" : "Baseline", Math.abs(alpha) > 2.2 ? "warn" : "good");
+        setMetric(refs.regime, Math.abs(alpha) > 2.2 ? "Off-manifold garbling" : Math.abs(alpha) > 0.5 ? "Clean linear steer" : "Baseline", Math.abs(alpha) > 2.2 ? "warn" : "good");
       }
       render();
       return registerResize(stage, render);
@@ -2454,24 +2476,28 @@
           ctx.stroke();
         });
 
+        const narrow = w < 440;
+        const bw = narrow ? 82 : 108;
         nodes.forEach((n) => {
           const visible = n.w >= prune || n.w === 1.0;
-          const x = n.x * w, y = n.y * h;
-          drawRoundedRect(ctx, x - 52, y - 15, 104, 30, 6);
+          const x = Math.max(bw / 2 + 6, Math.min(w - bw / 2 - 6, n.x * w));
+          const y = n.y * h;
+          drawRoundedRect(ctx, x - bw / 2, y - 14, bw, 28, 6);
           ctx.fillStyle = visible ? COLORS.white : COLORS.surface;
           ctx.fill();
           ctx.strokeStyle = visible ? n.col : COLORS.hairline;
           ctx.lineWidth = visible ? 1.8 : 1;
           ctx.stroke();
           ctx.fillStyle = visible ? COLORS.ink : COLORS.hairline;
-          ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          ctx.font = (narrow ? "600 8px" : "600 9.5px") + " 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(n.lbl, x, y + 3.5);
+          const lbl = narrow ? n.lbl.replace("US State Cap (L16)", "State Cap L16").replace("Cowboys (noise)", "Cowboys") : n.lbl;
+          ctx.fillText(lbl, x, y + 3);
         });
 
-        const faithful = prune <= 0.65 ? "High (2-hop preserved)" : "Over-pruned (breaks circuit!)";
+        const faithful = prune <= 0.65 ? "High (2-hop preserved)" : "Over-pruned (breaks circuit)";
         setMetric(refs.edges, kept + " / " + edges.length, kept === 4 ? "good" : null);
-        setMetric(refs.hop, prune <= 0.85 ? "Texas → Austin verified" : "Pruned away!", prune <= 0.85 ? "good" : "warn");
+        setMetric(refs.hop, prune <= 0.85 ? "Texas → Austin verified" : "Pruned out", prune <= 0.85 ? "good" : "warn");
         setMetric(refs.faith, faithful, prune <= 0.65 ? "good" : "warn");
       }
       render();
@@ -2567,7 +2593,7 @@
 
         drawArrow(ctx, pIn.x + 36, pIn.y - 6, pA.x - 46, pA.y, COLORS.subtle, 1.8);
         drawArrow(ctx, pIn.x + 36, pIn.y + 6, pB.x - 46, pB.y, COLORS.forest, 2.2);
-        // Only B connects to output!
+        // Only B connects to output
         drawArrow(ctx, pB.x + 46, pB.y, pOut.x - 42, pOut.y + 6, intervened && target === "causal" ? COLORS.terracotta : COLORS.forest, 2.6);
 
         // Dashed dead end from A
@@ -2576,21 +2602,23 @@
         ctx.beginPath(); ctx.moveTo(pA.x + 46, pA.y); ctx.lineTo(pOut.x - 42, pOut.y - 6); ctx.stroke();
         ctx.setLineDash([]);
 
+        const narrow = w < 440;
+        const bw = narrow ? 80 : 104;
         [
-          { p: pIn, lbl: "Input X", col: COLORS.ink },
-          { p: pA, lbl: "Node A (Spurious)", col: target === "spurious" ? COLORS.terracotta : COLORS.subtle },
-          { p: pB, lbl: "Node B (Causal)", col: target === "causal" ? COLORS.forest : COLORS.subtle },
-          { p: pOut, lbl: intervened && target === "causal" ? "Output SHIFTED!" : "Output Y", col: intervened && target === "causal" ? COLORS.terracotta : COLORS.ink }
+          { p: { x: Math.max(bw / 2 + 6, pIn.x), y: pIn.y }, lbl: "Input X", col: COLORS.ink },
+          { p: pA, lbl: narrow ? "Node A (Corr)" : "Node A (Spurious)", col: target === "spurious" ? COLORS.terracotta : COLORS.subtle },
+          { p: pB, lbl: narrow ? "Node B (Causal)" : "Node B (Causal)", col: target === "causal" ? COLORS.forest : COLORS.subtle },
+          { p: { x: Math.min(w - bw / 2 - 6, pOut.x), y: pOut.y }, lbl: intervened && target === "causal" ? "Output shifted" : "Output Y", col: intervened && target === "causal" ? COLORS.terracotta : COLORS.ink }
         ].forEach((n) => {
-          drawRoundedRect(ctx, n.p.x - 50, n.p.y - 18, 100, 36, 6);
+          drawRoundedRect(ctx, n.p.x - bw / 2, n.p.y - 17, bw, 34, 6);
           ctx.fillStyle = COLORS.white; ctx.fill();
           ctx.strokeStyle = n.col; ctx.lineWidth = 1.8; ctx.stroke();
-          ctx.fillStyle = n.col; ctx.font = "600 9.5px 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
+          ctx.fillStyle = n.col; ctx.font = (narrow ? "600 8.5px" : "600 9.5px") + " 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
           ctx.fillText(n.lbl, n.p.x, n.p.y + 3.5);
         });
 
-        setMetric(refs.probe, target === "spurious" ? "94% (Fools probes!)" : "89%");
-        const shiftTxt = !intervened ? "Click intervention above" : target === "causal" ? "-3.42 logit drop!" : "0.01 (No effect)";
+        setMetric(refs.probe, target === "spurious" ? "94% (High probe correlation)" : "89%");
+        const shiftTxt = !intervened ? "Click intervention above" : target === "causal" ? "-3.42 logit drop" : "0.01 (No effect)";
         setMetric(refs.shift, shiftTxt, intervened ? (target === "causal" ? "good" : "warn") : null);
         setMetric(refs.verdict, !intervened ? "Untested" : target === "causal" ? "Confirmed Causal Driver" : "Epiphenomenal Correlate", intervened ? (target === "causal" ? "good" : "warn") : null);
       }
@@ -2613,10 +2641,24 @@
       const roles = {
         "1-4": "Duplicate Token Head: flags 'John₂' as already seen.",
         "2-4": "S-Inhibition Head: suppresses 'John' at the final position.",
-        "3-5": "Name Mover Head: copies 'Mary' to output logits (+94% recovery!)."
+        "3-5": "Name Mover Head: copies 'Mary' to output logits (+94% recovery)."
       };
       let selL = 3, selT = 5;
       const { stage, canvas, resize } = setupCanvas(mount, 235);
+      canvas.style.cursor = "pointer";
+      const controls = el("div", { class: "lab-controls" });
+      const chips = makeChips([
+        { label: "L3 @ John₂ (Duplicate Token)", value: "1-4" },
+        { label: "L7 @ John₂ (S-Inhibition)", value: "2-4" },
+        { label: "L9 @ to [?] (Name Mover)", value: "3-5" }
+      ], "3-5", (val) => {
+        const parts = val.split("-");
+        selL = parseInt(parts[0], 10);
+        selT = parseInt(parts[1], 10);
+        render();
+      });
+      controls.appendChild(chips.row);
+      mount.appendChild(controls);
       const { grid, refs } = makeMetrics([
         { id: "cell", label: "Patched Site" },
         { id: "rec", label: "Logit Diff Recovery" },
@@ -2678,7 +2720,7 @@
         const score = mat[selL][selT];
         setMetric(refs.cell, layers[selL] + " @ " + toks[selT]);
         setMetric(refs.rec, Math.round(score * 100) + "%", score > 0.5 ? "good" : null);
-        setMetric(refs.role, roles[selL + "-" + selT] || "Low-leverage residual site (click bright green cells!)");
+        setMetric(refs.role, roles[selL + "-" + selT] || "Low-leverage residual site (click bright green cells)");
       }
       render();
       return registerResize(stage, render);
@@ -2688,9 +2730,9 @@
     "ablation-manifold": (mount) => {
       let method = "resample";
       const info = {
-        zero: { px: 0, py: 0, rms: "0.61×", kl: "1.84 nats (OOD!)", col: COLORS.terracotta, note: "Zero vector sits far off the natural data manifold." },
+        zero: { px: 0, py: 0, rms: "0.61×", kl: "1.84 nats (OOD)", col: COLORS.terracotta, note: "Zero vector sits far off the natural data manifold." },
         mean: { px: 0.42, py: 0.48, rms: "0.88×", kl: "0.42 nats", col: COLORS.ochre, note: "Mean vector stays closer, but blurs counterfactual contrast." },
-        resample: { px: 0.72, py: 0.28, rms: "1.01×", kl: "0.11 nats (Clean)", col: COLORS.forest, note: "Exact counterfactual swap stays strictly on-manifold!" }
+        resample: { px: 0.72, py: 0.28, rms: "1.01×", kl: "0.11 nats (Clean)", col: COLORS.forest, note: "Exact counterfactual swap stays strictly on-manifold" }
       };
       const controls = el("div", { class: "lab-controls" });
       const chips = makeChips([
@@ -2742,7 +2784,7 @@
         ctx.fillStyle = COLORS.ink;
         ctx.fillText("a_clean", cleanX + 10, cleanY + 4);
         ctx.fillStyle = cur.col;
-        ctx.fillText(method === "zero" ? "0 (Off-Manifold!)" : method === "mean" ? "μ (Mean)" : "a_corrupt (On-Manifold)", dstX + 10, dstY - 6);
+        ctx.fillText(method === "zero" ? "0 (Off-Manifold)" : method === "mean" ? "μ (Mean)" : "a_corrupt (On-Manifold)", dstX + 10, dstY - 6);
 
         setMetric(refs.rms, cur.rms, method === "resample" ? "good" : method === "zero" ? "warn" : null);
         setMetric(refs.kl, cur.kl, method === "resample" ? "good" : method === "zero" ? "warn" : null);
@@ -2805,8 +2847,8 @@
           ctx.fillText(b.val + "%", padL + maxW + 8, y + 18);
         });
 
-        setMetric(refs.nec, backup ? "Fails solo (backup rescues!)" : "Passes solo (-86%)", backup ? "warn" : "good");
-        setMetric(refs.suf, "KL = " + kl.toFixed(2) + (klOk ? " ≤ 0.50 (Pass)" : " > 0.50 (Reject!)"), klOk ? "good" : "warn");
+        setMetric(refs.nec, backup ? "Fails solo (backup rescues)" : "Passes solo (-86%)", backup ? "warn" : "good");
+        setMetric(refs.suf, "KL = " + kl.toFixed(2) + (klOk ? " ≤ 0.50 (Pass)" : " > 0.50 (Reject)"), klOk ? "good" : "warn");
         setMetric(refs.verdict, !klOk ? "Clamp too strong (OOD)" : backup ? "Redundant Switch (Phase 3)" : "Single Switch (Gate 1)", klOk ? "good" : "warn");
       }
       render();
@@ -2994,7 +3036,14 @@
         ctx.fillStyle = COLORS.paper;
         ctx.fillRect(0, 0, w, h);
 
-        const rows = [
+        const narrow = w < 460;
+        const rows = narrow ? [
+          "1 · Single Switch (Phase 2 + 4)",
+          "2 · Redundant Switch (Hydra)",
+          "3 · Small Circuit (4–15 units)",
+          "4 · Superposed Feature (SAE)",
+          "5 · Distributed Subspace"
+        ] : [
           "1 · Single Switch (Phase 2 Solo + Phase 4)",
           "2 · Redundant Switch / Hydra (Phase 2 Suf + Phase 3 Joint)",
           "3 · Small Circuit, 4–15 units (Phase 3 Keep-Only-k + Phase 4)",
@@ -3065,8 +3114,8 @@
         drawArrow(ctx, bx + bw / 2, cy, ox - bw / 2 + 12, cy, ok ? COLORS.forest : COLORS.terracotta, 2.2);
 
         [
-          { x: ax, lbl: "Analyst A", sub: "Writes Rule", col: COLORS.blue },
-          { x: bx, lbl: "Tester B", sub: "Blind Prompts", col: COLORS.ink },
+          { x: ax, lbl: "Analyst A", sub: w < 430 ? "Rule" : "Writes Rule", col: COLORS.blue },
+          { x: bx, lbl: "Tester B", sub: w < 430 ? "Blind Tests" : "Blind Prompts", col: COLORS.ink },
           { x: ox, lbl: ok ? "PASS" : "FAIL", sub: ok ? "94% / -82%" : "Leaks", col: ok ? COLORS.forest : COLORS.terracotta }
         ].forEach((n) => {
           drawRoundedRect(ctx, n.x - bw / 2, cy - 26, bw, 52, 6);
@@ -3199,7 +3248,7 @@
       mount.appendChild(planList);
       const { grid, refs } = makeMetrics([
         { id: "model", label: "Target Model Organism" },
-        { id: "rule", label: "Neel Nanda Golden Rule", value: "Run 1-5 day falsifiable mini-projects first" }
+        { id: "rule", label: "Empirical Iteration Principle", value: "Run 1-5 day falsifiable mini-projects first" }
       ]);
       mount.appendChild(grid);
 

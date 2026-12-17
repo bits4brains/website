@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217a";
+  const ENC_URL = "/assets/learn-curriculum.enc.json?v=20261217c";
   const STORAGE_KEY = "b4b_microscope_progress_v1";
   const SESSION_KEY = "b4b_microscope_key_session";
   const PERSIST_KEY = "b4b_microscope_key_persist";
