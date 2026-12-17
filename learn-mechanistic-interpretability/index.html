@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet" />
 
   <!-- Self-Contained Bits for Brains Learning Stylesheet -->
-  <link rel="stylesheet" href="/assets/learn.css?v=20261217e" />
+  <link rel="stylesheet" href="/assets/learn.css?v=20261217f" />
 </head>
 <body class="learn-body">
   <a href="#stage-main" class="skip-link">Skip to active learning card</a>
@@ -60,7 +60,7 @@
 
       <h1 id="gate-title" class="auth-title">The Microscope Curriculum</h1>
       <p class="auth-subtitle">
-        Self-paced Mechanistic Interpretability — visual-first modules from foundational linear algebra to native-basis causal audits.
+        Self-paced visual lessons on how AI models work inside — starting from high-school algebra and building step by step to real research experiments.
       </p>
 
       <div class="auth-meta-strip" aria-label="Curriculum overview">
@@ -253,7 +253,7 @@
         <!-- VIEW A: ACTIVE LEARNING CARD STAGE -->
         <section id="view-study" class="stage-view">
           <div id="welcome-strip" class="welcome-strip" hidden>
-            <span>New to mechanistic interpretability? Start with Card 1.1 below. Already comfortable with linear algebra or transformers?</span>
+            <span>New to AI or higher math? Start with Card 1.1 below — no background needed. Already know vectors or transformers?</span>
             <div class="welcome-strip-actions">
               <button type="button" id="btn-welcome-placement" class="welcome-link-btn">2-Min Placement Check &#8594;</button>
               <button type="button" id="btn-welcome-dismiss" class="welcome-dismiss-btn" aria-label="Dismiss welcome message">&#10005;</button>
@@ -292,7 +292,7 @@
             <section class="visual-lab-box" aria-labelledby="lab-heading">
               <div class="lab-header">
                 <div>
-                  <span class="lab-eyebrow">Interactive Visual Reference</span>
+                  <span class="lab-eyebrow">Interactive Visual Lab</span>
                   <h2 id="lab-heading" class="lab-title">Visual Laboratory</h2>
                 </div>
                 <div class="lab-header-right">
@@ -306,15 +306,15 @@
 
             <!-- SCANNABLE CORE INTUITION BLOCKS (ADHD-Optimized) -->
             <section class="card-section" aria-labelledby="intuition-heading">
-              <h2 id="intuition-heading" class="section-h2">Core Mental Model</h2>
+              <h2 id="intuition-heading" class="section-h2">3 Key Ideas</h2>
               <div id="card-intuition-list" class="intuition-grid"></div>
             </section>
 
             <!-- NATIVE-BASIS EMPIRICAL LENS -->
             <aside class="empirical-lens-box" aria-labelledby="lens-heading">
               <div class="lens-header">
-                <span class="lens-eyebrow">Native-Basis Empirical Lens</span>
-                <h2 id="lens-heading" class="lens-title">Microscope Field Note</h2>
+                <span class="lens-eyebrow">Scientist&#8217;s Field Note</span>
+                <h2 id="lens-heading" class="lens-title">How Researchers Use This</h2>
               </div>
               <p id="card-lens-body" class="lens-body"></p>
             </aside>
@@ -323,8 +323,8 @@
             <section class="math-drawer" id="math-drawer">
               <button type="button" id="btn-math-toggle" class="math-toggle-btn" aria-expanded="false" aria-controls="math-content">
                 <span class="math-toggle-left">
-                  <span class="math-badge">Math Made Visual</span>
-                  <span id="math-title-preview" class="math-preview-text">View formal notation and variable guide</span>
+                  <span class="math-badge">Math Made Simple</span>
+                  <span id="math-title-preview" class="math-preview-text">See the formula and step-by-step number example</span>
                 </span>
                 <span class="math-chevron" aria-hidden="true">+</span>
               </button>
@@ -339,8 +339,8 @@
             <section class="quiz-box" aria-labelledby="quiz-heading">
               <div class="quiz-header">
                 <div>
-                  <span class="quiz-eyebrow">Active Recall Check</span>
-                  <h2 id="quiz-heading" class="quiz-title">Lock In the Intuition</h2>
+                  <span class="quiz-eyebrow">Quick Check</span>
+                  <h2 id="quiz-heading" class="quiz-title">Test Your Understanding</h2>
                 </div>
                 <span id="quiz-xp-tag" class="meta-mono-pill">+25 XP</span>
               </div>
@@ -352,17 +352,17 @@
             <!-- PERSONAL FIELD NOTES (Auto-Saved) -->
             <section class="notes-drawer">
               <button type="button" id="btn-notes-toggle" class="notes-toggle-btn" aria-expanded="false" aria-controls="notes-body">
-                <span>Your Field Notes for this card</span>
+                <span>Your Notes for this card</span>
                 <span id="notes-saved-indicator" class="notes-saved"></span>
               </button>
               <div id="notes-body" class="notes-body" hidden>
-                <textarea id="card-notes-input" class="notes-textarea" rows="3" placeholder="Jot down an intuition, question or mini-experiment idea..."></textarea>
+                <textarea id="card-notes-input" class="notes-textarea" rows="3" placeholder="Jot down a takeaway, question or experiment idea..."></textarea>
               </div>
             </section>
 
             <!-- PRIMARY RESEARCH SOURCES -->
             <footer class="sources-footer">
-              <span class="sources-label">Primary Anchors</span>
+              <span class="sources-label">Further Reading &amp; Citations</span>
               <div id="card-sources" class="sources-list"></div>
             </footer>
           </article>
@@ -386,9 +386,9 @@
           <div class="map-hero">
             <div>
               <span class="eyebrow">Full Self-Paced Syllabus</span>
-              <h1 class="map-title">From First Principles to Active Research</h1>
+              <h1 class="map-title">From Beginner Basics to Real Research</h1>
               <p class="map-subtitle">
-                8 structured tracks and 40 visual-first cards covering linear algebra foundations, transformer circuits, causal verification, the Bits for Brains Mechanistic Audit Protocol and native-basis interpretability (Cammarata, 2026; Tigges et al., 2026).
+                8 step-by-step tracks and 40 visual cards starting from everyday high-school math and building to transformer circuits, causal testing, the Bits for Brains Mechanistic Audit Protocol and native-basis research (Cammarata, 2026; Tigges et al., 2026).
               </p>
             </div>
             <div class="map-hero-actions">
@@ -499,7 +499,7 @@
   </div>
 
   <!-- External Strict-CSP JavaScript Bundles (Zero Inline JS) -->
-  <script src="/assets/learn-labs.js?v=20261217e"></script>
-  <script src="/assets/learn-app.js?v=20261217e"></script>
+  <script src="/assets/learn-labs.js?v=20261217f"></script>
+  <script src="/assets/learn-app.js?v=20261217f"></script>
 </body>
 </html>
