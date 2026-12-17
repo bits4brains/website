@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet" />
 
   <!-- Self-Contained Bits for Brains Learning Stylesheet -->
-  <link rel="stylesheet" href="/assets/learn.css?v=20261217c" />
+  <link rel="stylesheet" href="/assets/learn.css?v=20261217d" />
 </head>
 <body class="learn-body">
   <a href="#stage-main" class="skip-link">Skip to active learning card</a>
@@ -244,6 +244,7 @@
           <button type="button" id="btn-open-placement" class="sidebar-util-btn">Placement Check</button>
           <button type="button" id="btn-export-progress" class="sidebar-util-btn">Backup</button>
         </div>
+        <div class="sidebar-kbd-hint" aria-hidden="true">← / → cards · F focus · Esc close</div>
       </aside>
 
       <!-- Right Main Content Stage -->
@@ -251,6 +252,13 @@
 
         <!-- VIEW A: ACTIVE LEARNING CARD STAGE -->
         <section id="view-study" class="stage-view">
+          <div id="welcome-strip" class="welcome-strip" hidden>
+            <span>New to mechanistic interpretability? Start with Card 1.1 below. Already comfortable with linear algebra or transformers?</span>
+            <div class="welcome-strip-actions">
+              <button type="button" id="btn-welcome-placement" class="welcome-link-btn">2-Min Placement Check &#8594;</button>
+              <button type="button" id="btn-welcome-dismiss" class="welcome-dismiss-btn" aria-label="Dismiss welcome message">&#10005;</button>
+            </div>
+          </div>
           <!-- Track Breadcrumb & Card Stepper -->
           <div class="card-top-bar">
             <div class="breadcrumb-group">
@@ -491,7 +499,7 @@
   </div>
 
   <!-- External Strict-CSP JavaScript Bundles (Zero Inline JS) -->
-  <script src="/assets/learn-labs.js?v=20261217c"></script>
-  <script src="/assets/learn-app.js?v=20261217c"></script>
+  <script src="/assets/learn-labs.js?v=20261217d"></script>
+  <script src="/assets/learn-app.js?v=20261217d"></script>
 </body>
 </html>

@@ -2647,6 +2647,7 @@
       const { stage, canvas, resize } = setupCanvas(mount, 235);
       canvas.style.cursor = "pointer";
       const controls = el("div", { class: "lab-controls" });
+      const chipVals = ["1-4", "2-4", "3-5"];
       const chips = makeChips([
         { label: "L3 @ John₂ (Duplicate Token)", value: "1-4" },
         { label: "L7 @ John₂ (S-Inhibition)", value: "2-4" },
@@ -2657,6 +2658,14 @@
         selT = parseInt(parts[1], 10);
         render();
       });
+      function syncChips() {
+        const key = selL + "-" + selT;
+        chips.btns.forEach((b, i) => {
+          const on = chipVals[i] === key;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
       controls.appendChild(chips.row);
       mount.appendChild(controls);
       const { grid, refs } = makeMetrics([
@@ -2674,7 +2683,7 @@
         const t = Math.floor((x - padL) / cw);
         const l = Math.floor((y - top) / ch);
         if (t >= 0 && t < toks.length && l >= 0 && l < layers.length) {
-          selL = l; selT = t; render();
+          selL = l; selT = t; syncChips(); render();
         }
       });
 

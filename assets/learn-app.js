@@ -32,6 +32,7 @@
     const def = {
       activeCardId: "1.1",
       completed: {},
+      xpAwarded: {},
       bookmarks: {},
       missed: {},
       quizAnswers: {},
@@ -39,6 +40,7 @@
       xp: 0,
       mathAlwaysOpen: false,
       focusMode: false,
+      welcomeDismissed: false,
       lastStudyDate: todayIso(),
       streak: 1
     };
@@ -297,6 +299,7 @@
     const nav = $("sidebar-track-list");
     nav.textContent = "";
     const q = (query || "").trim().toLowerCase();
+    let totalMatches = 0;
 
     curriculum.tracks.forEach((track) => {
       const matchedCards = track.cards.filter((c) => {
@@ -310,27 +313,11 @@
         );
       });
       if (q && matchedCards.length === 0) return;
+      totalMatches += matchedCards.length;
 
       const doneInTrack = track.cards.filter((c) => progress.completed[c.id]).length;
       const group = document.createElement("div");
       group.className = "sidebar-track-group";
-
-      const headBtn = document.createElement("button");
-      headBtn.type = "button";
-      headBtn.className = "sidebar-track-btn";
-      const leftSpan = document.createElement("span");
-      leftSpan.className = "sidebar-track-title";
-      const numSpan = document.createElement("span");
-      numSpan.className = "sidebar-track-num";
-      numSpan.textContent = "T" + track.num;
-      leftSpan.appendChild(numSpan);
-      leftSpan.appendChild(document.createTextNode(track.title));
-
-      const countSpan = document.createElement("span");
-      countSpan.className = "sidebar-track-count";
-      countSpan.textContent = doneInTrack + "/" + track.cards.length;
-      headBtn.appendChild(leftSpan);
-      headBtn.appendChild(countSpan);
 
       const ul = document.createElement("ul");
       ul.className = "sidebar-card-list";
@@ -340,9 +327,39 @@
       let collapsed = !q && !isCurrentTrack && track.num > 2;
       ul.hidden = collapsed;
 
+      const headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "sidebar-track-btn";
+      headBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+      const leftSpan = document.createElement("span");
+      leftSpan.className = "sidebar-track-title";
+      const numSpan = document.createElement("span");
+      numSpan.className = "sidebar-track-num";
+      numSpan.textContent = "T" + track.num;
+      leftSpan.appendChild(numSpan);
+      leftSpan.appendChild(document.createTextNode(track.title));
+
+      const rightWrap = document.createElement("span");
+      rightWrap.className = "sidebar-track-right";
+      const countSpan = document.createElement("span");
+      countSpan.className = "sidebar-track-count";
+      countSpan.textContent = doneInTrack + "/" + track.cards.length;
+      const chev = document.createElement("span");
+      chev.className = "sidebar-track-chevron";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = collapsed ? "▸" : "▾";
+      rightWrap.appendChild(countSpan);
+      rightWrap.appendChild(chev);
+
+      headBtn.appendChild(leftSpan);
+      headBtn.appendChild(rightWrap);
+
       headBtn.addEventListener("click", () => {
         collapsed = !collapsed;
         ul.hidden = collapsed;
+        headBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        chev.textContent = collapsed ? "▸" : "▾";
       });
 
       matchedCards.forEach((c) => {
@@ -375,6 +392,24 @@
       group.appendChild(ul);
       nav.appendChild(group);
     });
+
+    if (totalMatches === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-search-state";
+      const msg = document.createElement("span");
+      msg.textContent = 'No cards match "' + query.trim() + '".';
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "quiz-retry-btn";
+      clearBtn.textContent = "Clear filter";
+      clearBtn.addEventListener("click", () => {
+        $("sidebar-search").value = "";
+        renderSidebar("");
+      });
+      empty.appendChild(msg);
+      empty.appendChild(clearBtn);
+      nav.appendChild(empty);
+    }
   }
 
   /* =================================================================== */
@@ -515,13 +550,21 @@
       srcEl.appendChild(chip);
     });
 
+    // Welcome strip for first-time learners on Card 1.1
+    const welcome = $("welcome-strip");
+    if (welcome) {
+      const doneTotal = Object.keys(progress.completed).filter((k) => progress.completed[k]).length;
+      welcome.hidden = !(card.id === "1.1" && doneTotal === 0 && !progress.welcomeDismissed);
+    }
+
     // Prev / Complete / Next Footer
     const prevBtn = $("btn-prev-card");
     const nextBtn = $("btn-next-card");
     const compBtn = $("btn-mark-complete");
     prevBtn.disabled = card.globalIndex === 0;
-    nextBtn.disabled = card.globalIndex === flatCards.length - 1;
-    nextBtn.textContent = card.globalIndex === flatCards.length - 1 ? "Curriculum Complete" : "Next Card →";
+    const isLast = card.globalIndex === flatCards.length - 1;
+    nextBtn.disabled = false;
+    nextBtn.textContent = isLast ? "Finish & View Summary →" : "Next Card →";
     compBtn.textContent = isDone ? "Completed ✓" : "Mark Complete";
     compBtn.classList.toggle("is-completed", isDone);
   }
@@ -531,6 +574,14 @@
     $("btn-math-toggle").setAttribute("aria-expanded", open ? "true" : "false");
     const chev = document.querySelector(".math-chevron");
     if (chev) chev.textContent = open ? "−" : "+";
+  }
+
+  function awardCardXpOnce(card) {
+    if (!progress.xpAwarded) progress.xpAwarded = {};
+    if (progress.xpAwarded[card.id]) return false;
+    progress.xpAwarded[card.id] = true;
+    progress.xp = (progress.xp || 0) + card.xp;
+    return true;
   }
 
   function renderQuiz(card) {
@@ -575,19 +626,14 @@
   }
 
   function handleQuizAnswer(card, chosenIdx) {
-    const firstTime = typeof progress.quizAnswers[card.id] !== "number";
     const correct = chosenIdx === card.quiz.answer;
     progress.quizAnswers[card.id] = chosenIdx;
 
     if (correct) {
       delete progress.missed[card.id];
-      if (!progress.completed[card.id]) {
-        progress.completed[card.id] = true;
-        progress.xp = (progress.xp || 0) + card.xp;
-        showToast("Card " + card.id + " mastered · +" + card.xp + " XP");
-      } else if (firstTime) {
-        progress.xp = (progress.xp || 0) + Math.round(card.xp / 2);
-      }
+      progress.completed[card.id] = true;
+      const earned = awardCardXpOnce(card);
+      showToast(earned ? "Card " + card.id + " mastered · +" + card.xp + " XP" : "Card " + card.id + " verified");
     } else {
       progress.missed[card.id] = true;
       showToast("Added Card " + card.id + " to your Review Deck");
@@ -613,7 +659,23 @@
     const fb = $("quiz-feedback");
     fb.hidden = false;
     fb.className = "quiz-feedback " + (correct ? "is-correct" : "is-wrong");
-    fb.textContent = (correct ? "Correct — " : "Not quite — ") + card.quiz.explain;
+    fb.textContent = "";
+    const msg = document.createElement("div");
+    msg.textContent = (correct ? "Correct — " : "Not quite — ") + card.quiz.explain;
+    fb.appendChild(msg);
+
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.id = "btn-quiz-retry";
+    retryBtn.className = "quiz-retry-btn";
+    retryBtn.textContent = "Retry Check";
+    retryBtn.addEventListener("click", () => {
+      delete progress.quizAnswers[card.id];
+      saveProgress();
+      renderQuiz(card);
+      updateGlobalStats();
+    });
+    fb.appendChild(retryBtn);
   }
 
   /* =================================================================== */
@@ -822,6 +884,25 @@
       if (!q) return true;
       return g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q) || g.card.includes(q);
     });
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-search-state";
+      const msg = document.createElement("span");
+      msg.textContent = 'No glossary terms match "' + query.trim() + '".';
+      const clr = document.createElement("button");
+      clr.type = "button";
+      clr.className = "quiz-retry-btn";
+      clr.textContent = "Clear search";
+      clr.addEventListener("click", () => {
+        $("glossary-search").value = "";
+        renderGlossary("");
+      });
+      empty.appendChild(msg);
+      empty.appendChild(clr);
+      grid.appendChild(empty);
+      return;
+    }
 
     items.forEach((g) => {
       const box = document.createElement("article");
@@ -1084,8 +1165,8 @@
         delete progress.completed[card.id];
       } else {
         progress.completed[card.id] = true;
-        progress.xp = (progress.xp || 0) + card.xp;
-        showToast("Card " + card.id + " marked complete · +" + card.xp + " XP");
+        const earned = awardCardXpOnce(card);
+        showToast(earned ? "Card " + card.id + " complete · +" + card.xp + " XP" : "Card " + card.id + " marked complete");
       }
       saveProgress();
       renderActiveCard();
@@ -1101,10 +1182,40 @@
 
     $("btn-next-card").addEventListener("click", () => {
       const card = cardById[progress.activeCardId];
-      if (card && card.globalIndex < flatCards.length - 1) openCard(flatCards[card.globalIndex + 1].id);
+      if (!card) return;
+      if (card.globalIndex < flatCards.length - 1) {
+        const nextCard = flatCards[card.globalIndex + 1];
+        openCard(nextCard.id);
+        if (nextCard.trackNum !== card.trackNum) {
+          showToast("Entering Track " + nextCard.trackNum + ": " + nextCard.trackTitle);
+        }
+      } else {
+        switchView("map");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const doneCount = flatCards.filter((c) => progress.completed[c.id]).length;
+        showToast("Curriculum summary · " + doneCount + "/" + flatCards.length + " mastered · " + computeRank(doneCount));
+      }
     });
 
-    // Placement & Backup Modals
+    // Welcome strip handlers
+    const wPlace = $("btn-welcome-placement");
+    if (wPlace) wPlace.addEventListener("click", openPlacementModal);
+    const wDismiss = $("btn-welcome-dismiss");
+    if (wDismiss) {
+      wDismiss.addEventListener("click", () => {
+        progress.welcomeDismissed = true;
+        saveProgress();
+        $("welcome-strip").hidden = true;
+      });
+    }
+
+    // Placement & Backup Modals (including backdrop click-to-dismiss)
+    $("placement-modal").addEventListener("click", (e) => {
+      if (e.target === $("placement-modal")) $("placement-modal").hidden = true;
+    });
+    $("backup-modal").addEventListener("click", (e) => {
+      if (e.target === $("backup-modal")) $("backup-modal").hidden = true;
+    });
     $("btn-open-placement").addEventListener("click", () => { closeMobileSidebar(); openPlacementModal(); });
     $("btn-map-placement").addEventListener("click", openPlacementModal);
     $("btn-close-placement").addEventListener("click", () => { $("placement-modal").hidden = true; });
