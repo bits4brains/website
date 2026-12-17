@@ -28,7 +28,7 @@ jobs:
           from pathlib import Path
 
           # 1. Verify zero executable inline scripts or inline on* handlers in strict-CSP explorers/modules
-          for html_path in [Path("explore-peer-preservation/index.html"), Path("learn/index.html")]:
+          for html_path in [Path("explore-peer-preservation/index.html"), Path("learn-mechanistic-interpretability/index.html")]:
               html = html_path.read_text(encoding="utf-8")
               inline_scripts = re.findall(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", html, flags=re.I)
               inline_handlers = re.findall(r"\son[a-z]+\s*=", html, flags=re.I)

@@ -46,10 +46,10 @@
 /api/*
   X-Robots-Tag: noindex, nofollow
 
-/learn
+/learn-mechanistic-interpretability
   X-Robots-Tag: noindex, nofollow
 
-/learn/*
+/learn-mechanistic-interpretability/*
   X-Robots-Tag: noindex, nofollow
 
 /llms.txt
