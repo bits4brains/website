@@ -619,7 +619,7 @@
     prevBtn.disabled = card.globalIndex === 0;
     const isLast = card.globalIndex === flatCards.length - 1;
     nextBtn.disabled = false;
-    nextBtn.textContent = isLast ? "Finish & View Summary →" : "Next Card →";
+    nextBtn.textContent = isLast ? "Take Final Capstone →" : "Next Card →";
     compBtn.textContent = isDone ? "Completed ✓" : "Mark Complete";
     compBtn.classList.toggle("is-completed", isDone);
   }
@@ -983,9 +983,24 @@
   /* =================================================================== */
   /* VIEW SWITCHING, TIMER, PLACEMENT & BACKUP MODALS                    */
   /* =================================================================== */
+  function renderCapstone() {
+    if (!curriculum || !window.B4BCapstone) return;
+    const mount = $("capstone-mount");
+    if (!mount) return;
+    window.B4BCapstone.render(mount, progress, {
+      totalCards: flatCards.length,
+      onSave: () => {
+        saveProgress();
+        updateGlobalStats();
+      },
+      onToast: showToast,
+      onOpenCard: (id) => openCard(id)
+    });
+  }
+
   function switchView(viewName) {
     activeView = viewName;
-    ["study", "map", "review", "glossary"].forEach((v) => {
+    ["study", "map", "review", "glossary", "capstone"].forEach((v) => {
       const sec = $("view-" + v);
       if (sec) sec.hidden = v !== viewName;
       const tab = $("tab-" + v);
@@ -996,6 +1011,7 @@
     });
     if (viewName === "map") renderMap();
     if (viewName === "review") renderReviewDeck();
+    if (viewName === "capstone") renderCapstone();
   }
 
   function formatTime(sec) {
@@ -1245,10 +1261,9 @@
           showToast("Entering Track " + nextCard.trackNum + ": " + nextCard.trackTitle);
         }
       } else {
-        switchView("map");
+        switchView("capstone");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        const doneCount = flatCards.filter((c) => progress.completed[c.id]).length;
-        showToast("Curriculum summary · " + doneCount + "/" + flatCards.length + " mastered · " + computeRank(doneCount));
+        showToast("Final Capstone Assessment — Quiz, Hands-On Lab & Writing Workshop");
       }
     });
 
@@ -1273,6 +1288,11 @@
     });
     $("btn-open-placement").addEventListener("click", () => { closeMobileSidebar(); openPlacementModal(); });
     $("btn-map-placement").addEventListener("click", openPlacementModal);
+    const mapCapBtn = $("btn-map-capstone");
+    if (mapCapBtn) mapCapBtn.addEventListener("click", () => {
+      switchView("capstone");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     $("btn-close-placement").addEventListener("click", () => { $("placement-modal").hidden = true; });
     $("btn-run-placement").addEventListener("click", evaluatePlacement);
     $("btn-placement-go").addEventListener("click", () => {
@@ -1302,6 +1322,7 @@
         renderActiveCard();
         renderMap();
         renderReviewDeck();
+        if (activeView === "capstone") renderCapstone();
         updateGlobalStats();
         $("backup-status").textContent = "Progress restored cleanly.";
       } catch (_) {
@@ -1317,6 +1338,7 @@
       renderActiveCard();
       renderMap();
       renderReviewDeck();
+      if (activeView === "capstone") renderCapstone();
       updateGlobalStats();
       $("backup-modal").hidden = true;
       showToast("All learning progress reset.");
