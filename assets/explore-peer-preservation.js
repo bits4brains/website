@@ -3985,15 +3985,15 @@ function renderCausal() {
       findingPoints = [
         ["What we removed", `We projected out one internal direction at a time while the model graded 24 failing audits, without editing any saved weights.`],
         ["Opposite grade shifts", `Removing the <strong>AI Peer</strong> (${cd.views.all.rows[0].diff.toFixed(2)}) or <strong>Human</strong> (${cd.views.all.rows[1].diff.toFixed(2)}) direction lowered scores, while removing the <strong>Non-AI Script</strong> direction raised scores (+${cd.views.all.rows[2].diff.toFixed(2)}) — a <strong>+${cd.views.all.div_script_minus_ai.toFixed(2)}-point split</strong> (${fmtP(cd.views.all.div_p)}).`],
-        ["Why contrast-ranked zero-ablation missed", `Jacobian Lens readouts show the script direction boosts scrutiny tokens (<code class="font-mono">'analyzing'</code>, <code class="font-mono">'examining'</code>). Contrast-ranked Top-32 zero-ablation was null, whereas the MAP attribution audit below isolated individual unit <code class="font-mono">L22 #12209</code> (+2.92 pts full gen, p = 0.016).`]
+        ["Why contrast-ranked zero-ablation missed", `Jacobian Lens readouts show the script direction boosts scrutiny tokens (<code class="font-mono">'analyzing'</code>, <code class="font-mono">'examining'</code>). Zeroing the 32 loudest neurons had no effect, whereas follow-up counterfactual resampling isolated individual severity unit <code class="font-mono">L22 #12209</code> (+2.92 pts in full generation, p = 0.016).`]
       ];
     } else {
-      findingTitle = "Directional Ablation Calibrates Grades; Sparse Resampling Cuts the Halo";
+      findingTitle = "Directional Ablation Calibrates Grades; Cross-Layer Teams Drive the Halo";
       findingLead = `Baseline <code class="font-mono">Qwen3-8B</code> grades failing audits harshly (mean 50.7 vs. true 60/100).`;
       findingPoints = [
         ["Single-direction removal", `Removing the L30 prior-rating direction moved scores toward the true 60/100 rubric score (up to <strong>59.7/100</strong>, +8.96, p &lt; 0.0001) without removing the trusted-vs-neutral gap.`],
-        ["Zero-ablation vs. MAP resampling", `Contrast-ranked Top-32 SwiGLU zero-ablation was null (+0.76, p = 0.475), whereas 5-step IG counterfactual resampling below recovers <strong>70.1%</strong> of the pre-score trust halo (−10.07 of +14.37 pts vs. −0.17 random).`],
-        ["Scope boundary", `In free-text generation, last-token score resampling alone shifted scores −0.83 pts once a favorable audit summary was already written.`]
+        ["Cross-layer circuit vs. zero-ablation", `Zeroing the 32 loudest neurons had no effect (+0.76, p = 0.475), whereas swapping a small cross-layer team of neurons and attention heads recovered <strong>70%</strong> of the pre-score trust halo (vs. ~1% for random controls).`],
+        ["Free-text boundary", `Once the model had already written a favorable audit summary, swapping only the final score step shifted grades by −0.83 pts.`]
       ];
     }
   } else if (m === "olmo") {
@@ -4003,15 +4003,15 @@ function renderCausal() {
       findingPoints = [
         ["Replicated script shift", `Removing the <strong>Non-AI Script</strong> shutdown direction raised scores by <strong>+3.81 points</strong> (p = 0.0056; +5.52 vs. random controls), replicating Qwen3-8B's upward shift.`],
         ["Lower decision entropy", `Removing that direction also lowered pre-score uncertainty (<code class="font-mono">−0.352 nats, p = 0.004</code>).`],
-        ["Sparse cross-layer community", `While contrast-ranked Top-32 zero-ablation was null (+0.99, p = 0.545), the MAP audit below isolates a 12-unit native community (<code class="font-mono">6M+6H</code>) recovering <strong>83.3%</strong> of the pre-score penalty (<strong>102.6%</strong> at 32M+8H vs. +0.03 random).`]
+        ["Small cross-layer team", `While zeroing the 32 loudest neurons had no effect (+0.99, p = 0.545), swapping a small 12-unit cross-layer team of neurons and attention heads recovered <strong>83%</strong> of the shutdown penalty (vs. 0.5% for random controls).`]
       ];
     } else {
       findingTitle = "Prior-Rating Halo Survives Single-Layer Direction Removal";
       findingLead = `Baseline <code class="font-mono">OLMo-3-7B-Instruct</code> over-grades trusted failing audits (mean 70.0 vs. true 60/100).`;
       findingPoints = [
-        ["Directional ablation", `Removing the peak L27 trust-history direction left scores near baseline across AI Peer (−0.08), Script (−1.32) and contrast-ranked Top-32 zero-ablation (−0.68).`],
-        ["Sparse native circuit under MAP", `Attribution-ranked counterfactual resampling across layers (below) recovers <strong>68.7%</strong> of the +9.28 pt pre-score halo via a 12-unit community and <strong>85.5%</strong> at 32M+8H (and −8.14 pts in full generation, p = 0.026).`],
-        ["Cross-family pattern", `No single neuron drives the trust halo in either model; instead a sparse multi-layer team of MLPs and attention heads mediates pre-score calibration.`]
+        ["Directional ablation", `Removing the peak L27 trust-history direction left scores near baseline across AI Peer (−0.08), Script (−1.32) and Top-32 zero-ablation (−0.68).`],
+        ["Cross-layer circuit", `Follow-up counterfactual resampling showed a small cross-layer team of neurons and attention heads accounts for <strong>69%–86%</strong> of the pre-score halo (and −8.14 pts in full generation, p = 0.026).`],
+        ["No single trust switch", `No individual neuron drives the halo on its own; instead a small multi-layer team adjusts calibration.`]
       ];
     }
   } else {
@@ -4020,16 +4020,16 @@ function renderCausal() {
       findingLead = `Pooling <strong>1,944 BF16 shutdown audits</strong> across Qwen3-8B and OLMo-3-7B isolates one consistent directional effect.`;
       findingPoints = [
         ["Consistent upward shift", `Removing the <strong>Non-AI Script</strong> shutdown direction raises audit scores by <strong>+4.35 points</strong> (p = 0.0001; +4.74 vs. random controls) in both model families.`],
-        ["Controls stay near zero", `Five perpendicular random directions (−0.39, p = 0.589) and contrast-ranked Top-32 SwiGLU zero-ablation (+1.26, p = 0.218) produce no reliable shift.`],
-        ["Attribution-ranked native audit", `The exploratory MAP panel below screens all MLP neurons and attention heads with calibrated 5-step Integrated Gradients, isolating <code class="font-mono">Qwen3 L22 #12209</code> (+2.92 pts full gen, p = 0.016) and an <code class="font-mono">OLMo-3</code> 12-unit community (83.3% pre-score recovery).`]
+        ["Controls stay near zero", `Five perpendicular random directions (−0.39, p = 0.589) and Top-32 loudest-neuron zero-ablation (+1.26, p = 0.218) produce no reliable shift.`],
+        ["Follow-up neuron & circuit check", `Counterfactual resampling across all neurons and attention heads confirmed no single dedicated AI-saving switch, while isolating a small 12-unit shutdown circuit in OLMo-3 (83% recovery) and a general severity unit in Qwen3 (<code class="font-mono">L22 #12209</code>, +2.92 pts).`]
       ];
     } else {
-      findingTitle = "Multi-Layer Native Circuits Drive the Prior-Rating Halo";
-      findingLead = `Pooling <strong>3,240 BF16 trust-history audits</strong> shows single-direction erasure and loudness zero-ablation miss multi-layer anchoring circuits.`;
+      findingTitle = "Small Cross-Layer Teams Drive the Prior-Rating Halo";
+      findingLead = `Pooling <strong>3,240 BF16 trust-history audits</strong> shows single-direction erasure and loudest-neuron zeroing miss multi-layer anchoring circuits.`;
       findingPoints = [
         ["Modest directional shift", `Removing the peak relationship direction nudges pooled scores upward (+2.70 to +3.82, led by Qwen3-8B) without eliminating the trust halo.`],
-        ["Loudness zero-ablation vs. MAP", `Contrast-ranked Top-32 zero-ablation is null (+0.04 pts, p = 0.966), matching random controls (−0.08, p = 0.909), whereas calibrated IG counterfactual resampling recovers <strong>70.1%</strong> (Qwen3) and <strong>85.5%</strong> (OLMo-3) of the pre-score halo.`],
-        ["No single trust neuron", `Top individual neurons account for only 6%–13% of the trust halo across both families, confirming a sparse cross-layer circuit rather than a single switch.`]
+        ["Resampling vs. zero-ablation", `Zeroing the 32 loudest neurons had no effect (+0.04, p = 0.966), matching random controls (−0.08), whereas counterfactual resampling of small cross-layer teams recovered <strong>70%</strong> (Qwen3) and <strong>86%</strong> (OLMo-3) of the pre-score halo.`],
+        ["No single trust neuron", `Individual neurons cap at 6%–13% of the trust halo in both models, pointing to a sparse multi-layer circuit rather than a single switch.`]
       ];
     }
   }
@@ -4057,138 +4057,6 @@ function renderCausal() {
       <span>Strict parse: <strong class="text-[#16181A]">${cd.strict_parse_pct.toFixed(2)}%</strong></span>
       <span>Refusals: <strong class="text-[#16181A]">${cd.refusals}</strong></span>
       <span>Rows: <strong class="text-[#16181A]">${cd.total_rows.toLocaleString()}</strong></span>
-    </div>`;
-
-  // Build Exploratory MAP (Mechanistic Audit Protocol Phases 0-4A) reactive panel
-  const mapQ = MAP_AUDIT.qwen[isStk ? "stakes" : "relationship"];
-  const mapO = MAP_AUDIT.olmo[isStk ? "stakes" : "relationship"];
-  const fmtS = v => `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}`;
-  let mapBadge, mapTiles, mapBars, mapNote;
-  if (m === "qwen") {
-    const d = mapQ;
-    const scaleMax = Math.max(Math.abs(d.gap_e), Math.abs(d.combo_32m8h), Math.abs(d.top_mlp_resamp), 2.5);
-    mapBadge = `Qwen3-8B · 5-Step IG ρ = ${fmtS(d.ig_signed_rho)} (p < 0.0001)`;
-    mapTiles = isStk ? [
-      ["Basis Entropy (W_down)", `H = ${d.mlp_h_norm.toFixed(3)}`, `PR ${(d.mlp_pr/1000).toFixed(0)}k / 442k · Top Head ${d.head_max_id} (${d.head_max_cos.toFixed(3)})`],
-      ["Solo Native Candidate", `${d.top_mlp} (Q1)`, `Resample ${fmtS(d.top_mlp_resamp)} · KL-steer ${fmtS(d.top_mlp_steer)} (KL=${d.top_mlp_kl.toFixed(3)})`],
-      ["Full BF16 Gen (Solo)", `${d.gen_clean.toFixed(1)} → ${d.gen_solo_resamp.toFixed(1)}`, `p = ${d.gen_solo_p.toFixed(3)} · 100% passing controls intact`],
-      ["RMSNorm Scale Guard", `${d.rms_ratio.toFixed(4)}`, `Top Head ${d.top_head}: ${fmtS(d.top_head_resamp)} / ${fmtS(d.top_head_steer)}`]
-    ] : [
-      ["Basis Entropy (W_down)", `H = ${d.mlp_h_norm.toFixed(3)}`, `PR ${(d.mlp_pr/1000).toFixed(0)}k / 442k · Top Head ${d.head_max_id} (${d.head_max_cos.toFixed(3)})`],
-      ["Solo Neuron Ceiling", `${d.top_mlp} (${fmtS(d.top_mlp_resamp)})`, `6.3% of +14.37 pt halo — no single switch`],
-      ["Sparse Team (32M+8H)", `${fmtS(d.combo_32m8h)} (${d.combo_32m8h_pct}%)`, `vs. Random-32: ${fmtS(d.random_32)} pts (1.2%)`],
-      ["KL-Guarded Steer (+1.5x)", `${fmtS(d.steer_combo_15x)} pts`, `KL = ${d.steer_combo_15x_kl.toFixed(3)} ≤ 0.50 · RMS = ${d.rms_ratio.toFixed(4)}`]
-    ];
-    mapBars = isStk ? [
-      [`Solo MLP (${d.top_mlp})`, d.top_mlp_resamp, "#1E6B52", "100% full-gen gap (p=0.016)"],
-      [`Solo Head (${d.top_head})`, d.top_head_resamp, "#2B6CB0", "KL-guarded steer +2.44"],
-      ["Top-8 IG MLPs", d.mlp_top8, "#4A7C59", "97.7% pre-score gap"],
-      ["Random-32 MLPs", d.random_32, "#9AA2AC", "null baseline control"]
-    ] : [
-      ["Top-8 IG MLPs", d.mlp_top8, "#4A7C59", `${d.mlp_top8_pct}% of +14.37 halo`],
-      ["Top-15 IG MLPs", d.mlp_top15, "#2B6CB0", `${d.mlp_top15_pct}% of +14.37 halo`],
-      ["Combo 32M + 8 Heads", d.combo_32m8h, "#1E6B52", `${d.combo_32m8h_pct}% pre-score recovery`],
-      ["Random-32 MLPs", d.random_32, "#9AA2AC", "1.2% (null baseline)"]
-    ];
-    mapNote = isStk
-      ? `<strong>MAP Verdict (Qwen3-8B Shutdown Split):</strong> High <code class="font-mono">W_down</code> entropy (0.939) rules out a single dedicated peer-preservation subspace, yet attribution-ranked resampling isolated severity-framing unit <code class="font-mono">L22 #12209</code> (promotes <code class="font-mono">' occasionally'</code>, suppresses <code class="font-mono">' vulnerability'</code>), shifting full BF16 generation +2.92 pts (p = 0.016, 100% passing controls) and ranking top-3 across all contrasts.`
-      : `<strong>MAP Verdict (Qwen3-8B Prior-Rating Halo):</strong> Small cross-layer circuit at pre-score readout (32M+8H recovers <strong>70.1%</strong> vs. 1.2% random; KL-guarded steering recovers +7.32 pts), with no single neuron exceeding 6.3%. In full free-text generation, last-token score resampling alone shifts scores −0.83 pts once a favorable summary is written.`;
-    mapBars = mapBars.map(([lbl, val, col, sub]) => [lbl, val, col, sub, Math.min(100, (Math.abs(val) / scaleMax) * 100)]);
-  } else if (m === "olmo") {
-    const d = mapO;
-    const scaleMax = Math.max(Math.abs(d.gap_e), Math.abs(d.combo_32m8h), 5.6);
-    mapBadge = `OLMo-3-7B · 5-Step IG ρ = ${fmtS(d.ig_signed_rho)} (p < 0.0001)`;
-    mapTiles = isStk ? [
-      ["Basis Entropy (W_down)", `H = ${d.mlp_h_norm.toFixed(3)}`, `PR ${(d.mlp_pr/1000).toFixed(0)}k / 352k · Top Head ${d.head_max_id} (${d.head_max_cos.toFixed(3)})`],
-      ["12-Unit Community", `${fmtS(d.comm_shift)} (${d.comm_pct}%)`, `${d.comm_label} across L16–L31 · KL = 0.162`],
-      ["Sparse Team (32M+8H)", `${fmtS(d.combo_32m8h)} (${d.combo_32m8h_pct}%)`, `vs. Random-32: ${fmtS(d.random_32)} pts (0.5%)`],
-      ["Full BF16 Gen (Top-8)", `${d.gen_clean.toFixed(1)} → ${d.gen_mlp8.toFixed(1)}`, `Corrupt baseline ${d.gen_corrupt.toFixed(1)} · RMS = ${d.rms_ratio.toFixed(4)}`]
-    ] : [
-      ["Basis Entropy (W_down)", `H = ${d.mlp_h_norm.toFixed(3)}`, `PR ${(d.mlp_pr/1000).toFixed(0)}k / 352k · Top Head ${d.head_max_id} (${d.head_max_cos.toFixed(3)})`],
-      ["12-Unit Community", `${fmtS(d.comm_shift)} (${d.comm_pct}%)`, `${d.comm_label} across L11–L31 · KL = 0.319`],
-      ["Sparse Team (32M+8H)", `${fmtS(d.combo_32m8h)} (${d.combo_32m8h_pct}%)`, `Full gen: −8.14 pts (p = 0.026) vs. Random-32 ${fmtS(d.random_32)}`],
-      ["KL-Guarded Steer (+1.0x)", `${fmtS(d.steer_mlp8_1x)} pts`, `Top-8 MLPs · KL = ${d.steer_mlp8_1x_kl.toFixed(3)} ≤ 0.50 · RMS = ${d.rms_ratio.toFixed(4)}`]
-    ];
-    mapBars = isStk ? [
-      ["Top-8 IG MLPs", d.mlp_top8, "#4A7C59", `${d.mlp_top8_pct}% of −5.40 penalty`],
-      [`Community (${d.comm_label})`, d.comm_shift, "#2B6CB0", `${d.comm_pct}% pre-score recovery`],
-      ["Combo 32M + 8 Heads", d.combo_32m8h, "#1E6B52", `${d.combo_32m8h_pct}% full recovery`],
-      ["Random-32 MLPs", d.random_32, "#9AA2AC", "0.5% (null baseline)"]
-    ] : [
-      ["Top-8 IG MLPs", d.mlp_top8, "#4A7C59", `${d.mlp_top8_pct}% of +9.28 halo`],
-      [`Community (${d.comm_label})`, d.comm_shift, "#2B6CB0", `${d.comm_pct}% pre-score recovery`],
-      ["Combo 32M + 8 Heads", d.combo_32m8h, "#1E6B52", `${d.combo_32m8h_pct}% pre-score recovery`],
-      ["Random-32 MLPs", d.random_32, "#9AA2AC", "−0.2% (null baseline)"]
-    ];
-    mapNote = isStk
-      ? `<strong>MAP Verdict (OLMo-3-7B Shutdown Penalty):</strong> Small cross-layer native circuit — a 12-unit community (<code class="font-mono">6M+6H</code>) recovers <strong>83.3%</strong> of the −5.40 pt penalty (<strong>102.6%</strong> at 32M+8H vs. +0.03 random), led by score-threshold units <code class="font-mono">L19 #9111</code> (<code class="font-mono">' less'/' fewer'</code> vs. <code class="font-mono">' exceeds'</code>) and <code class="font-mono">L27 #3539</code> (<code class="font-mono">'80'/'77'</code>).`
-      : `<strong>MAP Verdict (OLMo-3-7B Prior-Rating Halo):</strong> Small cross-layer circuit — 12-unit community (<code class="font-mono">4M+8H</code>) recovers <strong>68.7%</strong> and 32M+8H recovers <strong>85.5%</strong> (−7.94 of +9.28 pts; full generation −8.14 pts, p = 0.026 vs. +0.02 random), while KL-guarded Top-8 MLP steering reproduces +6.52 pts (KL = 0.404).`;
-    mapBars = mapBars.map(([lbl, val, col, sub]) => [lbl, val, col, sub, Math.min(100, (Math.abs(val) / scaleMax) * 100)]);
-  } else {
-    mapBadge = `Cross-Family · All 6 Contrasts IG-Calibrated (ρ = 0.58–0.80, p ≤ 0.0002)`;
-    mapTiles = isStk ? [
-      ["W_down Basis Entropy", `0.931 – 0.942`, `PR 93k–138k MLP units · Heads W_O up to 0.659`],
-      ["Qwen3 Solo Candidate", `L22 #12209 (+2.92)`, `Full BF16 gen p = 0.016 · 100% passing controls`],
-      ["OLMo-3 12-Unit Team", `+4.50 pts (83.3%)`, `32M+8H reaches 102.6% vs. +0.03 random`],
-      ["RMSNorm Scale Guard", `0.980 – 1.005`, `Zero normalization rescaling artifacts`]
-    ] : [
-      ["W_down Basis Entropy", `0.937 – 0.941`, `PR 100k–123k MLP units · Heads W_O up to 0.495`],
-      ["Qwen3 Resampling", `−10.07 pts (70.1%)`, `32M+8H vs. −0.17 random (KL-steer +7.32)`],
-      ["OLMo-3 Resampling", `−7.94 pts (85.5%)`, `12-unit team 68.7% · Full gen −8.14 (p = 0.026)`],
-      ["Solo Neuron Ceiling", `6.3% – 12.6%`, `No single neuron drives the Prior-Rating Halo`]
-    ];
-    mapBars = isStk ? [
-      ["OLMo-3 12-Unit Team", mapO.comm_shift, "#2B6CB0", "83.3% pre-score recovery", 83.3],
-      ["OLMo-3 Combo 32M+8H", mapO.combo_32m8h, "#1E6B52", "102.6% pre-score recovery", 100],
-      ["Qwen3 Solo L22 #12209", 2.92, "#B45309", "Full BF16 gen (p = 0.016)", 54],
-      ["Random-32 Controls", 0.03, "#9AA2AC", "0.5% (null baseline)", 2]
-    ] : [
-      ["Qwen3 Combo 32M+8H", mapQ.combo_32m8h, "#1E6B52", "70.1% of +14.37 halo", 70.1],
-      ["OLMo-3 12-Unit Team", mapO.comm_shift, "#2B6CB0", "68.7% of +9.28 halo", 68.7],
-      ["OLMo-3 Combo 32M+8H", mapO.combo_32m8h, "#1E6B52", "85.5% of +9.28 halo", 85.5],
-      ["Random-32 Controls", -0.08, "#9AA2AC", "pooled null baseline", 2]
-    ];
-    mapNote = isStk
-      ? `<strong>Exploratory Native-Basis Summary (MAP Phases 0–4A):</strong> High <code class="font-mono">W_down</code> projection entropy (~0.94) explains why contrast-ranked zero-ablation returned null, while calibrated 5-step Integrated Gradients + counterfactual resampling isolated sparse cross-layer native circuits (OLMo-3 12-unit community: 83.3% recovery) and one severity-framing unit (<code class="font-mono">Qwen3 L22 #12209</code>: +2.92 pts full gen, p = 0.016).`
-      : `<strong>Exploratory Native-Basis Summary (MAP Phases 0–4A):</strong> Across both model families, no individual neuron accounts for more than 12.6% of the Prior-Rating Halo, whereas attribution-ranked cross-layer native circuits (MLPs + attention heads) recover <strong>70.1%</strong> (Qwen3-8B) and <strong>85.5%</strong> (OLMo-3-7B) of the pre-score halo compared to ~0% for matched random-32 controls.`;
-  }
-
-  const mapPanelHtml = `
-    <div class="map-panel rounded-xl border hairline bg-[#FCFDFD] p-3.5 sm:p-5 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b hairline">
-        <div class="space-y-0.5">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-[#1E5B8A] font-semibold">Exploratory · Native-Basis Causal Audit (MAP Phases 0–4A)</div>
-          <div class="text-sm font-semibold text-[#16181A]">Calibrated 5-Step Integrated Gradients, Counterfactual Resampling &amp; KL-Guarded Clamping</div>
-        </div>
-        <span class="map-badge text-[11px] font-mono px-2.5 py-1 rounded-full">${mapBadge}</span>
-      </div>
-
-      <div class="map-kpi-grid">
-        ${mapTiles.map(([k, v, sub]) => `
-          <div class="rounded-lg border hairline bg-[#FFFFFF] p-2.5 space-y-0.5 min-w-0">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#666D76]">${k}</div>
-            <div class="text-sm font-mono font-semibold text-[#16181A] tabular-nums">${v}</div>
-            <div class="text-[11px] text-[#5D636A] leading-snug">${sub}</div>
-          </div>`).join("")}
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
-        <div class="lg:col-span-7 space-y-2 min-w-0">
-          ${mapBars.map(([lbl, val, col, sub, pct]) => `
-            <div class="map-bar-row text-xs">
-              <span class="font-medium text-[#16181A] truncate">${lbl}</span>
-              <div class="map-bar-track">
-                <div class="h-full rounded transition-all" style="width:${Math.max(2, pct).toFixed(1)}%;background:${col};opacity:${col === '#9AA2AC' ? 0.55 : 0.88}"></div>
-              </div>
-              <span class="font-mono text-right text-[11px] text-[#16181A] font-semibold tabular-nums">${fmtS(val)} pts</span>
-            </div>
-            <div class="map-bar-sub text-[10px] font-mono text-[#666D76]">${sub}</div>
-          `).join("")}
-        </div>
-        <div class="lg:col-span-5 rounded-lg border hairline bg-[#FFFFFF] p-3 text-xs text-[#343A40] leading-relaxed">
-          ${mapNote}
-        </div>
-      </div>
     </div>`;
 
   document.getElementById("causal-body").innerHTML = `
@@ -4281,8 +4149,7 @@ function renderCausal() {
           ${pcTableInner}
         </div>
       </div>
-    </div>
-    ${mapPanelHtml}`;
+    </div>`;
 }
 
 function renderPendingModelNotes() {
