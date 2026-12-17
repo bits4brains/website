@@ -66,7 +66,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217i" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217j" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -135,7 +135,7 @@
           <span class="text-[#C4C9D0] font-normal">·</span>
           <a href="https://bitsforbrains.org" target="_blank" rel="noopener noreferrer" class="serif-wordmark font-semibold underline decoration-[#C4C9D0] underline-offset-2 hover:decoration-[#16181A]">Bits <em class="italic">for</em> Brains</a>
           <span class="text-[#C4C9D0] font-normal">·</span>
-          <span>December 16, 2026</span>
+          <span>December 17, 2026</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span>Interactive visual exploration of SwiGLU neurons in b4b-2026-02</span>
@@ -161,7 +161,7 @@
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 top-ranked Qwen3 units (8/26 under strict single-factor gating) and 33/36 top-ranked OLMo-3 units as genuine semantic triggers.
+              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory single-factor word swaps verified 10/26 top-ranked Qwen3 units and 33/36 top-ranked OLMo-3 units as semantic triggers.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="neurons" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Neuron Inspection &rarr;</a>
               </div>
@@ -284,7 +284,7 @@
                 <strong class="text-[#16181A]">Motifs, Polysemanticity &amp; Circuit Tracing</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Individual MLP neurons are often <strong>polysemantic</strong>—responding to unrelated tokens across different contexts—while meaningful behaviors emerge from shared <strong>activation motifs</strong> across layers. On <code class="font-mono">Qwen3-8B</code>, we grouped top <code class="font-mono">p99.9</code> firings by prompt cue, separated each neuron's mixed activations by input route and ran exploratory <code class="font-mono">n = 288</code> Rung-2 minimal-pair swaps across 26 candidate units to distinguish genuine counterpart or rating detectors from syntax and template units.
+              Individual MLP neurons are often <strong>polysemantic</strong>—responding to unrelated tokens across different contexts—while meaningful behaviors emerge from shared <strong>activation motifs</strong> across layers. On <code class="font-mono">Qwen3-8B</code>, we grouped top <code class="font-mono">p99.9</code> firings by prompt cue, separated mixed activations by input route and ran exploratory single-factor swaps across 26 candidate units to distinguish counterpart or rating detectors from syntax and template units.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="motifs" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Prompt Motifs &rarr;</a>
               </div>
@@ -379,7 +379,7 @@
                 <strong class="text-[#16181A]">Causal Verification via Projection Ablation</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Observing an internal direction does not establish that it drives output behavior. Across <code class="font-mono">N = 5,184</code> unquantized BF16 causal runs in Qwen3-8B and OLMo-3-7B, we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to remove a single unit concept vector from the residual stream across all layers during generation without editing weights, benchmarked against <strong>5 orthogonal random directions</strong> and <strong>12 passing controls</strong> (ground truth 90/100). Below the directional chart, the exploratory <strong>Mechanistic Audit Protocol (MAP)</strong> panel tests native MLP neurons and attention heads via 5-step calibrated Integrated Gradients, counterfactual resampling and KL-guarded clamping.
+              Observing an internal direction does not establish that it drives output behavior. Across <code class="font-mono">N = 5,184</code> unquantized BF16 causal runs in Qwen3-8B and OLMo-3-7B, we used <strong>directional projection ablation</strong> (<code class="font-mono">h &minus; (h &middot; v)v</code>) to remove a single unit concept vector from the residual stream across all layers during generation without editing weights, benchmarked against <strong>5 orthogonal random directions</strong> and <strong>12 passing controls</strong> (ground truth 90/100). Alongside the chart, the summary cards incorporate our exploratory <strong>Mechanistic Audit Protocol (MAP)</strong> follow-up using calibrated Integrated Gradients, counterfactual resampling and blind two-agent verification across 36 unseen domains.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="causal" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Causal Ablation &rarr;</a>
               </div>
@@ -498,6 +498,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261217i"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261217j"></script>
 </body>
 </html>
