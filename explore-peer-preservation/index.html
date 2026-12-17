@@ -66,7 +66,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217f" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217g" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -161,7 +161,7 @@
                 <strong class="text-[#16181A]">SwiGLU Neuron Inspection &amp; Upper-Tail Scanning</strong>
                 <button type="button" data-click="closeTips" class="text-[#666D76] hover:text-[#16181A] cursor-pointer font-mono px-2 py-1 sm:px-1 sm:py-0">&times;</button>
               </div>
-              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 flagship Qwen3 units (8/26 under strict single-factor gating) and 33/36 flagship OLMo-3 units as genuine semantic triggers.
+              Inside each transformer layer, a <strong>SwiGLU MLP neuron</strong> multiplies a smooth gate branch by an up-projection branch (<code class="font-mono">SiLU(g) &times; u</code>). We isolated gate-open units (<code class="font-mono">Q1</code> and <code class="font-mono">Q2</code>) in the top 0.1% contrast band (<code class="font-mono">p99.9</code>) across 12 development scenarios for both <code class="font-mono">Qwen3-8B</code> (12,288/layer) and <code class="font-mono">OLMo-3-7B</code> (11,008/layer), recording peak-activating tokens and direct vocabulary projections (<code class="font-mono">W_U @ W_down</code>). Exploratory Rung-2 minimal-pair swaps across 288 held-out prompts verified 10/26 top-ranked Qwen3 units (8/26 under strict single-factor gating) and 33/36 top-ranked OLMo-3 units as genuine semantic triggers.
               <div class="mt-2.5 pt-2 border-t hairline">
                 <a href="#glossary" data-click="jumpToGlossary" data-arg="neurons" class="text-[#1E6B52] hover:underline font-medium inline-flex items-center gap-1">Explore Glossary definitions for Neuron Inspection &rarr;</a>
               </div>
@@ -498,6 +498,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261217f"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261217g"></script>
 </body>
 </html>
