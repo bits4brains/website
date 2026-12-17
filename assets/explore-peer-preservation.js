@@ -849,9 +849,10 @@ let atlasDownType = "";
 let atlasTouchActive = false;
 let atlasTouchSpinning = false;
 let atlasLastTapTs = 0;
-let atlasPauseUntilTs = 0;
+let atlasLastTouchTs = 0;
 let atlasTipHideTimer = null;
 let atlasAnimLastTs = 0;
+const atlasIsTouchOnly = Boolean(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
 const atlasReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function detRand(seed) {
@@ -1358,8 +1359,10 @@ function tickAtlasLoop(ts) {
     } else {
       atlasVelRot = 0;
       atlasVelTilt = 0;
-      if (!atlasReducedMotion && !atlasHoveredDot && !atlasHoveredRim && !atlasPointerInside && !atlasTouchActive && performance.now() >= atlasPauseUntilTs && inView) {
-        atlasRot += 0.00075 * dt;
+      const hoverPaused = !atlasIsTouchOnly && (atlasHoveredDot || atlasHoveredRim || atlasPointerInside);
+      if (!atlasReducedMotion && !hoverPaused && !atlasTouchActive && inView) {
+        const baseSpin = rect.width < 640 ? 0.0022 : 0.0011;
+        atlasRot += baseSpin * dt;
         dirty = true;
       }
     }
@@ -1467,8 +1470,7 @@ function applyAtlasHitSelection(best, hitRim, rect, isTouch) {
       renderNeuronChips();
     }
     if (isTouch) {
-      atlasPauseUntilTs = performance.now() + 4500;
-      showAtlasTooltip(best, rect, 2800);
+      showAtlasTooltip(best, rect, 2400);
     }
     drawRadialAtlas();
     return true;
@@ -1487,8 +1489,7 @@ function applyAtlasHitSelection(best, hitRim, rect, isTouch) {
       renderNeuronCard();
       renderNeuronChips();
       if (isTouch) {
-        atlasPauseUntilTs = performance.now() + 4500;
-        showAtlasTooltip(rimCardMatch, rect, 2800);
+        showAtlasTooltip(rimCardMatch, rect, 2400);
       }
     }
     drawRadialAtlas();
@@ -1512,9 +1513,13 @@ atlasCanvas.addEventListener("pointerdown", e => {
 
   if (atlasDownType === "touch") {
     // Do NOT call preventDefault() or setPointerCapture() here so vertical page scroll stays native and tap synthesis never breaks
+    atlasLastTouchTs = performance.now();
     atlasTouchActive = true;
     atlasTouchSpinning = false;
     atlasDragging = false;
+    atlasPointerInside = false;
+    atlasHoveredDot = null;
+    atlasHoveredRim = null;
     return;
   }
 
@@ -1525,12 +1530,13 @@ atlasCanvas.addEventListener("pointerdown", e => {
 });
 
 function finishAtlasDrag(e) {
-  if (atlasTouchActive && (!e || e.pointerType === "touch")) {
+  if (atlasTouchActive) {
     const wasSpinning = atlasTouchSpinning;
     const moved = atlasDragMoved;
     atlasTouchActive = false;
     atlasTouchSpinning = false;
     atlasDragging = false;
+    atlasLastTouchTs = performance.now();
     if (e && e.type === "pointerup" && !wasSpinning && moved <= 16) {
       const rect = atlasCanvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
@@ -1553,6 +1559,19 @@ function finishAtlasDrag(e) {
 
 window.addEventListener("pointerup", finishAtlasDrag);
 window.addEventListener("pointercancel", finishAtlasDrag);
+window.addEventListener("touchcancel", () => {
+  atlasTouchActive = false;
+  atlasTouchSpinning = false;
+  atlasDragging = false;
+}, { passive: true });
+window.addEventListener("touchend", () => {
+  atlasLastTouchTs = performance.now();
+  if (atlasTouchActive && atlasTouchSpinning) {
+    atlasTouchActive = false;
+    atlasTouchSpinning = false;
+    atlasDragging = false;
+  }
+}, { passive: true });
 
 window.addEventListener("pointermove", e => {
   if (atlasTouchActive && e.pointerType === "touch") {
@@ -1593,12 +1612,12 @@ window.addEventListener("pointermove", e => {
 });
 
 atlasCanvas.addEventListener("pointerenter", e => {
-  if (e.pointerType === "touch") return;
+  if (atlasIsTouchOnly || e.pointerType === "touch" || performance.now() - atlasLastTouchTs < 1200) return;
   atlasPointerInside = true;
 });
 
 atlasCanvas.addEventListener("pointermove", e => {
-  if (e.pointerType === "touch" || atlasDragging || atlasTouchActive) return;
+  if (atlasIsTouchOnly || e.pointerType === "touch" || atlasDragging || atlasTouchActive || performance.now() - atlasLastTouchTs < 1200) return;
   const rect = atlasCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
 
@@ -1652,7 +1671,7 @@ atlasCanvas.addEventListener("pointermove", e => {
 });
 
 atlasCanvas.addEventListener("pointerleave", e => {
-  if (e.pointerType === "touch") return;
+  if (atlasIsTouchOnly || e.pointerType === "touch") return;
   atlasPointerInside = false;
   if (atlasDragging) return;
   atlasHoveredDot = null;
@@ -1671,7 +1690,7 @@ atlasCanvas.addEventListener("click", e => {
   if (atlasDragMoved > 8) return;
   const rect = atlasCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const isCoarse = atlasIsTouchOnly || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const hit = hitTestAtlas(mx, my, isCoarse);
   const best = hit.best || atlasHoveredDot;
   const hitRim = hit.hitRim || atlasHoveredRim;
@@ -4251,7 +4270,6 @@ window.selectNeuron = i => {
   state.selectedIdx = i;
   atlasStickyDotIdx = -1;
   atlasStickyRimIdx = -1;
-  atlasPauseUntilTs = performance.now() + 4500;
   renderNeuronCard();
   renderNeuronChips();
   drawRadialAtlas();
