@@ -179,6 +179,187 @@
     if (tone === "ok") st.classList.add("is-ok");
   }
 
+  /* =================================================================== */
+  /* CLOUDFLARE TURNSTILE CAPTCHA GATE                                   */
+  /* =================================================================== */
+  const CLOUDFLARE_TURNSTILE_SITE_KEY = "0x4AAAAAAGoEcCoue2RDWhKv";
+  const TURNSTILE_VERIFY_ENDPOINT = "/api/v1/verify-turnstile";
+  const LOCKED_TITLE = "Bits for Brains";
+  const UNLOCKED_TITLE = "The Microscope Curriculum — Mechanistic Interpretability | Bits for Brains";
+
+  const isLocalPreviewHost = (function () {
+    const proto = window.location.protocol;
+    const host = window.location.hostname || "";
+    return (
+      proto === "file:" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.indexOf("192.168.") === 0 ||
+      host.indexOf("10.") === 0
+    );
+  })();
+
+  let cfState = "idle"; // idle | checking | verified
+  let cfWidgetId = null;
+  let turnstileScriptLoading = false;
+
+  function setLocalCheckboxIcon(mode) {
+    const icon = $("auth-cf-checkbox-icon");
+    if (!icon) return;
+    while (icon.firstChild) icon.removeChild(icon.firstChild);
+    if (mode === "spinner") {
+      const sp = document.createElement("span");
+      sp.className = "cf-spinner";
+      icon.appendChild(sp);
+    } else if (mode === "check") {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", "14");
+      svg.setAttribute("height", "14");
+      svg.setAttribute("viewBox", "0 0 14 14");
+      svg.setAttribute("fill", "none");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M2.5 7.4L5.6 10.5L11.5 3.6");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "2");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      icon.appendChild(svg);
+    }
+  }
+
+  function ensureTurnstileScriptLoaded() {
+    if (isLocalPreviewHost || turnstileScriptLoading || typeof window.turnstile !== "undefined") return;
+    turnstileScriptLoading = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = function () { mountAuthCaptcha(); };
+    script.onerror = function () {
+      turnstileScriptLoading = false;
+      setAuthStatus("Verification failed to load. Refresh to try again.", "error");
+    };
+    document.head.appendChild(script);
+  }
+
+  function mountAuthCaptcha() {
+    const widgetEl = $("auth-turnstile-widget");
+    const localBox = $("auth-captcha-local");
+    const tokenInput = $("auth-turnstile-token");
+    if (!widgetEl || !localBox) return;
+
+    if (isLocalPreviewHost) {
+      widgetEl.hidden = true;
+      localBox.hidden = false;
+      return;
+    }
+
+    localBox.hidden = true;
+    widgetEl.hidden = false;
+    if (typeof window.turnstile === "undefined") {
+      ensureTurnstileScriptLoaded();
+      setTimeout(mountAuthCaptcha, 180);
+      return;
+    }
+    if (cfWidgetId !== null) return;
+
+    cfWidgetId = window.turnstile.render(widgetEl, {
+      sitekey: CLOUDFLARE_TURNSTILE_SITE_KEY,
+      theme: "light",
+      size: "flexible",
+      callback: function (token) {
+        cfState = "verified";
+        if (tokenInput) tokenInput.value = token || "";
+        const st = $("auth-status");
+        if (st && st.classList.contains("is-error")) setAuthStatus("", null);
+      },
+      "expired-callback": function () {
+        cfState = "idle";
+        if (tokenInput) tokenInput.value = "";
+      },
+      "error-callback": function () {
+        cfState = "idle";
+        if (tokenInput) tokenInput.value = "";
+        setAuthStatus("Verification failed. Please try again.", "error");
+      }
+    });
+  }
+
+  function resetAuthCaptcha() {
+    cfState = "idle";
+    const tokenInput = $("auth-turnstile-token");
+    if (tokenInput) tokenInput.value = "";
+
+    if (!isLocalPreviewHost && cfWidgetId !== null && typeof window.turnstile !== "undefined") {
+      try { window.turnstile.reset(cfWidgetId); } catch (_) {}
+      return;
+    }
+
+    const localBox = $("auth-captcha-local");
+    const btn = $("auth-cf-checkbox-btn");
+    const txt = $("auth-cf-verify-text");
+    if (localBox) localBox.classList.remove("is-verified", "is-error");
+    if (btn) btn.setAttribute("aria-checked", "false");
+    if (txt) txt.textContent = "Verify you are human";
+    setLocalCheckboxIcon("empty");
+  }
+
+  function triggerLocalCaptcha() {
+    if (!isLocalPreviewHost || cfState !== "idle") return;
+    const localBox = $("auth-captcha-local");
+    const btn = $("auth-cf-checkbox-btn");
+    const txt = $("auth-cf-verify-text");
+    const tokenInput = $("auth-turnstile-token");
+    cfState = "checking";
+    if (localBox) localBox.classList.remove("is-error");
+    if (txt) txt.textContent = "Verifying...";
+    setLocalCheckboxIcon("spinner");
+
+    setTimeout(() => {
+      if (cfState !== "checking") return;
+      cfState = "verified";
+      if (localBox) localBox.classList.add("is-verified");
+      if (btn) btn.setAttribute("aria-checked", "true");
+      if (txt) txt.textContent = "Success";
+      setLocalCheckboxIcon("check");
+      if (tokenInput) tokenInput.value = "local-turnstile-verified-" + Date.now();
+      const st = $("auth-status");
+      if (st && st.classList.contains("is-error")) setAuthStatus("", null);
+    }, 260);
+  }
+
+  async function verifyTurnstileServerSide(token, honeypot) {
+    const res = await fetch(TURNSTILE_VERIFY_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({
+        "cf-turnstile-response": token,
+        website: honeypot || ""
+      })
+    });
+    let payload = null;
+    try {
+      payload = await res.json();
+    } catch (_) {
+      payload = null;
+    }
+    if (!res.ok || !payload || !payload.ok) {
+      const msg = (payload && payload.error) || "Verification failed. Please try again.";
+      throw new Error(msg);
+    }
+  }
+
+  function shakeAuthCard(authCard) {
+    if (!authCard) return;
+    authCard.classList.remove("is-shaking");
+    void authCard.offsetWidth;
+    authCard.classList.add("is-shaking");
+  }
+
   function initAuthGate() {
     const form = $("auth-form");
     const pwInput = $("auth-password");
@@ -186,6 +367,10 @@
     const rememberCb = $("auth-remember-check");
     const submitBtn = $("auth-submit");
     const authCard = document.querySelector(".auth-card");
+    const localBox = $("auth-captcha-local");
+    const localBtn = $("auth-cf-checkbox-btn");
+    const tokenInput = $("auth-turnstile-token");
+    const websiteInput = $("auth-website");
 
     visBtn.addEventListener("click", () => {
       const showing = pwInput.type === "text";
@@ -194,15 +379,58 @@
       visBtn.setAttribute("aria-pressed", showing ? "false" : "true");
     });
 
+    if (localBtn) {
+      localBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerLocalCaptcha();
+      });
+    }
+    if (localBox) {
+      localBox.addEventListener("click", () => {
+        triggerLocalCaptcha();
+      });
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const pw = pwInput.value;
       if (!pw) {
-        setAuthStatus("Please enter the access passphrase.", "error");
+        setAuthStatus("Enter passphrase.", "error");
+        shakeAuthCard(authCard);
         return;
       }
+
+      const honeypot = websiteInput ? websiteInput.value.trim() : "";
+      if (honeypot) {
+        setAuthStatus("Verification failed.", "error");
+        return;
+      }
+
+      const liveToken = (!isLocalPreviewHost && cfWidgetId !== null && typeof window.turnstile !== "undefined" && typeof window.turnstile.getResponse === "function")
+        ? (window.turnstile.getResponse(cfWidgetId) || (tokenInput ? tokenInput.value : ""))
+        : (tokenInput ? tokenInput.value : "");
+
+      if (!liveToken || (isLocalPreviewHost && cfState !== "verified")) {
+        if (isLocalPreviewHost && localBox) localBox.classList.add("is-error");
+        setAuthStatus("Complete verification to continue.", "error");
+        shakeAuthCard(authCard);
+        return;
+      }
+
       submitBtn.disabled = true;
-      setAuthStatus("Deriving key and decrypting curriculum...", null);
+      setAuthStatus("Verifying...", null);
+
+      try {
+        if (!isLocalPreviewHost) {
+          await verifyTurnstileServerSide(liveToken, honeypot);
+        }
+      } catch (verifyErr) {
+        resetAuthCaptcha();
+        setAuthStatus(verifyErr && verifyErr.message ? verifyErr.message : "Verification failed. Please try again.", "error");
+        shakeAuthCard(authCard);
+        submitBtn.disabled = false;
+        return;
+      }
 
       try {
         const env = await fetchEnvelope();
@@ -217,13 +445,13 @@
           localStorage.removeItem(PERSIST_KEY);
         }
         pwInput.value = "";
-        setAuthStatus("Unlocked.", "ok");
+        resetAuthCaptcha();
+        setAuthStatus("Signed in.", "ok");
         bootApp(data);
-      } catch (err) {
-        setAuthStatus("Incorrect passphrase. Decryption failed.", "error");
-        authCard.classList.remove("is-shaking");
-        void authCard.offsetWidth;
-        authCard.classList.add("is-shaking");
+      } catch (_) {
+        resetAuthCaptcha();
+        setAuthStatus("Incorrect passphrase.", "error");
+        shakeAuthCard(authCard);
         pwInput.select();
       } finally {
         submitBtn.disabled = false;
@@ -235,9 +463,12 @@
     sessionStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(PERSIST_KEY);
     curriculum = null;
+    document.title = LOCKED_TITLE;
     $("app-shell").hidden = true;
     $("auth-gate").hidden = false;
-    setAuthStatus("Session locked. Enter passphrase to re-open.", null);
+    mountAuthCaptcha();
+    resetAuthCaptcha();
+    setAuthStatus("Signed out.", null);
     $("auth-password").focus();
   }
 
@@ -245,6 +476,7 @@
   /* APP BOOTSTRAP & INDEXING                                            */
   /* =================================================================== */
   function bootApp(data) {
+    document.title = UNLOCKED_TITLE;
     curriculum = data;
     flatCards = [];
     cardById = {};
@@ -1372,6 +1604,7 @@
     wireControls();
     const unlocked = await tryAutoUnlock();
     if (!unlocked) {
+      mountAuthCaptcha();
       const pw = $("auth-password");
       if (pw) pw.focus();
     }

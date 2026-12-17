@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Microscope Curriculum — Mechanistic Interpretability | Bits for Brains</title>
-  <meta name="description" content="Private self-paced interactive learning curriculum in mechanistic interpretability from beginner math foundations to active causal research, framed through the native-basis microscope lens." />
+  <title>Bits for Brains</title>
   <meta name="author" content="Bits for Brains" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow, noarchive" />
@@ -22,18 +21,18 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet" />
 
   <!-- Self-Contained Bits for Brains Learning Stylesheet -->
-  <link rel="stylesheet" href="/assets/learn.css?v=20261217h" />
+  <link rel="stylesheet" href="/assets/learn.css?v=20261217i" />
 </head>
 <body class="learn-body">
-  <a href="#stage-main" class="skip-link">Skip to active learning card</a>
+  <a href="#stage-main" class="skip-link">Skip to content</a>
 
   <!-- ===================================================================== -->
-  <!-- 1. CRYPTOGRAPHIC ACCESS GATE (AES-256-GCM + PBKDF2-SHA256)            -->
+  <!-- 1. ACCESS GATE                                                        -->
   <!-- ===================================================================== -->
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="auth-card">
-      <div class="auth-brand-row">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" shape-rendering="geometricPrecision" aria-hidden="true" class="auth-logo">
+      <div class="auth-brand-row auth-brand-only">
+        <svg width="40" height="40" viewBox="0 0 36 36" fill="none" shape-rendering="geometricPrecision" aria-hidden="true" class="auth-logo">
           <path d="M 11.4 2.2 H 27.5 A 6.3 6.3 0 0 1 33.8 8.5 V 27.5 A 6.3 6.3 0 0 1 27.5 33.8 H 8.5 A 6.3 6.3 0 0 1 2.2 27.5 V 8.5 A 6.3 6.3 0 0 1 6.7 2.5" stroke="#1A1A18" stroke-width="1.45" stroke-linecap="round" />
           <circle cx="9.1" cy="2.2" r="1.25" fill="#4F8A73" />
           <rect x="6.5" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
@@ -52,32 +51,20 @@
           <rect x="21.3" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
           <rect x="26.2" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
         </svg>
-        <div class="auth-brand-text">
-          <span class="brand-wordmark">Bits <em>for</em> Brains</span>
-          <span class="auth-eyebrow">Private Study Module · Encrypted Curriculum</span>
-        </div>
-      </div>
-
-      <h1 id="gate-title" class="auth-title">The Microscope Curriculum</h1>
-      <p class="auth-subtitle">
-        Self-paced visual lessons on how AI models work inside — starting from high-school algebra and building step by step to real research experiments.
-      </p>
-
-      <div class="auth-meta-strip" aria-label="Curriculum overview">
-        <div class="auth-meta-pill"><span>8</span> Tracks</div>
-        <div class="auth-meta-pill"><span>40</span> Interactive Labs</div>
-        <div class="auth-meta-pill"><span>AES-256</span> Encrypted</div>
+        <h1 id="gate-title" class="brand-wordmark auth-brand-heading">Bits <em>for</em> Brains</h1>
       </div>
 
       <form id="auth-form" class="auth-form" autocomplete="off">
-        <label for="auth-password" class="auth-label">Access Passphrase</label>
+        <input id="auth-website" type="text" name="website" class="auth-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label for="auth-password" class="auth-label">Passphrase</label>
         <div class="auth-input-wrap">
           <input
             id="auth-password"
             name="passphrase"
             type="password"
             class="auth-input"
-            placeholder="Enter access passphrase"
+            placeholder="Enter passphrase"
             autocomplete="current-password"
             required
             aria-describedby="auth-status"
@@ -89,19 +76,42 @@
 
         <label class="auth-remember">
           <input type="checkbox" id="auth-remember-check" />
-          <span>Keep unlocked on this browser (clears on Lock)</span>
+          <span>Keep signed in on this browser</span>
         </label>
+
+        <!-- Cloudflare Turnstile Verification Widget -->
+        <div id="auth-turnstile-container" class="auth-turnstile-container">
+          <div id="auth-turnstile-widget" class="auth-turnstile-widget" hidden></div>
+          <div id="auth-captcha-local" class="cf-verify-box" hidden>
+            <div class="cf-verify-left">
+              <button id="auth-cf-checkbox-btn" type="button" class="cf-checkbox-btn" role="checkbox" aria-checked="false" aria-label="Verify you are human">
+                <span id="auth-cf-checkbox-icon" aria-hidden="true"></span>
+              </button>
+              <span id="auth-cf-verify-text" class="cf-verify-text">Verify you are human</span>
+            </div>
+            <div class="cf-brand-col" aria-hidden="true">
+              <div class="cf-brand-row">
+                <svg width="24" height="14" viewBox="0 0 36 20" fill="none">
+                  <path d="M25.6 15.2H8.4C5.4 15.2 3 12.9 3 10C3 7.3 5 5.1 7.6 4.8C8.9 2.5 11.4 1 14.3 1C18 1 21.1 3.6 21.8 7.1C22.4 6.8 23.1 6.7 23.8 6.7C26.5 6.7 28.7 8.8 28.9 11.4C30.9 11.7 32.5 13.3 32.5 15.2H25.6Z" fill="#F38020" />
+                  <path d="M28.9 11.4C28.8 10.6 28.5 9.8 28.1 9.2C29.7 9.4 31 10.4 31.6 11.8C32.2 12.6 32.5 13.9 32.5 15.2H26.4C27.9 14.6 29 13.1 28.9 11.4Z" fill="#FAAE40" />
+                </svg>
+                <span class="cf-brand-name">CLOUDFLARE</span>
+              </div>
+              <span class="cf-brand-links">Privacy &middot; Terms</span>
+            </div>
+          </div>
+          <input id="auth-turnstile-token" type="hidden" name="cf-turnstile-response" value="" />
+        </div>
 
         <div id="auth-status" class="auth-status" role="status" aria-live="polite"></div>
 
         <button type="submit" id="auth-submit" class="btn-primary auth-submit-btn">
-          Unlock Curriculum
+          Sign In
         </button>
       </form>
 
-      <div class="auth-footer">
-        <a href="/" class="auth-back-link">&#8592; Return to bitsforbrains.org</a>
-        <span class="auth-crypto-note">PBKDF2-SHA256 · Web Crypto API</span>
+      <div class="auth-footer auth-footer-minimal">
+        <a href="/" class="auth-back-link">&#8592; bitsforbrains.org</a>
       </div>
     </div>
   </div>
@@ -523,8 +533,8 @@
   </div>
 
   <!-- External Strict-CSP JavaScript Bundles (Zero Inline JS) -->
-  <script src="/assets/learn-labs.js?v=20261217h"></script>
-  <script src="/assets/learn-capstone.js?v=20261217h"></script>
-  <script src="/assets/learn-app.js?v=20261217h"></script>
+  <script src="/assets/learn-labs.js?v=20261217i"></script>
+  <script src="/assets/learn-capstone.js?v=20261217i"></script>
+  <script src="/assets/learn-app.js?v=20261217i"></script>
 </body>
 </html>
