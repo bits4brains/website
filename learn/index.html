@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Microscope Curriculum — Mechanistic Interpretability | Bits for Brains</title>
+  <meta name="description" content="Private self-paced interactive learning curriculum in mechanistic interpretability from beginner math foundations to active causal research, framed through the native-basis microscope lens." />
+  <meta name="author" content="Bits for Brains" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#FAF9F5" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Bits for Brains Typography: Source Serif 4, Inter, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet" />
+
+  <!-- Self-Contained Bits for Brains Learning Stylesheet -->
+  <link rel="stylesheet" href="/assets/learn.css?v=20261217b" />
+</head>
+<body class="learn-body">
+  <a href="#stage-main" class="skip-link">Skip to active learning card</a>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CRYPTOGRAPHIC ACCESS GATE (AES-256-GCM + PBKDF2-SHA256)            -->
+  <!-- ===================================================================== -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="auth-card">
+      <div class="auth-brand-row">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" shape-rendering="geometricPrecision" aria-hidden="true" class="auth-logo">
+          <path d="M 11.4 2.2 H 27.5 A 6.3 6.3 0 0 1 33.8 8.5 V 27.5 A 6.3 6.3 0 0 1 27.5 33.8 H 8.5 A 6.3 6.3 0 0 1 2.2 27.5 V 8.5 A 6.3 6.3 0 0 1 6.7 2.5" stroke="#1A1A18" stroke-width="1.45" stroke-linecap="round" />
+          <circle cx="9.1" cy="2.2" r="1.25" fill="#4F8A73" />
+          <rect x="6.5" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <rect x="11.4" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <rect x="16.35" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <path d="M 21.8 8.6 L 23.1 7.6 V 12.7 M 21.7 12.7 H 24.4" stroke="#1A1A18" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 26.7 8.6 L 28.0 7.6 V 12.7 M 26.6 12.7 H 29.3" stroke="#1A1A18" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="6.5" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <rect x="11.4" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <rect x="16.35" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#4F8A73" stroke-width="1.4" />
+          <rect x="21.3" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <path d="M 26.7 16.5 L 28.0 15.5 V 20.6 M 26.6 20.6 H 29.3" stroke="#1A1A18" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 7.0 24.4 L 8.3 23.4 V 28.5 M 6.9 28.5 H 9.6" stroke="#1A1A18" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="11.4" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <path d="M 16.85 24.4 L 18.15 23.4 V 28.5 M 16.75 28.5 H 19.45" stroke="#1A1A18" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="21.3" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+          <rect x="26.2" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.25" />
+        </svg>
+        <div class="auth-brand-text">
+          <span class="brand-wordmark">Bits <em>for</em> Brains</span>
+          <span class="auth-eyebrow">Private Study Module · Encrypted Curriculum</span>
+        </div>
+      </div>
+
+      <h1 id="gate-title" class="auth-title">The Microscope Curriculum</h1>
+      <p class="auth-subtitle">
+        Self-paced Mechanistic Interpretability — visual-first modules from foundational linear algebra to native-basis causal audits.
+      </p>
+
+      <div class="auth-meta-strip" aria-label="Curriculum overview">
+        <div class="auth-meta-pill"><span>8</span> Tracks</div>
+        <div class="auth-meta-pill"><span>40</span> Interactive Labs</div>
+        <div class="auth-meta-pill"><span>AES-256</span> Encrypted</div>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <label for="auth-password" class="auth-label">Access Passphrase</label>
+        <div class="auth-input-wrap">
+          <input
+            id="auth-password"
+            name="passphrase"
+            type="password"
+            class="auth-input"
+            placeholder="Enter access passphrase"
+            autocomplete="current-password"
+            required
+            aria-describedby="auth-status"
+          />
+          <button type="button" id="auth-toggle-vis" class="auth-vis-btn" aria-label="Show passphrase" aria-pressed="false">
+            Show
+          </button>
+        </div>
+
+        <label class="auth-remember">
+          <input type="checkbox" id="auth-remember-check" />
+          <span>Keep unlocked on this browser (clears on Lock)</span>
+        </label>
+
+        <div id="auth-status" class="auth-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" id="auth-submit" class="btn-primary auth-submit-btn">
+          Unlock Curriculum
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/" class="auth-back-link">&#8592; Return to bitsforbrains.org</a>
+        <span class="auth-crypto-note">PBKDF2-SHA256 · Web Crypto API</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN LEARNING PLATFORM SHELL (Revealed after decryption)           -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+
+    <!-- Sticky Editorial Header -->
+    <header class="learn-header">
+      <div class="learn-header-inner">
+        <div class="header-left">
+          <button type="button" id="btn-sidebar-toggle" class="icon-btn" aria-label="Toggle curriculum menu" aria-expanded="false" aria-controls="curriculum-sidebar">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5H17M3 10H17M3 14.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-home-map" class="header-brand-btn" title="Open Curriculum Map">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+              <path d="M 11.4 2.2 H 27.5 A 6.3 6.3 0 0 1 33.8 8.5 V 27.5 A 6.3 6.3 0 0 1 27.5 33.8 H 8.5 A 6.3 6.3 0 0 1 2.2 27.5 V 8.5 A 6.3 6.3 0 0 1 6.7 2.5" stroke="#1A1A18" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="9.1" cy="2.2" r="1.4" fill="#4F8A73" />
+              <rect x="6.5" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.35" />
+              <rect x="11.4" y="7.5" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.35" />
+              <rect x="16.35" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#4F8A73" stroke-width="1.5" />
+              <rect x="21.3" y="15.4" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.35" />
+              <rect x="11.4" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.35" />
+              <rect x="21.3" y="23.3" width="3.3" height="5.2" rx="1.45" stroke="#1A1A18" stroke-width="1.35" />
+            </svg>
+            <span class="header-brand-copy">
+              <span class="header-brand-name">Bits <em>for</em> Brains</span>
+              <span class="header-brand-sub">Microscope Curriculum</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Center Progress & View Switcher -->
+        <div class="header-center">
+          <div class="view-tabs" role="tablist" aria-label="Learning views">
+            <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view="study" id="tab-study">Study</button>
+            <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="map" id="tab-map">Map</button>
+            <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="review" id="tab-review">
+              Review <span id="review-badge" class="tab-badge" hidden>0</span>
+            </button>
+            <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="glossary" id="tab-glossary">Glossary</button>
+          </div>
+        </div>
+
+        <!-- Right ADHD Utility Controls -->
+        <div class="header-right">
+          <!-- Gentle Focus Sprint Timer -->
+          <div class="timer-pill" id="timer-pill" title="ADHD Focus Sprint Timer">
+            <button type="button" id="btn-timer-toggle" class="timer-btn" aria-label="Start or pause focus timer">
+              <span class="timer-dot" aria-hidden="true"></span>
+              <span id="timer-display" class="timer-display">15:00</span>
+            </button>
+            <button type="button" id="btn-timer-cycle" class="timer-cycle-btn" title="Cycle sprint length (10 / 15 / 25 min)" aria-label="Cycle focus timer duration">
+              &#8635;
+            </button>
+          </div>
+
+          <!-- Progress Counter Pill -->
+          <button type="button" id="btn-progress-summary" class="progress-pill" title="View mastery progress">
+            <span class="progress-ring-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="8" fill="none" stroke="#E5E1D6" stroke-width="2.2" />
+                <circle id="header-progress-arc" cx="10" cy="10" r="8" fill="none" stroke="#4F8A73" stroke-width="2.2" stroke-dasharray="50.26" stroke-dashoffset="50.26" stroke-linecap="round" transform="rotate(-90 10 10)" />
+              </svg>
+            </span>
+            <span id="header-progress-text" class="progress-pill-text">0/40</span>
+          </button>
+
+          <!-- Focus Mode Toggle -->
+          <button type="button" id="btn-focus-mode" class="tool-pill-btn" aria-pressed="false" title="Toggle distraction-free Focus Mode (F)">
+            <span class="tool-pill-label">Focus</span>
+          </button>
+
+          <!-- Math Layer Toggle -->
+          <button type="button" id="btn-math-mode" class="tool-pill-btn" aria-pressed="false" title="Toggle auto-expanding Math blocks">
+            <span class="tool-pill-label">Math</span>
+          </button>
+
+          <!-- Lock Session -->
+          <button type="button" id="btn-lock-app" class="icon-btn lock-btn" title="Lock curriculum" aria-label="Lock curriculum">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="4.5" y="9" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M7 9V6.5C7 4.84315 8.34315 3.5 10 3.5C11.6569 3.5 13 4.84315 13 6.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin continuous mastery progress line -->
+      <div class="header-progress-track" aria-hidden="true">
+        <div id="header-progress-bar" class="header-progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop for Sidebar Drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main Workspace Grid -->
+    <div class="workspace-grid">
+      <!-- Left Collapsible Curriculum Rail -->
+      <aside id="curriculum-sidebar" class="curriculum-sidebar" aria-label="Course curriculum navigation">
+        <div class="sidebar-mobile-head">
+          <span class="sidebar-mobile-title">Curriculum Navigation</span>
+          <button type="button" id="btn-close-sidebar" class="icon-btn" aria-label="Close curriculum menu">&#10005;</button>
+        </div>
+        <div class="sidebar-top">
+          <div class="sidebar-search-wrap">
+            <input
+              type="search"
+              id="sidebar-search"
+              class="sidebar-search"
+              placeholder="Filter topics, labs, math..."
+              aria-label="Filter learning cards"
+            />
+          </div>
+          <div class="sidebar-stats-row">
+            <div class="stat-chip">
+              <span class="stat-label">Mastered</span>
+              <span id="sidebar-mastered" class="stat-val">0 / 40</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">XP</span>
+              <span id="sidebar-xp" class="stat-val">0</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Streak</span>
+              <span id="sidebar-streak" class="stat-val">1d</span>
+            </div>
+          </div>
+        </div>
+
+        <nav id="sidebar-track-list" class="sidebar-track-list" aria-label="Curriculum tracks"></nav>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="btn-open-placement" class="sidebar-util-btn">Placement Check</button>
+          <button type="button" id="btn-export-progress" class="sidebar-util-btn">Backup</button>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Stage -->
+      <main id="stage-main" class="stage-main" tabindex="-1">
+
+        <!-- VIEW A: ACTIVE LEARNING CARD STAGE -->
+        <section id="view-study" class="stage-view">
+          <!-- Track Breadcrumb & Card Stepper -->
+          <div class="card-top-bar">
+            <div class="breadcrumb-group">
+              <span id="card-track-eyebrow" class="eyebrow">Track 1</span>
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <span id="card-level-badge" class="level-badge">Foundations</span>
+            </div>
+            <div class="card-top-actions">
+              <span id="card-time-pill" class="meta-mono-pill">4 min</span>
+              <button type="button" id="btn-bookmark-card" class="mini-action-btn" aria-pressed="false" title="Bookmark for Review">
+                Save
+              </button>
+            </div>
+          </div>
+
+          <!-- Track Dot Stepper -->
+          <div id="track-stepper" class="track-stepper" role="navigation" aria-label="Cards in current track"></div>
+
+          <!-- Active Learning Card Article -->
+          <article id="active-card" class="learning-card">
+            <header class="card-header">
+              <div class="card-id-row">
+                <span id="card-number" class="card-num-tag">1.1</span>
+                <span id="card-status-tag" class="card-status-tag">In Progress</span>
+              </div>
+              <h1 id="card-title" class="card-title">Loading curriculum...</h1>
+              <p id="card-hook" class="card-hook"></p>
+            </header>
+
+            <!-- MANDATORY INTERACTIVE VISUAL LAB (Every single card!) -->
+            <section class="visual-lab-box" aria-labelledby="lab-heading">
+              <div class="lab-header">
+                <div>
+                  <span class="lab-eyebrow">Interactive Visual Reference</span>
+                  <h2 id="lab-heading" class="lab-title">Visual Laboratory</h2>
+                </div>
+                <div class="lab-header-right">
+                  <button type="button" id="btn-lab-reset" class="lab-reset-btn">Reset</button>
+                </div>
+              </div>
+              <p id="lab-prompt" class="lab-prompt"></p>
+              <div id="lab-mount" class="lab-mount"></div>
+              <div id="lab-caption" class="lab-caption"></div>
+            </section>
+
+            <!-- SCANNABLE CORE INTUITION BLOCKS (ADHD-Optimized) -->
+            <section class="card-section" aria-labelledby="intuition-heading">
+              <h2 id="intuition-heading" class="section-h2">Core Mental Model</h2>
+              <div id="card-intuition-list" class="intuition-grid"></div>
+            </section>
+
+            <!-- THROUGH NICK CAMMARATA'S LENS -->
+            <aside class="cammarata-lens-box" aria-labelledby="lens-heading">
+              <div class="lens-header">
+                <span class="lens-eyebrow">Through Nick Cammarata&#8217;s Lens</span>
+                <h2 id="lens-heading" class="lens-title">Microscope Field Note</h2>
+              </div>
+              <p id="card-lens-body" class="lens-body"></p>
+            </aside>
+
+            <!-- LAYERED PROGRESSIVE MATH DISCLOSURE -->
+            <section class="math-drawer" id="math-drawer">
+              <button type="button" id="btn-math-toggle" class="math-toggle-btn" aria-expanded="false" aria-controls="math-content">
+                <span class="math-toggle-left">
+                  <span class="math-badge">Math Made Visual</span>
+                  <span id="math-title-preview" class="math-preview-text">View formal notation and variable guide</span>
+                </span>
+                <span class="math-chevron" aria-hidden="true">+</span>
+              </button>
+              <div id="math-content" class="math-content" hidden>
+                <div id="card-formula" class="formula-block"></div>
+                <div id="card-math-legend" class="math-legend"></div>
+                <p id="card-math-walkthrough" class="math-walkthrough"></p>
+              </div>
+            </section>
+
+            <!-- ACTIVE RECALL CHECK (Interactive Quiz) -->
+            <section class="quiz-box" aria-labelledby="quiz-heading">
+              <div class="quiz-header">
+                <div>
+                  <span class="quiz-eyebrow">Active Recall Check</span>
+                  <h2 id="quiz-heading" class="quiz-title">Lock In the Intuition</h2>
+                </div>
+                <span id="quiz-xp-tag" class="meta-mono-pill">+25 XP</span>
+              </div>
+              <p id="quiz-question" class="quiz-question"></p>
+              <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+              <div id="quiz-feedback" class="quiz-feedback" hidden role="status" aria-live="polite"></div>
+            </section>
+
+            <!-- PERSONAL FIELD NOTES (Auto-Saved) -->
+            <section class="notes-drawer">
+              <button type="button" id="btn-notes-toggle" class="notes-toggle-btn" aria-expanded="false" aria-controls="notes-body">
+                <span>Your Field Notes for this card</span>
+                <span id="notes-saved-indicator" class="notes-saved"></span>
+              </button>
+              <div id="notes-body" class="notes-body" hidden>
+                <textarea id="card-notes-input" class="notes-textarea" rows="3" placeholder="Jot down an intuition, question or mini-experiment idea..."></textarea>
+              </div>
+            </section>
+
+            <!-- PRIMARY RESEARCH SOURCES -->
+            <footer class="sources-footer">
+              <span class="sources-label">Primary Anchors</span>
+              <div id="card-sources" class="sources-list"></div>
+            </footer>
+          </article>
+
+          <!-- Card Bottom Navigation Bar -->
+          <nav class="card-nav-footer" aria-label="Lesson navigation">
+            <button type="button" id="btn-prev-card" class="btn-secondary nav-step-btn">
+              &#8592; Previous
+            </button>
+            <button type="button" id="btn-mark-complete" class="btn-outline nav-complete-btn">
+              Mark Complete
+            </button>
+            <button type="button" id="btn-next-card" class="btn-primary nav-step-btn">
+              Next Card &#8594;
+            </button>
+          </nav>
+        </section>
+
+        <!-- VIEW B: CURRICULUM MAP & SKILL TREE -->
+        <section id="view-map" class="stage-view" hidden>
+          <div class="map-hero">
+            <div>
+              <span class="eyebrow">Full Self-Paced Syllabus</span>
+              <h1 class="map-title">From First Principles to Active Research</h1>
+              <p class="map-subtitle">
+                8 structured tracks and 40 visual-first cards synthesizing the transformer circuits canon, ARENA, BlueDot Impact, Bits for Brains MAP and Nick Cammarata&#8217;s 2026 native-basis framework.
+              </p>
+            </div>
+            <div class="map-hero-actions">
+              <button type="button" id="btn-resume-learning" class="btn-primary">Resume Active Card</button>
+              <button type="button" id="btn-map-placement" class="btn-secondary">Take 2-Min Placement Check</button>
+            </div>
+          </div>
+
+          <div class="map-kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Overall Mastery</span>
+              <span id="map-kpi-pct" class="kpi-value">0%</span>
+              <span id="map-kpi-cards" class="kpi-sub">0 of 40 cards</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Current Level</span>
+              <span id="map-kpi-rank" class="kpi-value">Apprentice</span>
+              <span id="map-kpi-xp" class="kpi-sub">0 XP earned</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quiz Accuracy</span>
+              <span id="map-kpi-acc" class="kpi-value">—</span>
+              <span id="map-kpi-quizzes" class="kpi-sub">0 checks answered</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Review Queue</span>
+              <span id="map-kpi-review" class="kpi-value">0</span>
+              <span class="kpi-sub">Saved or missed cards</span>
+            </div>
+          </div>
+
+          <div id="map-tracks-grid" class="map-tracks-grid"></div>
+        </section>
+
+        <!-- VIEW C: SPACED-REPETITION REVIEW QUEUE -->
+        <section id="view-review" class="stage-view" hidden>
+          <div class="view-head">
+            <span class="eyebrow">Spaced Retrieval & Bookmarks</span>
+            <h1 class="map-title">Review Deck</h1>
+            <p class="map-subtitle">
+              Cards you bookmarked or answered incorrectly appear here for fast visual recall.
+            </p>
+          </div>
+          <div id="review-deck-mount" class="review-deck-mount"></div>
+        </section>
+
+        <!-- VIEW D: VISUAL GLOSSARY -->
+        <section id="view-glossary" class="stage-view" hidden>
+          <div class="view-head">
+            <span class="eyebrow">Field Reference</span>
+            <h1 class="map-title">Mechanistic Interpretability Glossary</h1>
+            <p class="map-subtitle">
+              Every core term mapped directly to the interactive card where you build intuition for it.
+            </p>
+          </div>
+          <div class="glossary-controls">
+            <input type="search" id="glossary-search" class="glossary-search" placeholder="Search terms (e.g., SwiGLU, KL divergence, Superposition, QK circuit)..." aria-label="Search glossary terms" />
+          </div>
+          <div id="glossary-grid" class="glossary-grid"></div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Placement Check Modal -->
+    <div id="placement-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="placement-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Adaptive Entry</span>
+            <h2 id="placement-title" class="modal-title">Where Should You Start?</h2>
+          </div>
+          <button type="button" id="btn-close-placement" class="icon-btn" aria-label="Close placement modal">&#10005;</button>
+        </div>
+        <p class="modal-lead">Answer 4 quick self-assessment prompts to jump straight to the right track — you can always revisit earlier cards anytime.</p>
+        <div id="placement-questions" class="placement-questions"></div>
+        <div id="placement-result" class="placement-result" hidden></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-run-placement" class="btn-primary">Get Recommended Track</button>
+          <button type="button" id="btn-placement-go" class="btn-primary" hidden>Jump to Recommended Track &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backup / Export Progress Modal -->
+    <div id="backup-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="backup-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Local State Portability</span>
+            <h2 id="backup-title" class="modal-title">Backup or Restore Progress</h2>
+          </div>
+          <button type="button" id="btn-close-backup" class="icon-btn" aria-label="Close backup modal">&#10005;</button>
+        </div>
+        <p class="modal-lead">Your progress, XP, bookmarks and field notes stay private in your browser. Copy this JSON snapshot to transfer between desktop and mobile.</p>
+        <textarea id="backup-textarea" class="backup-textarea" rows="6" aria-label="Progress JSON snapshot"></textarea>
+        <div id="backup-status" class="backup-status" role="status" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-copy-backup" class="btn-secondary">Copy Snapshot</button>
+          <button type="button" id="btn-import-backup" class="btn-primary">Restore From Text</button>
+          <button type="button" id="btn-reset-progress" class="btn-danger">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="learn-toast" class="learn-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- External Strict-CSP JavaScript Bundles (Zero Inline JS) -->
+  <script src="/assets/learn-labs.js?v=20261217b"></script>
+  <script src="/assets/learn-app.js?v=20261217b"></script>
+</body>
+</html>

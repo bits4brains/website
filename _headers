@@ -46,6 +46,12 @@
 /api/*
   X-Robots-Tag: noindex, nofollow
 
+/learn
+  X-Robots-Tag: noindex, nofollow
+
+/learn/*
+  X-Robots-Tag: noindex, nofollow
+
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
