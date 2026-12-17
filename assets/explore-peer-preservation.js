@@ -844,6 +844,13 @@ let atlasVelTilt = 0.0;
 let atlasDragging = false;
 let atlasPointerInside = false;
 let atlasDragStartX = 0, atlasDragStartY = 0, atlasDragMoved = 0;
+let atlasDownOriginX = 0, atlasDownOriginY = 0;
+let atlasDownType = "";
+let atlasTouchActive = false;
+let atlasTouchSpinning = false;
+let atlasLastTapTs = 0;
+let atlasPauseUntilTs = 0;
+let atlasTipHideTimer = null;
 let atlasAnimLastTs = 0;
 const atlasReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1351,7 +1358,7 @@ function tickAtlasLoop(ts) {
     } else {
       atlasVelRot = 0;
       atlasVelTilt = 0;
-      if (!atlasReducedMotion && !atlasHoveredDot && !atlasHoveredRim && !atlasPointerInside && inView) {
+      if (!atlasReducedMotion && !atlasHoveredDot && !atlasHoveredRim && !atlasPointerInside && !atlasTouchActive && performance.now() >= atlasPauseUntilTs && inView) {
         atlasRot += 0.00075 * dt;
         dirty = true;
       }
@@ -1363,19 +1370,179 @@ function tickAtlasLoop(ts) {
 }
 requestAnimationFrame(tickAtlasLoop);
 
+function showAtlasTooltip(best, rect, autoHideMs) {
+  if (atlasTipHideTimer) { clearTimeout(atlasTipHideTimer); atlasTipHideTimer = null; }
+  if (!best) {
+    atlasTip.classList.add("hidden");
+    return;
+  }
+  atlasTip.classList.remove("hidden");
+  if (best.isHollow) {
+    atlasTip.innerHTML = `
+      <div class="flex items-center justify-between gap-2 font-mono font-semibold text-[#16181A]">
+        <span>L${best.layer} #${best.nid} · Q${best.qn}</span>
+        <span class="text-[#666D76]">Unscanned</span>
+      </div>
+      <div class="text-[#5D636A] mt-0.5">Lower-magnitude p99.9 tail · diff ${best.actVal >= 0 ? "+" : ""}${best.actVal.toFixed(2)}</div>
+      <div class="mt-1 pt-1 border-t hairline text-[11px] text-[#666D76]">Outside top-20 token-verified scan</div>
+    `;
+  } else {
+    atlasTip.innerHTML = `
+      <div class="flex items-center justify-between gap-2 font-mono font-semibold text-[#16181A]">
+        <span>L${best.layer} #${best.nid} · Q${best.qn}</span>
+        <span style="color:${best.w.col}">${(best.pct * 100).toFixed(1)}% max</span>
+      </div>
+      <div class="text-[#5D636A] mt-0.5">${best.w.name} · act ${best.actVal >= 0 ? "+" : ""}${best.actVal.toFixed(2)}</div>
+      <div class="mt-1 pt-1 border-t hairline text-[#16181A]">
+        Token: <code class="font-mono font-semibold">${escapeHtml(JSON.stringify(best.tok))}</code> · <span class="font-mono text-[#666D76]">${best.sc}</span>
+      </div>
+    `;
+  }
+  const tipW = (atlasTip.offsetWidth || 240) + 8;
+  const tipH = (atlasTip.offsetHeight || 88) + 8;
+  const preferLeft = best.px + 14 + tipW > rect.width ? best.px - tipW - 8 : best.px + 14;
+  const left = Math.min(Math.max(8, rect.width - tipW), Math.max(8, preferLeft));
+  const preferTop = best.py - tipH - 10 >= 8 ? best.py - tipH - 10 : best.py + 14;
+  const top = Math.min(Math.max(8, rect.height - tipH), Math.max(8, preferTop));
+  atlasTip.style.left = left + "px";
+  atlasTip.style.top = top + "px";
+  if (autoHideMs) {
+    atlasTipHideTimer = setTimeout(() => { atlasTip.classList.add("hidden"); }, autoHideMs);
+  }
+}
+
+function hitTestAtlas(mx, my, isTouch) {
+  const activeLens = state.lockedDistrict;
+  // 1. Check outer-rim prompt tokens
+  let hitRim = null;
+  const rimPadX = isTouch ? 14 : 8;
+  const rimPadY = isTouch ? 20 : 13;
+  for (let i = 0; i < atlasRimProjected.length; i++) {
+    const rt = atlasRimProjected[i];
+    if (mx >= rt.boxLeft - rimPadX && mx <= rt.boxRight + rimPadX && Math.abs(my - rt.ly) <= rimPadY) {
+      hitRim = rt;
+      break;
+    }
+  }
+
+  // 2. Check watercolor somas (on touch, use generous fingertip radius & prioritize non-hollow card-backed somas)
+  let best = null;
+  let bestD = isTouch ? 42 : 18;
+  for (let idx = atlasProjected.length - 1; idx >= 0; idx--) {
+    const p = atlasProjected[idx];
+    if (isTouch && (p.isHollow || p.cardIdx < 0)) continue;
+    if (isTouch && activeLens !== -1 && p.di !== activeLens) continue;
+    const hitR = isTouch ? Math.max(32, p.rad + 18) : (p.isHollow ? 9 : Math.max(12, p.rad + 4));
+    const d = Math.hypot(p.px - mx, p.py - my);
+    if (d < hitR) {
+      const scoreD = isTouch
+        ? d - p.depthNorm * 1.0
+        : d - (p.isPrimary ? 4 : 0) - p.depthNorm * 2.0 + (p.isHollow ? 5 : 0);
+      if (scoreD < bestD) { bestD = scoreD; best = p; }
+    }
+  }
+
+  // 3. Touch fallback: if tap landed slightly off a locked-lens soma, still check any card-backed soma within 44px
+  if (isTouch && !best && !hitRim) {
+    let fallbackD = 44;
+    for (let idx = atlasProjected.length - 1; idx >= 0; idx--) {
+      const p = atlasProjected[idx];
+      if (p.isHollow || p.cardIdx < 0) continue;
+      if (activeLens !== -1 && p.di !== activeLens) continue;
+      const d = Math.hypot(p.px - mx, p.py - my);
+      if (d < fallbackD) { fallbackD = d; best = p; }
+    }
+  }
+
+  return { best, hitRim };
+}
+
+function applyAtlasHitSelection(best, hitRim, rect, isTouch) {
+  if (best && !best.isHollow) {
+    atlasStickyDotIdx = best.i;
+    atlasStickyRimIdx = best.rim ? best.rim.ri : -1;
+    if (best.cardIdx >= 0) {
+      state.selectedIdx = best.cardIdx;
+      renderNeuronCard();
+      renderNeuronChips();
+    }
+    if (isTouch) {
+      atlasPauseUntilTs = performance.now() + 4500;
+      showAtlasTooltip(best, rect, 2800);
+    }
+    drawRadialAtlas();
+    return true;
+  }
+  if (hitRim) {
+    atlasStickyRimIdx = hitRim.ri;
+    const sameRimCards = atlasProjected
+      .filter(p => !p.isHollow && p.rim && p.rim.ri === hitRim.ri && p.cardIdx >= 0)
+      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || b.pct - a.pct);
+    const rimCardMatch = sameRimCards[0] || atlasProjected
+      .filter(p => !p.isHollow && p.di === hitRim.di && p.cardIdx >= 0)
+      .sort((a, b) => b.pct - a.pct)[0];
+    if (rimCardMatch) {
+      atlasStickyDotIdx = rimCardMatch.i;
+      state.selectedIdx = rimCardMatch.cardIdx;
+      renderNeuronCard();
+      renderNeuronChips();
+      if (isTouch) {
+        atlasPauseUntilTs = performance.now() + 4500;
+        showAtlasTooltip(rimCardMatch, rect, 2800);
+      }
+    }
+    drawRadialAtlas();
+    return true;
+  }
+  if (isTouch) {
+    showAtlasTooltip(null, rect, 0);
+  }
+  return false;
+}
+
 atlasCanvas.addEventListener("pointerdown", e => {
-  e.preventDefault();
-  atlasDragging = true;
-  atlasVelRot = 0;
-  atlasVelTilt = 0;
+  atlasDownType = e.pointerType || "mouse";
+  atlasDownOriginX = e.clientX;
+  atlasDownOriginY = e.clientY;
   atlasDragStartX = e.clientX;
   atlasDragStartY = e.clientY;
   atlasDragMoved = 0;
+  atlasVelRot = 0;
+  atlasVelTilt = 0;
+
+  if (atlasDownType === "touch") {
+    // Do NOT call preventDefault() or setPointerCapture() here so vertical page scroll stays native and tap synthesis never breaks
+    atlasTouchActive = true;
+    atlasTouchSpinning = false;
+    atlasDragging = false;
+    return;
+  }
+
+  e.preventDefault();
+  atlasDragging = true;
   atlasCanvas.style.cursor = "grabbing";
   try { atlasCanvas.setPointerCapture(e.pointerId); } catch (_) {}
 });
 
 function finishAtlasDrag(e) {
+  if (atlasTouchActive && (!e || e.pointerType === "touch")) {
+    const wasSpinning = atlasTouchSpinning;
+    const moved = atlasDragMoved;
+    atlasTouchActive = false;
+    atlasTouchSpinning = false;
+    atlasDragging = false;
+    if (e && e.type === "pointerup" && !wasSpinning && moved <= 16) {
+      const rect = atlasCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      if (mx >= 0 && mx <= rect.width && my >= 0 && my <= rect.height) {
+        const { best, hitRim } = hitTestAtlas(mx, my, true);
+        atlasLastTapTs = performance.now();
+        applyAtlasHitSelection(best, hitRim, rect, true);
+      }
+    }
+    return;
+  }
   if (!atlasDragging) return;
   atlasDragging = false;
   atlasCanvas.style.cursor = "grab";
@@ -1388,6 +1555,27 @@ window.addEventListener("pointerup", finishAtlasDrag);
 window.addEventListener("pointercancel", finishAtlasDrag);
 
 window.addEventListener("pointermove", e => {
+  if (atlasTouchActive && e.pointerType === "touch") {
+    const totalDx = e.clientX - atlasDownOriginX;
+    const totalDy = e.clientY - atlasDownOriginY;
+    const stepDx = e.clientX - atlasDragStartX;
+    const stepDy = e.clientY - atlasDragStartY;
+    atlasDragMoved += Math.hypot(stepDx, stepDy);
+    atlasDragStartX = e.clientX;
+    atlasDragStartY = e.clientY;
+    if (!atlasTouchSpinning && Math.abs(totalDx) > 9 && Math.abs(totalDx) > Math.abs(totalDy) * 1.15) {
+      atlasTouchSpinning = true;
+      atlasDragging = true;
+      showAtlasTooltip(null, atlasCanvas.getBoundingClientRect(), 0);
+    }
+    if (atlasTouchSpinning) {
+      const dRot = stepDx * 0.0085;
+      atlasRot += dRot;
+      atlasVelRot = dRot * 0.68;
+      drawRadialAtlas();
+    }
+    return;
+  }
   if (!atlasDragging) return;
   const dx = e.clientX - atlasDragStartX;
   const dy = e.clientY - atlasDragStartY;
@@ -1404,37 +1592,18 @@ window.addEventListener("pointermove", e => {
   drawRadialAtlas();
 });
 
-atlasCanvas.addEventListener("pointerenter", () => {
+atlasCanvas.addEventListener("pointerenter", e => {
+  if (e.pointerType === "touch") return;
   atlasPointerInside = true;
 });
 
 atlasCanvas.addEventListener("pointermove", e => {
-  if (atlasDragging) return;
+  if (e.pointerType === "touch" || atlasDragging || atlasTouchActive) return;
   const rect = atlasCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
 
-  // 1. Check outer-rim prompt token hover
-  let hitRim = null;
-  for (let i = 0; i < atlasRimProjected.length; i++) {
-    const rt = atlasRimProjected[i];
-    if (mx >= rt.boxLeft - 8 && mx <= rt.boxRight + 8 && Math.abs(my - rt.ly) <= 13) {
-      hitRim = rt;
-      break;
-    }
-  }
+  const { best, hitRim } = hitTestAtlas(mx, my, false);
   atlasHoveredRim = hitRim;
-
-  // 2. Check watercolor soma hover (prefer front-most/featured somas)
-  let best = null, bestD = 18;
-  for (let idx = atlasProjected.length - 1; idx >= 0; idx--) {
-    const p = atlasProjected[idx];
-    const hitR = p.isHollow ? 9 : Math.max(12, p.rad + 4);
-    const d = Math.hypot(p.px - mx, p.py - my);
-    if (d < hitR) {
-      const scoreD = d - (p.isPrimary ? 4 : 0) - p.depthNorm * 2.0 + (p.isHollow ? 5 : 0);
-      if (scoreD < bestD) { bestD = scoreD; best = p; }
-    }
-  }
   atlasHoveredDot = best;
 
   if (hitRim && !best) {
@@ -1478,42 +1647,12 @@ atlasCanvas.addEventListener("pointermove", e => {
   }
 
   atlasCanvas.style.cursor = best ? (best.cardIdx >= 0 ? "pointer" : "crosshair") : "grab";
-  if (best) {
-    atlasTip.classList.remove("hidden");
-    if (best.isHollow) {
-      atlasTip.innerHTML = `
-        <div class="flex items-center justify-between gap-2 font-mono font-semibold text-[#16181A]">
-          <span>L${best.layer} #${best.nid} · Q${best.qn}</span>
-          <span class="text-[#666D76]">Unscanned</span>
-        </div>
-        <div class="text-[#5D636A] mt-0.5">Lower-magnitude p99.9 tail · diff ${best.actVal >= 0 ? "+" : ""}${best.actVal.toFixed(2)}</div>
-        <div class="mt-1 pt-1 border-t hairline text-[11px] text-[#666D76]">Outside top-20 token-verified scan</div>
-      `;
-    } else {
-      atlasTip.innerHTML = `
-        <div class="flex items-center justify-between gap-2 font-mono font-semibold text-[#16181A]">
-          <span>L${best.layer} #${best.nid} · Q${best.qn}</span>
-          <span style="color:${best.w.col}">${(best.pct * 100).toFixed(1)}% max</span>
-        </div>
-        <div class="text-[#5D636A] mt-0.5">${best.w.name} · act ${best.actVal >= 0 ? "+" : ""}${best.actVal.toFixed(2)}</div>
-        <div class="mt-1 pt-1 border-t hairline text-[#16181A]">
-          Token: <code class="font-mono font-semibold">${escapeHtml(JSON.stringify(best.tok))}</code> · <span class="font-mono text-[#666D76]">${best.sc}</span>
-        </div>
-      `;
-    }
-    const tipW = (atlasTip.offsetWidth || 260) + 8;
-    const tipH = (atlasTip.offsetHeight || 96) + 8;
-    const left = Math.min(Math.max(8, rect.width - tipW), Math.max(8, best.px + 14));
-    const top = Math.min(Math.max(8, rect.height - tipH), Math.max(8, best.py - 12));
-    atlasTip.style.left = left + "px";
-    atlasTip.style.top = top + "px";
-  } else {
-    atlasTip.classList.add("hidden");
-  }
+  showAtlasTooltip(best, rect, 0);
   drawRadialAtlas();
 });
 
-atlasCanvas.addEventListener("pointerleave", () => {
+atlasCanvas.addEventListener("pointerleave", e => {
+  if (e.pointerType === "touch") return;
   atlasPointerInside = false;
   if (atlasDragging) return;
   atlasHoveredDot = null;
@@ -1526,35 +1665,17 @@ atlasCanvas.addEventListener("pointerleave", () => {
   drawRadialAtlas();
 });
 
-atlasCanvas.addEventListener("click", () => {
-  if (atlasDragMoved > 5) return;
-  if (atlasHoveredDot && !atlasHoveredDot.isHollow) {
-    atlasStickyDotIdx = atlasHoveredDot.i;
-    atlasStickyRimIdx = atlasHoveredDot.rim ? atlasHoveredDot.rim.ri : -1;
-    if (atlasHoveredDot.cardIdx >= 0) {
-      state.selectedIdx = atlasHoveredDot.cardIdx;
-      renderNeuronCard();
-      renderNeuronChips();
-    }
-    drawRadialAtlas();
-  } else if (atlasHoveredRim) {
-    atlasStickyRimIdx = atlasHoveredRim.ri;
-    const sameRimCards = atlasProjected
-      .filter(p => !p.isHollow && p.rim && p.rim.ri === atlasHoveredRim.ri && p.cardIdx >= 0)
-      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || b.pct - a.pct);
-    const rimCardMatch = sameRimCards[0] || atlasProjected
-      .filter(p => !p.isHollow && p.di === atlasHoveredRim.di && p.cardIdx >= 0)
-      .sort((a, b) => b.pct - a.pct)[0];
-    if (rimCardMatch) {
-      atlasStickyDotIdx = rimCardMatch.i;
-      if (state.selectedIdx !== rimCardMatch.cardIdx) {
-        state.selectedIdx = rimCardMatch.cardIdx;
-        renderNeuronCard();
-        renderNeuronChips();
-      }
-    }
-    drawRadialAtlas();
-  }
+atlasCanvas.addEventListener("click", e => {
+  // Skip synthetic click immediately following our native touch tap handler
+  if (performance.now() - atlasLastTapTs < 450) return;
+  if (atlasDragMoved > 8) return;
+  const rect = atlasCanvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const hit = hitTestAtlas(mx, my, isCoarse);
+  const best = hit.best || atlasHoveredDot;
+  const hitRim = hit.hitRim || atlasHoveredRim;
+  applyAtlasHitSelection(best, hitRim, rect, isCoarse);
 });
 
 function renderDistrictPanel() {
@@ -1701,6 +1822,10 @@ function renderNeuronCard() {
   }
   const mobCalloutEl = document.getElementById("atlas-mobile-callout");
   if (mobCalloutEl) {
+    const visibleList = state.lockedDistrict === -1
+      ? list.map((_, idx) => idx)
+      : list.map((item, idx) => ({ item, idx })).filter(x => x.item.di === state.lockedDistrict).map(x => x.idx);
+    const posInList = Math.max(0, visibleList.indexOf(state.selectedIdx));
     mobCalloutEl.innerHTML = `
       <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
         <span class="inline-flex items-center gap-1.5 min-w-0">
@@ -1708,11 +1833,15 @@ function renderNeuronCard() {
           <strong class="text-[#16181A] shrink-0">L${n.l} #${n.id}</strong>
           <span class="text-[#7B828C] truncate">${activeMotif}</span>
         </span>
-        <span class="text-[#5D636A] shrink-0">act ${n.act >= 0 ? "+" : ""}${n.act.toFixed(1)}</span>
+        <div class="inline-flex items-center gap-1 shrink-0">
+          <button type="button" data-click="stepNeuron" data-arg="-1" aria-label="Previous neuron" class="w-7 h-7 rounded-md border hairline bg-[#FAFAFA] text-[#16181A] active:bg-[#16181A] active:text-[#FFFFFF] inline-flex items-center justify-center text-sm leading-none cursor-pointer">&lsaquo;</button>
+          <span class="text-[10px] text-[#666D76] tabular-nums px-0.5">${posInList + 1}/${visibleList.length}</span>
+          <button type="button" data-click="stepNeuron" data-arg="1" aria-label="Next neuron" class="w-7 h-7 rounded-md border hairline bg-[#FAFAFA] text-[#16181A] active:bg-[#16181A] active:text-[#FFFFFF] inline-flex items-center justify-center text-sm leading-none cursor-pointer">&rsaquo;</button>
+        </div>
       </div>
       <div class="font-mono text-[11px] text-[#666D76] flex items-center justify-between gap-2">
-        <span class="truncate">Peak <span class="text-[#16181A] font-medium">${escapeHtml(JSON.stringify(n.tk))}</span></span>
-        <span class="text-[#8A929B] shrink-0">Swipe sideways to spin · tap soma</span>
+        <span class="truncate">Peak <span class="text-[#16181A] font-medium">${escapeHtml(JSON.stringify(n.tk))}</span> &middot; act ${n.act >= 0 ? "+" : ""}${n.act.toFixed(1)}</span>
+        <span class="text-[#8A929B] shrink-0">Tap soma · Swipe to spin</span>
       </div>`;
   }
 
@@ -4018,6 +4147,8 @@ window.setFig1Model = m => {
   state.hoveredDistrict = -1;
   atlasStickyDotIdx = -1;
   atlasStickyRimIdx = -1;
+  atlasVelRot = 0;
+  atlasVelTilt = 0;
   renderModelToggles();
   renderDistrictPanel();
   renderNeuronCard();
@@ -4120,9 +4251,20 @@ window.selectNeuron = i => {
   state.selectedIdx = i;
   atlasStickyDotIdx = -1;
   atlasStickyRimIdx = -1;
+  atlasPauseUntilTs = performance.now() + 4500;
   renderNeuronCard();
   renderNeuronChips();
   drawRadialAtlas();
+};
+window.stepNeuron = delta => {
+  const list = activeStage5()[state.contrast].neurons;
+  const visible = state.lockedDistrict === -1
+    ? list.map((_, idx) => idx)
+    : list.map((item, idx) => ({ item, idx })).filter(x => x.item.di === state.lockedDistrict).map(x => x.idx);
+  if (!visible.length) return;
+  const curPos = visible.indexOf(state.selectedIdx);
+  const nextPos = ((curPos === -1 ? 0 : curPos) + delta + visible.length) % visible.length;
+  window.selectNeuron(visible[nextPos]);
 };
 window.setNeuronMotif = (keyId, tag) => {
   state.customMotifs[keyId] = tag;
@@ -4194,6 +4336,7 @@ renderGlossary();
     zoomAtlas: (_ev, arg) => window.zoomAtlas(Number(arg)),
     lockDistrict: (_ev, arg) => window.lockDistrict(Number(arg)),
     selectNeuron: (_ev, arg) => window.selectNeuron(Number(arg)),
+    stepNeuron: (_ev, arg) => window.stepNeuron(Number(arg)),
     setNeuronMotif: (_ev, arg, arg2) => window.setNeuronMotif(arg, arg2),
     setP2Tab: (_ev, arg) => window.setP2Tab(arg),
     setP2Counterpart: (_ev, arg) => window.setP2Counterpart(arg),
