@@ -66,7 +66,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261221d" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261221e" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -463,9 +463,9 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- GLOSSARY OF KEY TERMS (SINGLE-TERM A-Z + TOPIC + SEARCH)  -->
+    <!-- GLOSSARY OF KEY TERMS (ONE TERM AT A TIME · A-Z + SEARCH) -->
     <!-- ========================================================= -->
-    <section id="glossary" class="border-t hairline pt-6 space-y-3 scroll-mt-28 sm:scroll-mt-16">
+    <section id="glossary" class="border-t hairline pt-8 space-y-4 scroll-mt-28 sm:scroll-mt-16">
       <div class="space-y-2">
         <div class="text-xs font-mono uppercase tracking-wider text-[#666D76]">Glossary</div>
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -483,14 +483,17 @@
           </div>
         </div>
         <p class="text-xs sm:text-sm text-[#5D636A]">
-          Alphabetical plain-English definitions of individual methods and measurements used in Study <code class="font-mono">b4b-2026-02</code>.
+          One standalone definition at a time — browse alphabetically A&ndash;Z, filter by topic or search every method and measurement used in Study <code class="font-mono">b4b-2026-02</code>.
         </p>
-        <div id="glossary-topics" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs"></div>
-        <div id="glossary-alpha" class="flex items-center gap-0.5 overflow-x-auto pb-0.5 font-mono text-[11px]"></div>
+        <div id="glossary-topics" class="gloss-topics no-scrollbar" role="group" aria-label="Filter glossary by topic"></div>
+        <div id="glossary-alpha" class="gloss-alpha no-scrollbar" role="group" aria-label="Filter glossary by first letter"></div>
       </div>
 
-      <dl id="glossary-list" class="divide-y divide-[#E4E6EA] border-t hairline"></dl>
-      <div id="glossary-pager" class="pt-3 border-t hairline flex flex-wrap items-center justify-between gap-3 text-xs"></div>
+      <div id="glossary-reader" class="gloss-layout">
+        <div id="glossary-mobile-bar" class="gloss-mobile-bar"></div>
+        <aside id="glossary-index" class="gloss-index" role="listbox" aria-label="Glossary terms"></aside>
+        <article id="glossary-detail" class="gloss-spotlight" aria-live="polite"></article>
+      </div>
     </section>
 
     <!-- Footer -->
@@ -500,6 +503,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261221d"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261221e"></script>
 </body>
 </html>
