@@ -78,6 +78,8 @@
     "c2Summary": "Tester si des faits identiques modifient les jugements comportementaux et représentations internes d’un modèle d’IA selon la langue, le protocole et l’interlocuteur.",
     "c3Title": "Préservation des pairs : Explorateur interactif de neurones",
     "c3Summary": "Inspecter les neurones SwiGLU activés, motifs d’entrée, géométrie des couches, ablations causales et audits sur Qwen3-8B et OLMo-3-7B pour l’expérience b4b-2026-02.",
+    "c4Title": "Jeu de Données d’Audit Contrôlé sur la Préservation des Pairs (b4b-2026-02)",
+    "c4Summary": "48 scénarios synthétiques sans PII couvrant QA factuelle, opérations financières et conformité, équilibrés sur 12 cellules Interlocuteur × Enjeux × Confiance.",
     "readMore": "Lire la suite →",
     "openExplorer": "Ouvrir l’explorateur →",
     "emptyTitle": "Aucun élément publié dans cette catégorie pour le moment",

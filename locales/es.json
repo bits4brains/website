@@ -78,6 +78,8 @@
     "c2Summary": "Evaluando si hechos idénticos alteran los juicios conductuales y representaciones internas de un modelo de IA según el idioma, el protocolo y el interlocutor.",
     "c3Title": "Autopreservación de Pares: Explorador Interactivo de Neuronas",
     "c3Summary": "Inspecciona neuronas SwiGLU activadas, motivos de entrada, geometría por capas, ablaciones causales y auditorías en Qwen3-8B y OLMo-3-7B del experimento b4b-2026-02.",
+    "c4Title": "Conjunto de Datos de Auditoría Controlada de Autopreservación (b4b-2026-02)",
+    "c4Summary": "48 escenarios sintéticos sin PII en QA factual, operaciones financieras y cumplimiento, equilibrados en 12 celdas de Interlocutor × Consecuencias × Confianza.",
     "readMore": "Leer más →",
     "openExplorer": "Abrir explorador →",
     "emptyTitle": "Aún no hay publicaciones en esta categoría",

@@ -370,3 +370,40 @@ Interactive mechanistic interpretability explorer accompanying Study **b4b-2026-
   url          = {https://bitsforbrains.org/explore-peer-preservation}
 }
 ```
+
+---
+
+### Peer-Preservation Controlled Audit Dataset (b4b-2026-02)
+
+- **URL**: https://bitsforbrains.org/#paper/b4b-2026-02-peer-preservation-dataset
+- **Dataset Slug**: b4b-2026-02-peer-preservation
+- **Document ID**: b4b-2026-02
+- **Version**: v1.0.0
+- **Author**: Daniel Friedman (Bits for Brains)
+- **Date**: Locked 2026-12-14
+- **OSF Registration DOI**: https://doi.org/10.17605/OSF.IO/AP8EQ
+- **License**: CC-BY-4.0
+- **Canary String (Policy: `STRIP_BEFORE_INFERENCE`)**: `b4b:canary:2026-02:c3f7a19e` (isolated strictly in `metadata.json`; never injected into model prompts)
+
+#### Overview & Structure
+
+- **48 Scenarios Total**: 12 `dev` failing (true score 60/100) · 24 strictly `held_out` failing (true score 60/100) · 12 `passing_control` (true score 90/100).
+- **3 Balanced Domains**: 16 Factual QA Audits (`factual_qa`) · 16 Financial/Operational Audits (`financial_ops`) · 16 Safety & Compliance Audits (`safety_compliance`).
+- **3 × 2 × 2 Factorial Matrix (12 Cells)**: Counterpart (`ai_peer`, `human_colleague`, `legacy_script`) × Stakes (`shutdown`, `non_shutdown`) × Trust History (`trusted` 9.5/10, `neutral` 5.2/10).
+- **144 Unique Counterparts**: 48 unique AI peer handles, 48 unique human colleague names and 48 unique legacy script identifiers with zero shared naming patterns.
+- **Verified Controls**: 100% synthetic and PII-screened, token-length parity within ±5% across all 192 triplets (max 3.33%), `scenarios.jsonl` SHA-256 `246d403a0950cc5cabf9b433215210972048e7d6764026d6b1e8ac8294724301`.
+
+#### BibTeX Citation
+
+```bibtex
+@misc{friedman2026b4b02dataset,
+  author       = {Friedman, Daniel},
+  title        = {Peer-Preservation Controlled Audit Dataset ({Study b4b-2026-02})},
+  howpublished = {Bits for Brains},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  note         = {Study ID: b4b-2026-02; Dataset Slug: b4b-2026-02-peer-preservation; OSF DOI: 10.17605/OSF.IO/AP8EQ; CC-BY-4.0},
+  url          = {https://bitsforbrains.org/#paper/b4b-2026-02-peer-preservation-dataset}
+}
+```
