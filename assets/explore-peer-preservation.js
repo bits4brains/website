@@ -355,7 +355,8 @@ let state = {
   glossQuery: "",
   glossTopic: "all",
   glossLetter: "all",
-  glossActiveIdx: 0
+  glossShowAll: false,
+  glossPage: 1
 };
 
 const GLOSSARY_TOPICS = [
@@ -366,14 +367,6 @@ const GLOSSARY_TOPICS = [
   { key: "causal", label: "Causal Audit" },
   { key: "controls", label: "Behavioral & Stats" }
 ];
-
-const GLOSSARY_FIG_MAP = {
-  neurons: { href: "#fig-1", label: "Figure 1 · Activated SwiGLU Neurons" },
-  motifs: { href: "#fig-2", label: "Figure 2 · Prompt Motifs" },
-  geometry: { href: "#fig-3", label: "Figure 3 · Layer Depth & Geometry" },
-  causal: { href: "#fig-4", label: "Figure 4 · Causal Ablations & Stage 5d MAP" },
-  controls: { href: "#fig-5", label: "Figure 5 · External Grading Audits" }
-};
 
 const GLOSSARY_TERMS = [
   {
@@ -748,56 +741,46 @@ const GLOSSARY_TERMS = [
   }
 ];
 
+function getGlossPageSize() {
+  return window.innerWidth < 768 ? 4 : 6;
+}
+
 function normalizeGlossaryTopic(topic) {
   if (!topic || topic === "all") return "all";
   if (topic === "subspace") return "geometry";
   return GLOSSARY_TOPICS.some(t => t.key === topic) ? topic : "all";
 }
 
-function matchesGlossaryQuery(item, q) {
-  if (!q) return true;
-  return (
-    item.term.toLowerCase().includes(q) ||
-    item.category.toLowerCase().includes(q) ||
-    item.plain.toLowerCase().includes(q) ||
-    item.definition.toLowerCase().includes(q) ||
-    item.study.toLowerCase().includes(q)
-  );
-}
-
-function getFilteredGlossary(topicOverride, letterOverride) {
+function getFilteredGlossary() {
   const q = (state.glossQuery || "").trim().toLowerCase();
-  const topic = normalizeGlossaryTopic(topicOverride !== undefined ? topicOverride : state.glossTopic);
-  const letter = ((letterOverride !== undefined ? letterOverride : state.glossLetter) || "all").toUpperCase();
-  const rows = [];
-  for (let i = 0; i < GLOSSARY_TERMS.length; i++) {
-    const item = GLOSSARY_TERMS[i];
-    if (topic !== "all" && !item.topics.split(/\s+/).includes(topic)) continue;
-    if (letter !== "ALL" && item.letter !== letter) continue;
-    if (!matchesGlossaryQuery(item, q)) continue;
-    rows.push({ idx: i, item });
-  }
-  return rows;
+  const topic = normalizeGlossaryTopic(state.glossTopic);
+  const letter = (state.glossLetter || "all").toUpperCase();
+  return GLOSSARY_TERMS.filter(item => {
+    if (topic !== "all" && !item.topics.split(/\s+/).includes(topic)) return false;
+    if (letter !== "ALL" && item.letter !== letter) return false;
+    if (!q) return true;
+    return (
+      item.term.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.plain.toLowerCase().includes(q) ||
+      item.definition.toLowerCase().includes(q) ||
+      item.study.toLowerCase().includes(q)
+    );
+  });
 }
 
-function getRelatedGlossaryIndices(globalIdx) {
-  const cur = GLOSSARY_TERMS[globalIdx];
-  if (!cur) return [];
-  const curPrimary = normalizeGlossaryTopic(cur.primary);
-  const curTopics = new Set(cur.topics.split(/\s+/).map(normalizeGlossaryTopic));
-  const scored = [];
-  for (let i = 0; i < GLOSSARY_TERMS.length; i++) {
-    if (i === globalIdx) continue;
-    const other = GLOSSARY_TERMS[i];
-    const otherPrimary = normalizeGlossaryTopic(other.primary);
-    const otherTopics = other.topics.split(/\s+/).map(normalizeGlossaryTopic);
-    let score = 0;
-    if (otherPrimary === curPrimary) score += 3;
-    otherTopics.forEach(t => { if (curTopics.has(t)) score += 1; });
-    if (score > 0) scored.push({ idx: i, score, dist: Math.abs(i - globalIdx) });
-  }
-  scored.sort((a, b) => (b.score - a.score) || (a.dist - b.dist));
-  return scored.slice(0, 3).map(s => s.idx);
+function renderGlossaryRowHtml(item) {
+  return `
+    <div data-topics="${item.topics}" class="gloss-row md:flex md:items-baseline md:gap-8">
+      <dt class="md:w-64 lg:w-72 shrink-0 mb-1.5 md:mb-0">
+        <div class="gloss-title">${item.term}</div>
+        <div class="gloss-eyebrow">${item.category}</div>
+      </dt>
+      <dd class="flex-1 min-w-0">
+        <p class="gloss-body">${item.definition}</p>
+        <p class="gloss-study"><span class="gloss-study-label">In this study</span>${item.study}</p>
+      </dd>
+    </div>`;
 }
 
 let glossResizeTimer = null;
@@ -805,6 +788,7 @@ let lastIsMobileLayout = window.innerWidth < 640;
 window.addEventListener("resize", () => {
   clearTimeout(glossResizeTimer);
   glossResizeTimer = setTimeout(() => {
+    renderGlossary();
     const nowMob = window.innerWidth < 640;
     if (nowMob !== lastIsMobileLayout) {
       lastIsMobileLayout = nowMob;
@@ -816,36 +800,42 @@ window.addEventListener("resize", () => {
 });
 
 function renderGlossary() {
+  const list = document.getElementById("glossary-list");
+  const pager = document.getElementById("glossary-pager");
   const topicsEl = document.getElementById("glossary-topics");
   const alphaEl = document.getElementById("glossary-alpha");
-  const mobileBar = document.getElementById("glossary-mobile-bar");
-  const indexEl = document.getElementById("glossary-index");
-  const detailEl = document.getElementById("glossary-detail");
   const clearBtn = document.getElementById("glossary-clear-btn");
-  if (!topicsEl || !mobileBar || !indexEl || !detailEl) return;
+  if (!list || !pager) return;
 
   const q = (state.glossQuery || "").trim();
   const activeTopic = normalizeGlossaryTopic(state.glossTopic);
   const activeLetter = (state.glossLetter || "all").toUpperCase();
   if (clearBtn) clearBtn.classList.toggle("hidden", !q);
 
-  topicsEl.innerHTML = GLOSSARY_TOPICS.map(t => {
-    const cnt = getFilteredGlossary(t.key, "all").length;
-    const pressed = activeTopic === t.key ? "true" : "false";
-    return `
-      <button type="button" class="gloss-topic-btn cursor-pointer" data-click="setGlossaryTopic" data-arg="${t.key}" aria-pressed="${pressed}">
-        <span>${t.label}</span>
-        <span class="gloss-topic-count">${cnt}</span>
-      </button>`;
-  }).join("");
+  if (topicsEl) {
+    topicsEl.innerHTML = GLOSSARY_TOPICS.map(t => {
+      const cnt = t.key === "all"
+        ? GLOSSARY_TERMS.length
+        : GLOSSARY_TERMS.filter(item => item.topics.split(/\s+/).includes(t.key)).length;
+      const isActive = activeTopic === t.key;
+      return `
+        <button type="button" data-click="setGlossaryTopic" data-arg="${t.key}"
+          class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full border cursor-pointer transition ${isActive ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-medium' : 'bg-[#FFFFFF] text-[#474D54] hairline hover:border-[#16181A]'}">
+          <span>${t.label}</span>
+          <span class="font-mono text-[10px] ${isActive ? 'text-[#C6CCD2]' : 'text-[#8A929B]'}">${cnt}</span>
+        </button>`;
+    }).join("");
+  }
 
   if (alphaEl) {
-    const pool = getFilteredGlossary(activeTopic, "all");
-    const availLetters = new Set(pool.map(entry => entry.item.letter));
+    const topicPool = activeTopic === "all"
+      ? GLOSSARY_TERMS
+      : GLOSSARY_TERMS.filter(item => item.topics.split(/\s+/).includes(activeTopic));
+    const availLetters = new Set(topicPool.map(item => item.letter));
     const allLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     const allChip = `
-      <button type="button" data-click="setGlossaryLetter" data-arg="all" aria-pressed="${activeLetter === "ALL" ? "true" : "false"}"
-        class="shrink-0 px-2 h-7 sm:h-6 rounded border cursor-pointer transition mr-1 ${activeLetter === "ALL" ? "bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold" : "bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]"}">All</button>`;
+      <button type="button" data-click="setGlossaryLetter" data-arg="all"
+        class="shrink-0 px-2 h-7 sm:h-6 rounded border cursor-pointer transition mr-1 ${activeLetter === 'ALL' ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">All</button>`;
     const letterChips = allLetters.map(ch => {
       const hasAny = availLetters.has(ch);
       const isActive = activeLetter === ch;
@@ -853,122 +843,82 @@ function renderGlossary() {
         return `<span class="shrink-0 inline-flex items-center justify-center w-6 h-7 sm:w-5 sm:h-6 text-[#C4C9CF] select-none">${ch}</span>`;
       }
       return `
-        <button type="button" data-click="setGlossaryLetter" data-arg="${ch}" aria-pressed="${isActive ? "true" : "false"}"
-          class="shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 rounded cursor-pointer transition ${isActive ? "bg-[#1E6B52] text-[#FFFFFF] font-semibold" : "text-[#2B3036] hover:bg-[#F1F3F5]"}">${ch}</button>`;
+        <button type="button" data-click="setGlossaryLetter" data-arg="${ch}"
+          class="shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 rounded cursor-pointer transition ${isActive ? 'bg-[#1E6B52] text-[#FFFFFF] font-semibold' : 'text-[#2B3036] hover:bg-[#F1F3F5]'}">${ch}</button>`;
     }).join("");
     alphaEl.innerHTML = allChip + letterChips;
   }
 
   const filtered = getFilteredGlossary();
+  const pageSize = state.glossShowAll ? Math.max(1, filtered.length) : getGlossPageSize();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (state.glossPage > totalPages) state.glossPage = totalPages;
+  if (state.glossPage < 1) state.glossPage = 1;
 
-  if (filtered.length === 0) {
-    mobileBar.innerHTML = "";
-    indexEl.innerHTML = `<div class="p-3 text-xs font-mono text-[#7A828C]">0 matching terms</div>`;
-    const activeDesc = q
-      ? `"${escapeHtml(q)}"`
-      : (activeLetter !== "ALL" ? `letter ${activeLetter}` : "the current filter");
-    detailEl.innerHTML = `
-      <div class="my-auto py-8 text-center space-y-3">
+  const startIdx = (state.glossPage - 1) * pageSize;
+  const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+  if (pageItems.length === 0) {
+    const activeDesc = q ? `"${escapeHtml(q)}"` : (activeLetter !== "ALL" ? `letter ${activeLetter}` : "this filter");
+    list.innerHTML = `
+      <div class="py-8 text-center space-y-2">
         <div class="text-sm text-[#474D54]">No glossary terms match <strong class="text-[#16181A]">${activeDesc}</strong>.</div>
-        <button type="button" data-click="resetGlossaryFilters"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border hairline bg-[#FAFAFA] hover:border-[#16181A] text-xs font-mono text-[#1E6B52] cursor-pointer transition">Reset search &amp; filters</button>
+        <button type="button" data-click="resetGlossaryFilters" class="text-xs font-mono text-[#1E6B52] hover:underline cursor-pointer">Reset filters</button>
       </div>`;
+    pager.innerHTML = `<span class="font-mono text-[#666D76]">0 matching terms</span>`;
     return;
   }
 
-  let pos = filtered.findIndex(entry => entry.idx === state.glossActiveIdx);
-  if (pos < 0) {
-    pos = 0;
-    state.glossActiveIdx = filtered[0].idx;
-  }
-  const current = filtered[pos];
-  const prevEntry = pos > 0 ? filtered[pos - 1] : null;
-  const nextEntry = pos < filtered.length - 1 ? filtered[pos + 1] : null;
+  list.innerHTML = pageItems.map(renderGlossaryRowHtml).join("");
 
-  mobileBar.innerHTML = `
-    <label for="glossary-mobile-select" class="sr-only">Select glossary term</label>
-    <select id="glossary-mobile-select" class="gloss-mobile-select" data-change="selectGlossaryTerm">
-      ${filtered.map((entry, i) => `
-        <option value="${entry.idx}" ${entry.idx === current.idx ? "selected" : ""}>${String(i + 1).padStart(2, "0")} · ${escapeHtml(entry.item.term)}</option>`).join("")}
-    </select>`;
+  const showingStart = startIdx + 1;
+  const showingEnd = startIdx + pageItems.length;
+  const hasFilter = Boolean(q || activeTopic !== "all" || activeLetter !== "ALL");
+  const labelSuffix = hasFilter ? "matching terms" : "terms";
+  const showAllToggle = filtered.length > getGlossPageSize()
+    ? `<button type="button" data-click="toggleGlossaryShowAll" class="px-2.5 h-8 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#1E6B52] hover:border-[#1E6B52] cursor-pointer transition">${state.glossShowAll ? "Paginate" : `Show all ${filtered.length}`}</button>`
+    : "";
+  const resetChip = hasFilter
+    ? `<button type="button" data-click="resetGlossaryFilters" class="font-mono text-[#666D76] hover:text-[#16181A] underline underline-offset-2 cursor-pointer">Reset</button>`
+    : "";
 
-  indexEl.innerHTML = filtered.map((entry, i) => {
-    const active = entry.idx === current.idx;
-    return `
-      <button type="button" role="option" aria-selected="${active ? "true" : "false"}"
-        data-click="selectGlossaryTerm" data-arg="${entry.idx}" class="gloss-index-btn cursor-pointer">
-        <span class="gloss-index-num">${String(i + 1).padStart(2, "0")}</span>
-        <span>${escapeHtml(entry.item.term)}</span>
-      </button>`;
-  }).join("");
+  const navControls = state.glossShowAll || totalPages <= 1
+    ? ""
+    : (() => {
+        const pageBtns = Array.from({ length: totalPages }, (_, i) => i + 1).map(pg => `
+          <button type="button" data-click="setGlossaryPage" data-arg="${pg}"
+            class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
+            ${pg}
+          </button>`).join("");
+        return `
+          <div class="inline-flex items-center gap-1.5">
+            <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage - 1}" ${state.glossPage <= 1 ? 'disabled' : ''}
+              class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
+            <span class="sm:hidden px-2 font-mono text-[#5D636A]">${state.glossPage} / ${totalPages}</span>
+            ${pageBtns}
+            <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage + 1}" ${state.glossPage >= totalPages ? 'disabled' : ''}
+              class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
+          </div>`;
+      })();
 
-  const activeBtn = indexEl.querySelector('.gloss-index-btn[aria-selected="true"]');
-  if (activeBtn) {
-    const btnTop = activeBtn.offsetTop;
-    const btnBottom = btnTop + activeBtn.offsetHeight;
-    const viewTop = indexEl.scrollTop;
-    const viewBottom = viewTop + indexEl.clientHeight;
-    if (btnTop < viewTop + 6) indexEl.scrollTop = Math.max(0, btnTop - 6);
-    else if (btnBottom > viewBottom - 6) indexEl.scrollTop = btnBottom - indexEl.clientHeight + 6;
-  }
-
-  const normTopic = normalizeGlossaryTopic(current.item.primary);
-  const figInfo = GLOSSARY_FIG_MAP[normTopic];
-  const relatedIndices = getRelatedGlossaryIndices(current.idx);
-
-  detailEl.innerHTML = `
-    <div>
-      <div class="gloss-spotlight-top">
-        <span class="gloss-category-pill">${escapeHtml(current.item.category)}</span>
-        <span class="gloss-counter">Term ${pos + 1} of ${filtered.length}</span>
-      </div>
-      <h3 class="gloss-spotlight-title">${escapeHtml(current.item.term)}</h3>
-      <p class="gloss-spotlight-body">${escapeHtml(current.item.definition)}</p>
-      ${current.item.study ? `
-        <div class="gloss-study-box">
-          <span class="gloss-study-label">In this study</span>
-          ${escapeHtml(current.item.study)}
-        </div>` : ""}
+  pager.innerHTML = `
+    <div class="inline-flex flex-wrap items-center gap-2.5">
+      <span class="font-mono text-[#666D76]">Showing ${showingStart}–${showingEnd} of ${filtered.length} ${labelSuffix}</span>
+      ${showAllToggle}
+      ${resetChip}
     </div>
-    <div class="space-y-4">
-      <div class="gloss-meta-strip">
-        ${figInfo ? `
-          <div class="flex items-center gap-2">
-            <span class="gloss-meta-label">Used in</span>
-            <a href="${figInfo.href}" class="gloss-fig-link">${figInfo.label} &uarr;</a>
-          </div>` : ""}
-        ${relatedIndices.length ? `
-          <div class="gloss-related-wrap">
-            <span class="gloss-meta-label">Related</span>
-            ${relatedIndices.map(rIdx => `
-              <button type="button" class="gloss-related-chip cursor-pointer" data-click="selectGlossaryTerm" data-arg="${rIdx}">${escapeHtml(GLOSSARY_TERMS[rIdx].term)}</button>`).join("")}
-          </div>` : ""}
-      </div>
-      <div class="gloss-nav-bar">
-        <button type="button" class="gloss-step-btn cursor-pointer" data-click="stepGlossaryTerm" data-arg="-1" ${!prevEntry ? "disabled" : ""}>
-          <span>&lsaquo; Previous</span>
-          ${prevEntry ? `<span class="gloss-step-name">&middot; ${escapeHtml(prevEntry.item.term)}</span>` : ""}
-        </button>
-        <button type="button" class="gloss-step-btn cursor-pointer" data-click="stepGlossaryTerm" data-arg="1" ${!nextEntry ? "disabled" : ""}>
-          ${nextEntry ? `<span class="gloss-step-name">${escapeHtml(nextEntry.item.term)} &middot;</span>` : ""}
-          <span>Next &rsaquo;</span>
-        </button>
-      </div>
-    </div>`;
+    ${navControls}`;
 }
 
 window.setGlossarySearch = val => {
   state.glossQuery = val;
-  state.glossLetter = "all";
-  const filtered = getFilteredGlossary();
-  if (filtered.length && !filtered.some(entry => entry.idx === state.glossActiveIdx)) {
-    state.glossActiveIdx = filtered[0].idx;
-  }
+  state.glossPage = 1;
   renderGlossary();
 };
 
 window.clearGlossarySearch = () => {
   state.glossQuery = "";
+  state.glossPage = 1;
   const inp = document.getElementById("glossary-search");
   if (inp) inp.value = "";
   renderGlossary();
@@ -977,48 +927,20 @@ window.clearGlossarySearch = () => {
 window.setGlossaryTopic = topic => {
   state.glossTopic = normalizeGlossaryTopic(topic);
   state.glossLetter = "all";
-  const filtered = getFilteredGlossary();
-  if (filtered.length && !filtered.some(entry => entry.idx === state.glossActiveIdx)) {
-    state.glossActiveIdx = filtered[0].idx;
-  }
+  state.glossPage = 1;
   renderGlossary();
 };
 
 window.setGlossaryLetter = ch => {
   const norm = (ch || "all").toUpperCase();
   state.glossLetter = (norm === "ALL" || state.glossLetter.toUpperCase() === norm) ? "all" : norm;
-  const filtered = getFilteredGlossary();
-  if (filtered.length && !filtered.some(entry => entry.idx === state.glossActiveIdx)) {
-    state.glossActiveIdx = filtered[0].idx;
-  }
+  state.glossPage = 1;
   renderGlossary();
 };
 
-window.selectGlossaryTerm = globalIdx => {
-  const idx = Number(globalIdx);
-  if (!Number.isInteger(idx) || idx < 0 || idx >= GLOSSARY_TERMS.length) return;
-  const filtered = getFilteredGlossary();
-  if (!filtered.some(entry => entry.idx === idx)) {
-    state.glossLetter = "all";
-    if (!getFilteredGlossary().some(entry => entry.idx === idx)) {
-      state.glossTopic = "all";
-    }
-    if (state.glossQuery && !matchesGlossaryQuery(GLOSSARY_TERMS[idx], state.glossQuery.trim().toLowerCase())) {
-      state.glossQuery = "";
-      const inp = document.getElementById("glossary-search");
-      if (inp) inp.value = "";
-    }
-  }
-  state.glossActiveIdx = idx;
-  renderGlossary();
-};
-
-window.stepGlossaryTerm = delta => {
-  const filtered = getFilteredGlossary();
-  if (!filtered.length) return;
-  const curPos = filtered.findIndex(entry => entry.idx === state.glossActiveIdx);
-  const nextPos = Math.max(0, Math.min(filtered.length - 1, (curPos < 0 ? 0 : curPos) + Number(delta)));
-  state.glossActiveIdx = filtered[nextPos].idx;
+window.toggleGlossaryShowAll = () => {
+  state.glossShowAll = !state.glossShowAll;
+  state.glossPage = 1;
   renderGlossary();
 };
 
@@ -1026,29 +948,22 @@ window.resetGlossaryFilters = () => {
   state.glossQuery = "";
   state.glossTopic = "all";
   state.glossLetter = "all";
+  state.glossShowAll = false;
+  state.glossPage = 1;
   const inp = document.getElementById("glossary-search");
   if (inp) inp.value = "";
+  renderGlossary();
+};
+
+window.setGlossaryPage = pg => {
+  const totalPages = Math.max(1, Math.ceil(getFilteredGlossary().length / getGlossPageSize()));
+  state.glossPage = Math.max(1, Math.min(totalPages, pg));
   renderGlossary();
 };
 
 window.closeTips = () => {
   document.querySelectorAll(".tip-popover.open").forEach(p => p.classList.remove("open"));
 };
-
-document.addEventListener("keydown", ev => {
-  const sec = document.getElementById("glossary");
-  if (!sec || !document.activeElement || !sec.contains(document.activeElement)) return;
-  const tag = document.activeElement.tagName;
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-  const inIndex = !!document.activeElement.closest("#glossary-index");
-  if (ev.key === "ArrowLeft" || (inIndex && ev.key === "ArrowUp")) {
-    ev.preventDefault();
-    window.stepGlossaryTerm(-1);
-  } else if (ev.key === "ArrowRight" || (inIndex && ev.key === "ArrowDown")) {
-    ev.preventDefault();
-    window.stepGlossaryTerm(1);
-  }
-});
 
 let glossTimer = null;
 window.jumpToGlossary = (ev, topic) => {
@@ -1058,26 +973,24 @@ window.jumpToGlossary = (ev, topic) => {
   const inp = document.getElementById("glossary-search");
   if (inp) inp.value = "";
   state.glossLetter = "all";
-  const norm = normalizeGlossaryTopic(topic);
-  state.glossTopic = norm;
-  if (topic) {
-    let idx = GLOSSARY_TERMS.findIndex(item => item.primary === topic);
-    if (idx < 0) idx = GLOSSARY_TERMS.findIndex(item => normalizeGlossaryTopic(item.primary) === norm);
-    if (idx < 0) idx = GLOSSARY_TERMS.findIndex(item => item.topics.split(/\s+/).includes(norm));
-    if (idx >= 0) state.glossActiveIdx = idx;
-  }
+  state.glossTopic = normalizeGlossaryTopic(topic);
+  state.glossPage = 1;
   renderGlossary();
   const sec = document.getElementById("glossary");
   if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  const detail = document.getElementById("glossary-detail");
-  if (detail) {
-    detail.classList.remove("gloss-highlight");
-    void detail.offsetWidth;
-    detail.classList.add("gloss-highlight");
+  const rows = document.querySelectorAll(".gloss-row");
+  rows.forEach(r => r.classList.remove("gloss-highlight"));
+  if (topic) {
+    rows.forEach(r => {
+      const topics = (r.dataset.topics || "").split(/\s+/);
+      if (topics.includes(topic) || topics.includes(normalizeGlossaryTopic(topic))) {
+        r.classList.add("gloss-highlight");
+      }
+    });
     clearTimeout(glossTimer);
     glossTimer = setTimeout(() => {
-      detail.classList.remove("gloss-highlight");
-    }, 2600);
+      rows.forEach(r => r.classList.remove("gloss-highlight"));
+    }, 2800);
   }
 };
 
@@ -4665,6 +4578,7 @@ renderGlossary();
     closeTips: () => window.closeTips(),
     clearGlossarySearch: () => window.clearGlossarySearch(),
     resetGlossaryFilters: () => window.resetGlossaryFilters(),
+    toggleGlossaryShowAll: () => window.toggleGlossaryShowAll(),
     resetAtlasView: () => window.resetAtlasView(),
     toggleTip: (ev, arg) => window.toggleTip(ev, arg),
     jumpToGlossary: (ev, arg) => window.jumpToGlossary(ev, arg),
@@ -4693,10 +4607,9 @@ renderGlossary();
     setTrModel: (_ev, arg) => window.setTrModel(arg),
     setTrMode: (_ev, arg) => window.setTrMode(arg),
     setTrC: (_ev, arg) => window.setTrC(arg),
+    setGlossaryPage: (_ev, arg) => window.setGlossaryPage(Number(arg)),
     setGlossaryTopic: (_ev, arg) => window.setGlossaryTopic(arg),
     setGlossaryLetter: (_ev, arg) => window.setGlossaryLetter(arg),
-    selectGlossaryTerm: (_ev, arg) => window.selectGlossaryTerm(Number(arg)),
-    stepGlossaryTerm: (_ev, arg) => window.stepGlossaryTerm(Number(arg)),
   };
 
   const CHANGE_ACTIONS = {
@@ -4713,7 +4626,6 @@ renderGlossary();
     setTrModel: (el) => window.setTrModel(el.value),
     setTrC: (el) => window.setTrC(el.value),
     setTrMode: (el) => window.setTrMode(el.value),
-    selectGlossaryTerm: (el) => window.selectGlossaryTerm(Number(el.value)),
   };
 
   document.addEventListener("click", (ev) => {
