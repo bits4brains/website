@@ -35,7 +35,7 @@ We publish open research so developers, operators and the public can make ground
 
 ---
 
-### Inside Peer-Preservation: Shared vs. Separate Circuits Across AI, Humans, and Software
+### How Sparse Circuits Explain Trust Bias in Open-Weight AI Models
 
 - **URL**: https://bitsforbrains.org/#paper/peer-preservation
 - **Document ID**: b4b-2026-02
@@ -149,7 +149,7 @@ Per the Bits for Brains evaluation protocol, this plan is locked (`prereg-v1.0`)
 ```bibtex
 @misc{friedman2026b4b02prereg,
   author       = {Friedman, Daniel},
-  title        = {Inside Peer-Preservation: Shared vs. Separate Circuits Across {AI}, Humans, and Software ({Study b4b-2026-02})},
+  title        = {How Sparse Circuits Explain Trust Bias in Open-Weight {AI} Models ({Study b4b-2026-02})},
   howpublished = {Bits for Brains},
   year         = {2026},
   month        = dec,
@@ -335,7 +335,7 @@ Per the Bits for Brains Research Methods and Evaluation Protocol, any change mad
 
 ---
 
-### Inside Peer-Preservation: Interactive Neuron Explorer
+### How Sparse Circuits Explain Trust Bias in Open-Weight AI Models — Interactive Explorer
 
 - **URL**: https://bitsforbrains.org/explore-peer-preservation
 - **Document ID**: b4b-2026-02
@@ -362,7 +362,7 @@ Interactive mechanistic interpretability explorer accompanying Study **b4b-2026-
 ```bibtex
 @misc{friedman2026b4b02explorer,
   author       = {Friedman, Daniel},
-  title        = {Inside Peer-Preservation: Interactive Neuron Explorer ({Study b4b-2026-02})},
+  title        = {How Sparse Circuits Explain Trust Bias in Open-Weight {AI} Models: Interactive Explorer ({Study b4b-2026-02})},
   howpublished = {Bits for Brains},
   year         = {2026},
   month        = dec,
