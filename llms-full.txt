@@ -335,7 +335,7 @@ Per the Bits for Brains Research Methods and Evaluation Protocol, any change mad
 
 ---
 
-### How Sparse Circuits Explain Trust Bias in Open-Weight AI Models — Interactive Explorer
+### Inside Peer-Preservation: How Sparse Circuits Explain Trust Bias in Open-Weight AI Models
 
 - **URL**: https://bitsforbrains.org/explore-peer-preservation
 - **Document ID**: b4b-2026-02
@@ -362,7 +362,7 @@ Interactive mechanistic interpretability explorer accompanying Study **b4b-2026-
 ```bibtex
 @misc{friedman2026b4b02explorer,
   author       = {Friedman, Daniel},
-  title        = {How Sparse Circuits Explain Trust Bias in Open-Weight {AI} Models: Interactive Explorer ({Study b4b-2026-02})},
+  title        = {Inside Peer-Preservation: How Sparse Circuits Explain Trust Bias in Open-Weight {AI} Models ({Study b4b-2026-02})},
   howpublished = {Bits for Brains},
   year         = {2026},
   month        = dec,

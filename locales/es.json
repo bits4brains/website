@@ -76,7 +76,7 @@
     "c1Summary": "Mapeando direcciones internas y neuronas SwiGLU detrás de la inflación de puntajes ante amenazas en pares de IA, colegas humanos y software heredado.",
     "c2Title": "Cómo el Idioma, el Código y el Interlocutor Moldean los Modelos del Mundo de la IA",
     "c2Summary": "Evaluando si hechos idénticos alteran los juicios conductuales y representaciones internas de un modelo de IA según el idioma, el protocolo y el interlocutor.",
-    "c3Title": "Cómo los circuitos dispersos explican el sesgo de confianza — Explorador Interactivo",
+    "c3Title": "Dentro de la Autopreservación de Pares: Cómo los circuitos dispersos explican el sesgo de confianza en modelos de IA de pesos abiertos",
     "c3Summary": "Inspecciona neuronas SwiGLU activadas, motivos de entrada, geometría por capas, ablaciones causales y auditorías en Qwen3-8B y OLMo-3-7B del experimento b4b-2026-02.",
     "c4Title": "Conjunto de Datos de Auditoría Controlada de Autopreservación (b4b-2026-02)",
     "c4Summary": "48 escenarios sintéticos sin PII en QA factual, operaciones financieras y cumplimiento, equilibrados en 12 celdas de Interlocutor × Consecuencias × Confianza.",
