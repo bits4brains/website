@@ -35,7 +35,7 @@
   "methodology": {
     "heading": "Notre Méthodologie",
     "lead": "Nous concevons des outils d’interprétabilité open source et des méthodes empiriques pour inspecter les agents d’IA en interaction et révéler les défaillances collectives avant qu’elles ne causent de dommages.",
-    "s1Title": "Cartographier",
+    "s1Title": "MAP",
     "s1Desc": "Identifier les topologies d’agents actives et l’état externe partagé au sein des réseaux multi-agents.",
     "s2Title": "Prévoir",
     "s2Desc": "Suivre la synchronisation neuronale interne pour signaler tôt les dérives collectives et points de bascule.",

@@ -18,9 +18,9 @@
 - **Legible Networks**: Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination—connecting single-model internals to collective behavior.
 - **Technical Alignment**: Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift.
 
-### Four-Stage Interpretability Methodology (Map → Forecast → Trace → Align)
+### Four-Stage Interpretability Methodology (MAP → Forecast → Trace → Align)
 
-1. **Map**: Identify live agent topologies and shared external state across multi-agent networks.
+1. **MAP**: Identify live agent topologies and shared external state across multi-agent networks.
 2. **Forecast**: Track internal neuron synchronization to flag collective drift and tipping points early.
 3. **Trace**: Isolate causal attention and neuron-pole paths across inter-agent and memory hops.
 4. **Align**: Evaluate structural topology interventions and open-source runtime guardrails.

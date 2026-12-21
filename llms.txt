@@ -16,7 +16,7 @@
 
 ## Four-Stage Methodology
 
-1. **Map**: Identify live agent topologies and shared external state across multi-agent networks.
+1. **MAP**: Identify live agent topologies and shared external state across multi-agent networks.
 2. **Forecast**: Track internal neuron synchronization to flag collective drift and tipping points early.
 3. **Trace**: Isolate causal attention and neuron-pole paths across inter-agent and memory hops.
 4. **Align**: Evaluate structural topology interventions and open-source runtime guardrails.

@@ -35,7 +35,7 @@
   "methodology": {
     "heading": "Our Methodology",
     "lead": "We build open-source interpretability tools and empirical methods to inspect interacting AI agents and surface collective failures before they cause harm.",
-    "s1Title": "Map",
+    "s1Title": "MAP",
     "s1Desc": "Identify live agent topologies and shared external state across multi-agent networks.",
     "s2Title": "Forecast",
     "s2Desc": "Track internal neuron synchronization to flag collective drift and tipping points early.",

@@ -35,7 +35,7 @@
   "methodology": {
     "heading": "Nuestra Metodología",
     "lead": "Construimos herramientas de interpretabilidad de código abierto y métodos empíricos para inspeccionar agentes de IA en interacción y detectar fallos colectivos antes de que causen daño.",
-    "s1Title": "Mapear",
+    "s1Title": "MAP",
     "s1Desc": "Identificar topologías activas de agentes y estados externos compartidos en redes multiagente.",
     "s2Title": "Pronosticar",
     "s2Desc": "Rastrear la sincronización neuronal interna para alertar tempranamente sobre derivas colectivas y puntos de inflexión.",
