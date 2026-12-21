@@ -66,7 +66,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261217j" />
+  <link rel="stylesheet" href="/assets/explore-peer-preservation.css?v=20261221a" />
 </head>
 <body class="antialiased m-0 p-0">
 
@@ -463,10 +463,10 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- GLOSSARY OF KEY TERMS (3-ROW PAGINATED + LIVE SEARCH)     -->
+    <!-- GLOSSARY OF KEY TERMS (SINGLE-TERM A-Z + TOPIC + SEARCH)  -->
     <!-- ========================================================= -->
-    <section id="glossary" class="border-t hairline pt-6 space-y-3 scroll-mt-16">
-      <div class="space-y-1">
+    <section id="glossary" class="border-t hairline pt-6 space-y-3 scroll-mt-28 sm:scroll-mt-16">
+      <div class="space-y-2">
         <div class="text-xs font-mono uppercase tracking-wider text-[#666D76]">Glossary</div>
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="serif-wordmark text-xl sm:text-2xl font-normal text-[#16181A]">Key Interpretability &amp; Statistical Terms</h2>
@@ -475,7 +475,7 @@
               <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
               <path d="M13.6 13.6 L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
-            <input id="glossary-search" type="text" placeholder="Search glossary terms..." aria-label="Search glossary terms"
+            <input id="glossary-search" type="text" placeholder="Search 37 standalone terms..." aria-label="Search glossary terms"
               data-input="setGlossarySearch"
               class="w-full rounded-lg border hairline bg-[#FFFFFF] pl-8 pr-9 py-2 sm:py-1.5 text-[16px] sm:text-xs text-[#16181A] placeholder-[#8A929B] focus:outline-none focus:border-[#16181A] transition" />
             <button id="glossary-clear-btn" type="button" data-click="clearGlossarySearch" aria-label="Clear search"
@@ -483,12 +483,14 @@
           </div>
         </div>
         <p class="text-xs sm:text-sm text-[#5D636A]">
-          Definitions of the methods and measurements used throughout Study <code class="font-mono">b4b-2026-02</code>.
+          Alphabetical plain-English definitions of individual methods and measurements used in Study <code class="font-mono">b4b-2026-02</code>.
         </p>
+        <div id="glossary-topics" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs"></div>
+        <div id="glossary-alpha" class="flex items-center gap-0.5 overflow-x-auto pb-0.5 font-mono text-[11px]"></div>
       </div>
 
-      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 text-xs pt-0.5"></div>
-      <div id="glossary-pager" class="pt-2.5 border-t hairline flex flex-wrap items-center justify-between gap-3 text-xs"></div>
+      <dl id="glossary-list" class="divide-y divide-[#E4E6EA] border-t hairline"></dl>
+      <div id="glossary-pager" class="pt-3 border-t hairline flex flex-wrap items-center justify-between gap-3 text-xs"></div>
     </section>
 
     <!-- Footer -->
@@ -498,6 +500,6 @@
     </footer>
   </div>
 
-  <script defer src="/assets/explore-peer-preservation.js?v=20261217j"></script>
+  <script defer src="/assets/explore-peer-preservation.js?v=20261221a"></script>
 </body>
 </html>

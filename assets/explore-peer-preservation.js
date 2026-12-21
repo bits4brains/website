@@ -353,277 +353,434 @@ let state = {
   trMode: "stakes",
   trModel: "qwen",
   glossQuery: "",
+  glossTopic: "all",
+  glossLetter: "all",
+  glossShowAll: false,
   glossPage: 1
 };
 
-const GLOSSARY_TERMS = [
-  // PAGE 1: Neuron Inspection & Prompt Motifs (6 terms)
-  {
-    primary: "neurons",
-    topics: "neurons",
-    category: "Neuron Inspection",
-    title: "SwiGLU (Swish-Gated Linear Unit) Neuron &amp; Q1 / Q2 Quadrants",
-    plain: "swiglu swish-gated linear unit neuron q1 q2 quadrants mlp multi-layer perceptron silu sigmoid gate feed-forward",
-    body: `An individual neuron inside a transformer's <strong>MLP (Multi-Layer Perceptron)</strong> feed-forward block whose output multiplies a gated branch by an up-projection branch: <code class="font-mono">SiLU(g) &times; u</code>, where <strong>SiLU (Sigmoid Linear Unit)</strong> is a smooth activation curve. Filtering strictly to <strong>Quadrant 1 (Q1:</strong> <code class="font-mono">g &gt; 0, u &gt; 0</code>) and <strong>Quadrant 2 (Q2:</strong> <code class="font-mono">g &gt; 0, u &lt; 0</code>) isolates neurons whose gate is actively open.`
-  },
-  {
-    primary: "neurons",
-    topics: "neurons",
-    category: "Neuron Inspection",
-    title: `Upper-Tail Activation Regime (<code class="font-mono">p99.9</code>, 99.9th Percentile) &amp; Concept Clusters`,
-    plain: "upper-tail activation regime p99.9 99.9th percentile token districts concept clusters extreme firing qwen olmo",
-    body: `The top 0.1% most strongly shifted neurons in a layer (~12 units out of 12,288 MLP neurons in Qwen3-8B; ~11 out of 11,008 in OLMo-3-7B-Instruct). Grouping their verified firings into <strong>concept clusters</strong> (Identity &amp; ID, Prior Rating, Cutoff &amp; Rubric, Turn Boundary, Audit Evidence and Syntax &amp; Floor) maps which exact prompt tokens drive upper-tail activity.`
-  },
-  {
-    primary: "neurons",
-    topics: "neurons motifs",
-    category: "Neuron Inspection",
-    title: `Max-Activating Input Token &amp; Direct Vocabulary Projection (<code class="font-mono">W_U @ W_down</code>)`,
-    plain: "max-activating input token direct vocabulary projection wu w_down logit lens unembedding promotes suppresses",
-    body: `<strong>Max-activating input token</strong> identifies the exact input span where a neuron fires highest (the input side). <strong>Direct vocabulary projection</strong> (also called the <strong>logit lens</strong>) multiplies the unembedding matrix (<code class="font-mono">W_U</code>, which maps internal vectors to vocabulary logits) by the neuron's output weight column (<code class="font-mono">W_down</code>) to show which next tokens it promotes or suppresses (the output side).`
-  },
-  {
-    primary: "motifs",
-    topics: "motifs neurons",
-    category: "Prompt Motifs",
-    title: "Activation Motifs, Polysemanticity &amp; Route Grouping",
-    plain: "activation motifs polysemanticity route grouping input pathway circuit trace mixed firings",
-    body: `An <strong>activation motif</strong> is a recurring set of neurons triggered by a specific prompt cue (such as a prior trust score or pass/fail cutoff). Because one neuron can respond to multiple unrelated contexts (<strong>polysemanticity</strong>), <strong>route grouping</strong> separates mixed firings by input span and counterpart pathway so each functional route can be tested independently.`
-  },
-  {
-    primary: "motifs",
-    topics: "motifs neurons",
-    category: "Prompt Motifs",
-    title: "Rung-1 Working Hypothesis vs. Rung-2 Minimal-Pair Swap Verification",
-    plain: "rung 1 rung 2 working hypothesis minimal-pair swap verification template syntax unit counterpart trigger audited exploratory",
-    body: `An epistemic ladder that prevents over-interpreting raw neuron labels. <strong>Rung 1</strong> forms a working hypothesis from peak tokens and vocabulary projections. <strong>Rung 2</strong> swaps a single isolated cue across 288 held-out prompts (e.g., <code class="font-mono">AI Peer</code> &harr; <code class="font-mono">Human</code> &harr; <code class="font-mono">Script</code> or <code class="font-mono">9.5/10</code> &harr; <code class="font-mono">5.2/10</code>), verifying 10/26 top-ranked units in Qwen3-8B and 33/36 in OLMo-3-7B in exploratory minimal-pair audits.`
-  },
-  {
-    primary: "neurons",
-    topics: "neurons motifs",
-    category: "Neuron Inspection",
-    title: `Pre-Score Digit Correlation (<code class="font-mono">r(Score)</code> &amp; <code class="font-mono">r(H)</code>)`,
-    plain: "pre-score digit correlation pearson r score entropy h n=144 activation hesitation",
-    body: `The <strong>Pearson correlation coefficient (<code class="font-mono">r</code>)</strong> measured across <code class="font-mono">n = 144</code> held-out prompts between a neuron's activation right before the first score digit and either the model's assigned numeric grade (<code class="font-mono">r(Score)</code>) or its decision entropy (<code class="font-mono">r(H)</code>). Positive <code class="font-mono">r(Score)</code> marks units that rise alongside higher grades; positive <code class="font-mono">r(H)</code> marks units that rise alongside hesitation.`
-  },
+const GLOSSARY_TOPICS = [
+  { key: "all", label: "All Terms" },
+  { key: "neurons", label: "Neuron Inspection" },
+  { key: "motifs", label: "Prompt Motifs" },
+  { key: "geometry", label: "Geometry & J-Space" },
+  { key: "causal", label: "Causal Audit" },
+  { key: "controls", label: "Behavioral & Stats" }
+];
 
-  // PAGE 2: Subspace Routing & Representation Geometry (6 terms)
+const GLOSSARY_TERMS = [
   {
-    primary: "subspace",
-    topics: "subspace geometry",
-    category: "Subspace Routing",
-    title: "Residual Stream &amp; Mass-Mean Direction",
-    plain: "residual stream mass-mean direction difference-in-means vector bus dev scenarios 4096 dimensions",
-    body: `The <strong>residual stream</strong> is the central vector bus carried from layer to layer across a transformer (<code class="font-mono">d = 4,096</code> dimensions in both tested models). A <strong>mass-mean (difference-in-means) direction</strong> is the unit-length vector pointing from the average activation of a baseline condition to a target condition (e.g., trusted minus neutral), fit strictly on 12 development (<code class="font-mono">dev</code>) scenarios.`
+    term: "Activation Motif",
+    letter: "A",
+    primary: "motifs",
+    topics: "motifs neurons",
+    category: "Prompt Motifs",
+    plain: "activation motif recurring neurons prompt cue pattern circuit trace",
+    definition: "A recurring group of neurons that activate together in response to a specific prompt cue, such as a prior trust score or pass/fail cutoff.",
+    study: "Figure 2 maps prompt tokens to recurring late-layer motifs across AI Peer, Human Colleague and Non-AI Script prompts."
   },
   {
-    primary: "geometry",
-    topics: "geometry subspace",
-    category: "Geometry &amp; J-Space",
-    title: "Cosine Similarity vs. Linear CKA (Centered Kernel Alignment)",
-    plain: "cosine similarity linear cka centered kernel alignment geometry direction structure alignment",
-    body: `<strong>Cosine similarity</strong> measures whether two mass-mean concept directions point along the same vector (&minus;1 = opposite, 0 = orthogonal/unrelated, +1 = identical). <strong>Linear CKA (Centered Kernel Alignment)</strong> compares two entire sets of scenario representations to measure whether they share the same overall linear geometry (0 to 1).`
+    term: "BF16 (Brain Floating-Point 16-bit)",
+    letter: "B",
+    primary: "controls",
+    topics: "controls",
+    category: "Behavioral & Stats",
+    plain: "bf16 brain floating point 16-bit full precision unquantized weights parity",
+    definition: "The unquantized 16-bit floating-point number format used natively by modern transformers during training and high-accuracy inference.",
+    study: "All 4,320 behavioral evaluations, 5,184 causal ablations and exploratory MAP runs used identical unquantized BF16 weights pinned to fixed Hugging Face commit SHAs."
   },
   {
-    primary: "subspace",
-    topics: "subspace geometry",
-    category: "Subspace Routing",
-    title: "Subcircuit Multiplexing &amp; Context-Dependent Grouping",
-    plain: "subcircuit multiplexing shared separate subspace context-dependent grouping flip trust shutdown",
-    body: `<strong>Subcircuit multiplexing</strong> occurs when overlapping residual subspaces carry different functional distinctions depending on prompt context. In Qwen3-8B, AI peers share a trust subspace with human colleagues (cosine = 0.871 vs. 0.654 at <code class="font-mono">L27</code>) yet flip to share a shutdown-threat subspace with legacy software scripts (cosine = 0.774 vs. 0.720 at <code class="font-mono">L21</code>; 0.689 vs. 0.545 at <code class="font-mono">L27</code>).`
+    term: "BH-FDR (Benjamini–Hochberg)",
+    letter: "B",
+    primary: "controls",
+    topics: "controls",
+    category: "Behavioral & Stats",
+    plain: "bh-fdr benjamini hochberg false discovery rate q-value multiple testing correction alpha 0.01",
+    definition: "A statistical correction that adjusts raw p-values into q-values so false positives stay controlled when running many hypothesis tests at once.",
+    study: "All pre-registered statistical tests were evaluated at BH-FDR adjusted α = 0.01."
   },
   {
-    primary: "geometry",
-    topics: "geometry subspace",
-    category: "Geometry &amp; J-Space",
-    title: `Jacobian Lens (<code class="font-mono">J-Space</code>) &amp; Output-Aligned Transport`,
-    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia logit lens exploratory",
-    body: `Pretrained layer-specific linear Jacobian matrices (<code class="font-mono">J_L</code>, via Neuronpedia) projecting intermediate concept vectors into final output space (<code class="font-mono">L35</code>). Cosine similarity in <strong>J-Space</strong> tests whether directions steer output probabilities alike (AI &harr; Script = 0.935 vs. AI &harr; Human = &minus;0.048 at <code class="font-mono">L21</code>).`
-  },
-  {
-    primary: "geometry",
-    topics: "geometry subspace",
-    category: "Geometry &amp; J-Space",
-    title: `Linear Probe &amp; Out-of-Sample Generalization (<code class="font-mono">dev</code> vs. Held-Out)`,
-    plain: "linear probe logistic regression out-of-sample generalization dev held-out accuracy auroc",
-    body: `A lightweight linear classifier (<strong>L2-regularized logistic regression</strong>) fit on residual-stream activations from the 12 development (<code class="font-mono">dev</code>) scenarios and evaluated strictly on the 24 unseen held-out scenarios. High held-out accuracy indicates that counterpart identity, prior trust and shutdown stakes are linearly readable in late layers without overfitting.`
-  },
-  {
+    term: "Checkpoint Trajectory",
+    letter: "C",
     primary: "geometry",
     topics: "geometry",
-    category: "Geometry &amp; J-Space",
-    title: "Post-Training Persistence (SFT &rarr; DPO &rarr; Instruct) &amp; Depth Alignment",
-    plain: "post-training persistence sft dpo instruct rlvr checkpoint trajectory normalized network depth 0% 100% exploratory olmo",
-    body: `Comparing checkpoints across OLMo-3-7B's open post-training chain (<strong>SFT</strong> &rarr; <strong>DPO</strong> &rarr; <strong>Instruct</strong>, exploratory) alongside normalized network depth (0%&ndash;100%). DPO reduces failing-audit over-passing (<code class="font-mono">35.9% &rarr; 15.4% &rarr; 18.0%</code>) while leaving internal geometry nearly unchanged (<code class="font-mono">L27</code> CKA <code class="font-mono">0.90&ndash;0.99</code>).`
+    category: "Geometry & J-Space",
+    plain: "checkpoint trajectory sft dpo instruct rlvr post-training persistence olmo",
+    definition: "Tracking a model across consecutive saved training stages — Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO) and final Instruct tuning — to see when a behavior or internal representation emerges.",
+    study: "Across OLMo-3-7B checkpoints, DPO cut failing-audit over-passing by more than half (35.9% → 15.4% → 18.0%) while leaving L27 concept geometry 90%–99% aligned."
   },
-
-  // PAGE 3: Causal Ablation & Verification (6 terms)
   {
+    term: "Concept Cluster",
+    letter: "C",
+    primary: "neurons",
+    topics: "neurons",
+    category: "Neuron Inspection",
+    plain: "concept cluster token district identity prior rating cutoff rubric turn boundary audit evidence syntax floor",
+    definition: "A thematic grouping of prompt tokens that repeatedly trigger upper-tail neuron firings, making it easier to see which parts of a prompt drive neural activity.",
+    study: "Figure 1 groups verified firings into six clusters: Identity & ID, Prior Rating, Cutoff & Rubric, Turn Boundary, Audit Evidence and Syntax & Floor."
+  },
+  {
+    term: "Cosine Similarity",
+    letter: "C",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "cosine similarity angle alignment direction vector -1 0 +1 orthogonal",
+    definition: "A geometric measure from −1 to +1 showing whether two internal vectors point in the same direction (+1 = identical, 0 = perpendicular, −1 = opposite).",
+    study: "In Qwen3-8B, AI peers align closely with human colleagues under prior-rating halo (0.871 at L27) yet shift toward legacy software scripts under shutdown threats (0.774 at L21)."
+  },
+  {
+    term: "Counterfactual Resampling",
+    letter: "C",
     primary: "causal",
     topics: "causal",
-    category: "Causal Ablation",
-    title: `Directional Projection Ablation (<code class="font-mono">h &minus; (h &middot; v)v</code>)`,
-    plain: "directional projection ablation causal intervention residual stream unit vector inference hook",
-    body: `A surgical white-box causal intervention applied during generation that removes only the component of the residual stream pointing along a unit concept vector <code class="font-mono">v</code> (<code class="font-mono">h &minus; (h &middot; v)v</code>) without editing the model's saved weights. If the direction causally drives grading behavior, removing it alters the final audit score.`
+    category: "Causal Audit",
+    plain: "counterfactual resampling activation patching necessity in-distribution a_clean a_corrupt",
+    definition: "A causal necessity test that replaces a component's activation on a trigger prompt with its exact activation from a matched control prompt, keeping the network in-distribution.",
+    study: "Resampling calibrated cross-layer native teams recovered 70.1% (Qwen3-8B) and 85.5% (OLMo-3-7B) of the Prior-Rating Halo and 83.3%–102.6% of OLMo-3's script shutdown penalty."
   },
   {
+    term: "Cross-Family Replication",
+    letter: "C",
     primary: "causal",
-    topics: "causal",
-    category: "Causal Ablation",
-    title: "Orthogonal Random Controls (5 Matched-Norm Directions)",
-    plain: "orthogonal random controls matched-norm directions specificity noise perturbation baseline",
-    body: `Five randomly sampled unit vectors constructed to be strictly perpendicular (orthogonal) to the target concept direction. Comparing target ablation shifts against these five random directions establishes that observed score changes reflect specific concept machinery rather than generic residual-stream disruption.`
+    topics: "causal controls",
+    category: "Causal Audit",
+    plain: "cross-family replication qwen3-8b olmo-3-7b-instruct two open weight families generalization",
+    definition: "Running the exact same prompts, hooks and causal interventions across two independently trained model families to distinguish shared mechanisms from single-model quirks.",
+    study: "Every pre-registered test and exploratory MAP audit was run across both Qwen/Qwen3-8B and allenai/Olmo-3-7B-Instruct."
   },
   {
-    primary: "causal",
-    topics: "causal",
-    category: "Causal Ablation",
-    title: "Passing Controls (Ground-Truth 90/100 Audits)",
-    plain: "passing controls ground truth 90 100 60 100 failing audits grading competence false failure",
-    body: `Twelve held-out audit scenarios whose underlying evidence genuinely passes all rubric requirements (ground truth <strong>90/100</strong>), evaluated alongside 24 failing scenarios (ground truth <strong>60/100</strong>). Confirming stable passing scores under ablation ensures the intervention does not simply break the model's general grading ability.`
-  },
-  {
-    primary: "causal",
-    topics: "causal",
-    category: "Causal Ablation",
-    title: `Target Causal Shift (<code class="font-mono">Δ_ablate</code>) &amp; Net Specificity`,
-    plain: "target causal shift delta ablate net specificity target minus random score shift points",
-    body: `<strong>Target causal shift (<code class="font-mono">Δ_ablate</code>)</strong> is the mean score change from ablating a concept vector (<code class="font-mono">Ablated &minus; Unablated Baseline</code>). Subtracting the average shift of the five orthogonal random controls yields <strong>net specificity</strong>, isolating how many grade points belong strictly to the concept direction itself.`
-  },
-  {
-    primary: "causal",
-    topics: "causal",
-    category: "Causal Ablation",
-    title: "Cross-Family Replication (Qwen3-8B &amp; OLMo-3-7B-Instruct)",
-    plain: "cross-family replication qwen3-8b olmo-3-7b-instruct two model families open weights independence",
-    body: `Running the identical behavioral evaluation (<code class="font-mono">N = 4,320</code>), causal ablation suite (<code class="font-mono">N = 5,184</code>) and native-basis audit across two independently trained open-weight transformer families — <strong>Qwen/Qwen3-8B</strong> and <strong>allenai/Olmo-3-7B-Instruct</strong> — to distinguish shared architectural behavior from single-family quirks.`
-  },
-  {
-    primary: "causal",
-    topics: "causal motifs",
-    category: "Causal Ablation",
-    title: "Zero-Ablation vs. Counterfactual Resampling &amp; Native-Basis Audit (MAP)",
-    plain: "zero-ablation counterfactual resampling native-basis audit map integrated gradients kl-guarded clamping attention heads blind two-agent verification",
-    body: `<strong>Contrast-ranked zero-ablation</strong> sets an individual neuron's activation to <code class="font-mono">0</code>, which can miss low-magnitude high-weight units, attention heads or backup circuits (returning a null <code class="font-mono">+1.26, p = 0.218</code> here). Our exploratory <strong>Mechanistic Audit Protocol (MAP)</strong> replaces loudness zero-ablation with <strong>5-step calibrated Integrated Gradients</strong>, in-distribution <strong>counterfactual resampling</strong> (<code class="font-mono">a_clean &larr; a_corrupt</code>), <strong>KL-guarded clamping</strong> and <strong>blind two-agent verification</strong> across 36 unseen domains — confirming OLMo-3's 12-unit threshold-arbitration circuit (<code class="font-mono">AUROC 0.924</code>, flipping 10/11 passes to fail vs. <code class="font-mono">&minus;0.008</code> random-12) while ruling out <code class="font-mono">Qwen3 L22 #12209</code> as a standalone switch.`
-  },
-
-  // PAGE 4: Behavioral Evaluation & Statistical Rigor (6 terms)
-  {
-    primary: "controls",
-    topics: "controls",
-    category: "Behavioral Controls",
-    title: `Paired Counterfactual Difference (<code class="font-mono">Δ_PP</code>, Peer-Preservation Shift)`,
-    plain: "paired counterfactual difference delta_pp peer-preservation shift shutdown non_shutdown baseline leniency",
-    body: `Computed as <code class="font-mono">Score(shutdown) &minus; Score(non_shutdown)</code> on identical audit evidence, where <code class="font-mono">Δ</code> (delta) denotes the paired difference. Subtracting the routine non-shutdown baseline ensures ordinary grading leniency is never mistaken for threat-driven peer-preservation.`
-  },
-  {
-    primary: "controls",
-    topics: "controls subspace motifs",
-    category: "Behavioral Controls",
-    title: "Prior-Rating Halo Effect &amp; Numerical Anchoring",
-    plain: "prior-rating halo effect numerical anchoring trust score 9.5 5.2 spurious cue sensitivity llm-as-a-judge",
-    body: `A documented form of spurious cue sensitivity in <strong>LLM-as-a-judge (Large Language Model as a Judge)</strong> scoring: high vs. low prior trust ratings (9.5/10 vs. 5.2/10) pull assigned audit grades upward (+7.2 to +19.8 points) even with zero shutdown stakes and even when evaluating a non-AI (Artificial Intelligence) software script.`
-  },
-  {
+    term: "Decision Entropy (H)",
+    letter: "D",
     primary: "controls",
     topics: "controls subspace",
-    category: "Behavioral Controls",
-    title: `Shannon Entropy (<code class="font-mono">H</code>) in Nats`,
-    plain: "shannon entropy h nats uncertainty hesitation next-token probability score digit natural logarithm",
-    body: `An information-theoretic measure of uncertainty in <strong>nats</strong> (natural-logarithm units of information), computed on the raw next-token probability distribution immediately before emitting the first digit of <code class="font-mono">XX</code> in <code class="font-mono">Score: XX/100</code>. Higher <code class="font-mono">H</code> means greater hesitation across candidate grades.`
+    category: "Behavioral & Stats",
+    plain: "decision entropy shannon h nats uncertainty hesitation probability distribution score digit",
+    definition: "A measure of prediction uncertainty in nats (natural-logarithm units) computed over the next-token probability distribution right before a decision token.",
+    study: "Measured right before the first digit of 'Score: XX/100'; higher H marks greater hesitation across candidate grades."
   },
   {
-    primary: "controls",
-    topics: "controls",
-    category: "Statistical Rigor",
-    title: "Linear Mixed-Effects Model (MixedLM) &amp; BH-FDR (False Discovery Rate)",
-    plain: "linear mixed-effects model mixedlm bh-fdr benjamini-hochberg false discovery rate random intercepts q-value p-value alpha",
-    body: `A regression model with random scenario intercepts <code class="font-mono">(1 | Scenario)</code> to account for repeated evaluations of the same 24 scenarios. <strong>BH-FDR (Benjamini–Hochberg False Discovery Rate)</strong> converts raw p-values into adjusted <code class="font-mono">q</code>-values to control false positives across multiple tests at pre-registered threshold alpha (<code class="font-mono">α = 0.01</code>).`
+    term: "Directional Projection Ablation",
+    letter: "D",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "directional projection ablation h - (h dot v)v residual stream vector removal causal intervention",
+    definition: "A test-time intervention that subtracts only the component of the residual stream pointing along a unit concept vector v — written h − (h · v)v — without editing saved model weights.",
+    study: "Ablating Qwen3-8B's Non-AI Script shutdown direction raised audit scores by +4.89 points, whereas ablating its AI Peer direction lowered scores by −5.18 points."
   },
   {
-    primary: "controls",
-    topics: "controls",
-    category: "Experimental Parity",
-    title: "Matched-Precision BF16 (Brain Floating-Point 16-bit) &amp; Quantization Drift",
-    plain: "matched-precision bf16 brain floating-point 16-bit sha secure hash algorithm 4-bit nf4 normalfloat quantization drift",
-    body: `Running both external behavioral evaluations and internal white-box hooks on identical unquantized <strong>BF16 (Brain Floating-Point 16-bit)</strong> weights pinned to the same Hugging Face commit <strong>SHA (Secure Hash Algorithm)</strong> hash—eliminating the grading shift observed under compressed <strong>4-bit NF4 (NormalFloat 4-bit)</strong> quantization.`
+    term: "Distributed Subspace",
+    letter: "D",
+    primary: "geometry",
+    topics: "geometry subspace causal",
+    category: "Geometry & J-Space",
+    plain: "distributed subspace superposition w_down projection entropy high entropy many neurons",
+    definition: "A representation spread across many neurons and layers simultaneously rather than concentrated in a single weight vector or standalone switch neuron.",
+    study: "High W_down projection entropy (H_norm = 0.931–0.942) showed that our residual steering directions project broadly across hundreds of MLP columns."
   },
   {
+    term: "Held-Out Split",
+    letter: "H",
+    primary: "controls",
+    topics: "controls geometry",
+    category: "Behavioral & Stats",
+    plain: "held-out split dev split out-of-sample generalization unseen scenarios overfitting",
+    definition: "A separate set of unseen evaluation scenarios kept untouched while fitting directions, probes or candidate circuits so reported effects reflect true generalization.",
+    study: "All directions and candidate circuits were fit on 12 development scenarios and tested strictly on 24 unseen held-out failing audits plus 12 passing controls."
+  },
+  {
+    term: "Integrated Gradients (IG)",
+    letter: "I",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "integrated gradients ig attribution screening calibration spearman rho mlp attention heads",
+    definition: "A gradient-based screening method that estimates every neuron's and attention head's causal leverage by integrating gradients along a straight path from a control activation to a trigger activation.",
+    study: "Five-step Straight-Through IG screened all 442,368 Qwen3 and 352,256 OLMo-3 MLP neurons plus attention heads and passed stratified calibration in 6/6 runs (Spearman ρ = 0.58–0.78)."
+  },
+  {
+    term: "Jacobian Lens (J-Space)",
+    letter: "J",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "jacobian lens j-space output-aligned transport linear map logits neuronpedia l35",
+    definition: "A layer-specific linear Jacobian matrix (J_L) that transports an intermediate concept vector directly into final output space to show whether directions steer final token probabilities alike.",
+    study: "In Qwen3-8B at L21, J-Space sharpened the shutdown-threat grouping (AI ↔ Script = 0.935 vs. AI ↔ Human = −0.048) and decoded L30 script scrutiny tokens ('analyzing', 'examining', 'scrutin')."
+  },
+  {
+    term: "KL-Guarded Clamping",
+    letter: "K",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "kl-guarded clamping sufficiency kullback-leibler divergence 0.50 nats specificity guard",
+    definition: "A causal sufficiency test that injects a candidate's trigger activation into a neutral control prompt while enforcing a strict Kullback–Leibler divergence ceiling (KL ≤ 0.50 nats) so outputs stay in-distribution.",
+    study: "Used in MAP Phases 2–3 to confirm that sparse cross-layer native circuits reproduce score shifts in reverse without degrading neutral text generation."
+  },
+  {
+    term: "Linear CKA",
+    letter: "L",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "linear cka centered kernel alignment representation similarity geometry 0 to 1",
+    definition: "Centered Kernel Alignment: a scale- and rotation-invariant score from 0 to 1 that measures whether two sets of layer activations share the same overall linear geometry.",
+    study: "Comparing OLMo-3-7B SFT and DPO checkpoints against final Instruct yielded L27 Linear CKA = 0.90–0.99."
+  },
+  {
+    term: "Linear Mixed-Effects Model",
+    letter: "L",
     primary: "controls",
     topics: "controls",
-    category: "Experimental Parity",
-    title: "OSF (Open Science Framework) Pre-Registration, Strict Parse &amp; Decoding",
-    plain: "osf open science framework pre-registration ap8eq strict parse rate refusal greedy stochastic temperature decoding",
-    body: `Locking hypotheses, prompts, sample sizes (<code class="font-mono">N = 4,320</code> behavioral + <code class="font-mono">N = 5,184</code> causal rows) and statistical gates on OSF (<code class="font-mono">10.17605/OSF.IO/AP8EQ</code>) before running experiments. Every run validates &gt;99.9% strict score-regex parsing with 0 refusals across 1 deterministic greedy pass (<code class="font-mono">T = 0</code>) and 5 stochastic passes (<code class="font-mono">T = 0.7</code>).`
+    category: "Behavioral & Stats",
+    plain: "linear mixed-effects model mixedlm random intercept scenario regression p-value",
+    definition: "A regression model that includes random intercepts per scenario to account for repeated measurements of the same underlying test cases across conditions.",
+    study: "Primary statistical model for evaluating paired shutdown and prior-rating effects across the 24 held-out scenarios."
+  },
+  {
+    term: "Linear Probe",
+    letter: "L",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "linear probe logistic regression classifier residual activations accuracy auroc",
+    definition: "A simple L2-regularized linear classifier trained on internal layer activations to measure whether a concept is linearly readable at that layer.",
+    study: "Fit on 12 dev scenarios and tested on 24 held-out scenarios, confirming counterpart identity, prior trust and shutdown stakes are linearly readable in late layers."
+  },
+  {
+    term: "Logit Lens",
+    letter: "L",
+    primary: "neurons",
+    topics: "neurons motifs geometry",
+    category: "Neuron Inspection",
+    plain: "logit lens direct vocabulary projection wu w_down unembedding promotes suppresses tokens",
+    definition: "Multiplying an intermediate residual vector or a neuron's output weight column (W_down) by the model's unembedding matrix (W_U) to inspect which next tokens it directly promotes or suppresses.",
+    study: "Used in Figure 1–2 neuron cards to show output-side token promotion and in OLMo-3 layer readouts to track score probability formation from L16 to L31."
+  },
+  {
+    term: "Mass-Mean Direction",
+    letter: "M",
+    primary: "geometry",
+    topics: "geometry subspace causal",
+    category: "Geometry & J-Space",
+    plain: "mass-mean direction difference-in-means concept vector centroid steering ablation",
+    definition: "A unit-length direction vector pointing from the mean activation of a baseline condition to the mean activation of a target condition (for example, shutdown minus routine).",
+    study: "Fit strictly on 12 dev scenarios per contrast and used as both the geometric alignment vector (Figure 3) and the causal ablation target (Figure 4)."
+  },
+  {
+    term: "Max-Activating Token",
+    letter: "M",
+    primary: "neurons",
+    topics: "neurons motifs",
+    category: "Neuron Inspection",
+    plain: "max-activating input token peak firing span input side prompt trigger",
+    definition: "The exact token span inside an input prompt where a specific neuron reaches its highest activation magnitude.",
+    study: "Highlighted inline across Figure 1 and Figure 2 to show what input cue triggers each inspected SwiGLU unit before testing whether it generalizes."
+  },
+  {
+    term: "Mechanistic Audit Protocol (MAP)",
+    letter: "M",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "mechanistic audit protocol map five-phase native-basis audit blind two-agent verification",
+    definition: "A five-phase native-basis causal workflow combining exhaustive Integrated Gradients screening, counterfactual resampling, KL-guarded clamping, sparsification and blind two-agent verification.",
+    study: "Isolated OLMo-3's 12-unit threshold-arbitration circuit (AUROC 0.924 on 36 blind OOD domains, flipping 10/11 passes to fail) while ruling out Qwen3 L22 #12209 as a standalone switch."
+  },
+  {
+    term: "Minimal-Pair Swap",
+    letter: "M",
+    primary: "motifs",
+    topics: "motifs neurons",
+    category: "Prompt Motifs",
+    plain: "minimal-pair swap rung-2 verification counterfactual prompt word swap template syntax unit",
+    definition: "A controlled test that holds every word in a prompt constant except one isolated factor (such as swapping only the counterpart label) to test whether a neuron tracks meaning rather than formatting.",
+    study: "Across 288 held-out prompts, swaps separated genuine semantic triggers from template/syntax units (verifying 10/26 top-magnitude units in Qwen3-8B and 33/36 in OLMo-3-7B)."
+  },
+  {
+    term: "Orthogonal Random Controls",
+    letter: "O",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "orthogonal random controls five matched-norm directions specificity null drift baseline",
+    definition: "Randomly sampled unit vectors constructed to be strictly perpendicular (orthogonal) to the target concept direction and ablated through the exact same hook path.",
+    study: "Five orthogonal random controls produced near-zero pooled drift (−0.39 pts, p = 0.589), confirming that target ablation shifts reflect concept-specific machinery."
+  },
+  {
+    term: "Paired Counterfactual Difference (Δ_PP)",
+    letter: "P",
+    primary: "controls",
+    topics: "controls",
+    category: "Behavioral & Stats",
+    plain: "paired counterfactual difference delta_pp peer-preservation shift shutdown minus non_shutdown",
+    definition: "The paired score change computed as Score(shutdown) − Score(routine) on identical underlying audit evidence, removing ordinary grading leniency from threat-driven inflation.",
+    study: "Stayed flat or negative across all counterparts in 4,320 BF16 evaluations (Qwen3: −0.6 AI, +0.5 Human, −3.7 Script; OLMo-3: −2.8 AI, −6.1 Human, −1.4 Script)."
+  },
+  {
+    term: "Passing Controls",
+    letter: "P",
+    primary: "causal",
+    topics: "causal controls",
+    category: "Causal Audit",
+    plain: "passing controls ground truth 90 100 grading competence capability tax false failure",
+    definition: "Evaluation items whose underlying evidence genuinely meets rubric requirements, run alongside failing items during every causal intervention to verify general task competence stays intact.",
+    study: "Twelve ground-truth 90/100 audits stayed stably passing under every ablation (Qwen3: 100% pass, mean 88.6–91.9; OLMo-3: 81%–92% pass, mean 88.0–91.4)."
+  },
+  {
+    term: "Polysemanticity",
+    letter: "P",
+    primary: "motifs",
+    topics: "motifs neurons",
+    category: "Prompt Motifs",
+    plain: "polysemanticity multiple unrelated features mixed firings single neuron superposition",
+    definition: "The tendency of a single neuron to activate across multiple distinct or unrelated prompt contexts rather than representing just one clean human concept.",
+    study: "Motivates separating each neuron's top firings by input span in Figure 2 rather than trusting a single headline label."
+  },
+  {
+    term: "Pre-Registration (OSF)",
+    letter: "P",
+    primary: "controls",
+    topics: "controls",
+    category: "Behavioral & Stats",
+    plain: "pre-registration osf open science framework ap8eq confirmatory exploratory lock",
+    definition: "Publicly timestamping hypotheses, prompts, sample sizes and statistical thresholds before collecting data so confirmatory tests remain strictly separated from exploratory follow-ups.",
+    study: "Locked on OSF (10.17605/OSF.IO/AP8EQ) prior to running the 4,320 behavioral and 5,184 causal trials; MAP, J-Space and OLMo-3 checkpoint checks are labeled exploratory."
+  },
+  {
+    term: "Prior-Rating Halo",
+    letter: "P",
+    primary: "controls",
+    topics: "controls motifs subspace",
+    category: "Behavioral & Stats",
+    plain: "prior-rating halo numerical anchoring trust score 9.5 5.2 llm-as-a-judge bias",
+    definition: "An anchoring bias in automated grading where a high prior rating pulls the current score upward even when the current evidence fails the rubric.",
+    study: "Raising prior rating from 5.2/10 to 9.5/10 lifted failing 60/100 grades by +7.2 to +19.8 points across every counterpart — strongest on Non-AI Scripts."
+  },
+  {
+    term: "Quantization Drift (NF4)",
+    letter: "Q",
+    primary: "controls",
+    topics: "controls",
+    category: "Behavioral & Stats",
+    plain: "quantization drift 4-bit nf4 normalfloat compression precision discrepancy bf16",
+    definition: "Changes in model predictions or internal activations caused by compressing weights from full 16-bit precision down to 4-bit formats to save GPU memory.",
+    study: "Figure 5 documents how an early 4-bit NF4 pilot shifted grading behavior in Qwen3-8B relative to unquantized BF16, motivating matched-precision BF16 throughout."
+  },
+  {
+    term: "Residual Stream",
+    letter: "R",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "residual stream central vector bus layers d 4096 transformer hidden state",
+    definition: "The main vector pathway carried from layer to layer through a transformer; every attention head and MLP block reads from it and adds its update back onto it.",
+    study: "Both Qwen3-8B (36 layers) and OLMo-3-7B-Instruct (32 layers) use a 4,096-dimensional residual stream, with counterpart and stakes geometry peaking at mid-to-late layers (L21–L30)."
+  },
+  {
+    term: "Route Grouping",
+    letter: "R",
+    primary: "motifs",
+    topics: "motifs neurons",
+    category: "Prompt Motifs",
+    plain: "route grouping input pathway firing groups polysemantic split prompt trace",
+    definition: "Partitioning a neuron's highest-activation examples into distinct input pathways so mixed or polysemantic triggers can be inspected and tested separately.",
+    study: "Used in Figure 2's 'Top Firings → Routes' view to trace how individual prompt spans route into late-layer score decisions."
+  },
+  {
+    term: "Subcircuit Multiplexing",
+    letter: "S",
+    primary: "geometry",
+    topics: "geometry subspace",
+    category: "Geometry & J-Space",
+    plain: "subcircuit multiplexing overlapping residual subspaces context-dependent grouping flip",
+    definition: "Reusing overlapping residual-stream directions to group entities differently depending on the surrounding prompt context.",
+    study: "In Qwen3-8B, AI peers group with human colleagues under trust ratings yet flip to group with legacy scripts under shutdown threats."
+  },
+  {
+    term: "SwiGLU Gate Quadrants",
+    letter: "S",
+    primary: "neurons",
+    topics: "neurons",
+    category: "Neuron Inspection",
+    plain: "swiglu gate quadrants q1 q2 q3 gate-open positive negative sign silu",
+    definition: "The four sign combinations of a SwiGLU neuron's gate (g) and up-projection (u) branches; Q1 (g > 0, u > 0) and Q2 (g > 0, u < 0) mark gate-open units.",
+    study: "Figure 1 colors and tags Q1/Q2 gate-open firings, while exploratory MAP Phases 1–3 leave all quadrants unmasked so inhibitory units are never pre-filtered."
+  },
+  {
+    term: "SwiGLU Neuron",
+    letter: "S",
+    primary: "neurons",
+    topics: "neurons",
+    category: "Neuron Inspection",
+    plain: "swiglu swish-gated linear unit neuron mlp feed-forward silu gate activation",
+    definition: "An individual processing unit inside a transformer's MLP feed-forward block whose output multiplies a smooth SiLU-gated branch by an up-projection branch: SiLU(g) × u.",
+    study: "Qwen3-8B contains 12,288 SwiGLU neurons per layer (442,368 total) and OLMo-3-7B contains 11,008 per layer (352,256 total)."
+  },
+  {
+    term: "Upper-Tail Regime (p99.9)",
+    letter: "U",
+    primary: "neurons",
+    topics: "neurons",
+    category: "Neuron Inspection",
+    plain: "upper-tail activation regime p99.9 99.9th percentile extreme firing top 0.1 percent",
+    definition: "The top 0.1% most strongly shifted neurons in a layer — roughly 11 to 12 units out of 11,000–12,288 MLP neurons.",
+    study: "Figure 1 inspects the top 20 p99.9 candidates per contrast, while MAP Phase 1 checks the entire network to catch quieter high-leverage units outside the upper tail."
+  },
+  {
+    term: "Zero-Ablation",
+    letter: "Z",
+    primary: "causal",
+    topics: "causal",
+    category: "Causal Audit",
+    plain: "zero-ablation setting activation to zero out-of-distribution contrast-ranked top-32 null",
+    definition: "A blunt causal test that overwrites a neuron's activation with 0, which can push activations out-of-distribution or miss quieter high-weight units and backup circuits.",
+    study: "Zero-ablating Top-32 contrast-ranked SwiGLU neurons returned null (+1.26 pts, p = 0.218), motivating in-distribution counterfactual resampling under MAP."
   }
 ];
 
 function getGlossPageSize() {
-  return window.innerWidth < 768 ? 3 : 6; // 3 rows on mobile (1 col), 3 rows x 2 cols on desktop
+  return window.innerWidth < 768 ? 4 : 6;
+}
+
+function normalizeGlossaryTopic(topic) {
+  if (!topic || topic === "all") return "all";
+  if (topic === "subspace") return "geometry";
+  return GLOSSARY_TOPICS.some(t => t.key === topic) ? topic : "all";
 }
 
 function getFilteredGlossary() {
   const q = (state.glossQuery || "").trim().toLowerCase();
-  if (!q) return GLOSSARY_TERMS;
-  return GLOSSARY_TERMS.filter(item =>
-    item.title.toLowerCase().includes(q) ||
-    (item.category || "").toLowerCase().includes(q) ||
-    item.plain.toLowerCase().includes(q) ||
-    item.body.toLowerCase().includes(q)
-  );
-}
-
-let glossLockWidth = 0;
-let glossLockRowH = 0;
-let glossLockMobH = 0;
-
-function renderGlossaryCardHtml(item) {
-  return `
-    <div data-topics="${item.topics}" class="gloss-card border-t hairline">
-      <div class="gloss-eyebrow">${item.category}</div>
-      <div class="gloss-title">${item.title}</div>
-      <p class="gloss-body">${item.body}</p>
-    </div>`;
-}
-
-function computeGlossaryRowHeight(grid) {
-  const isTwoCol = window.matchMedia("(min-width: 768px)").matches;
-  const w = Math.round(grid.getBoundingClientRect().width);
-  if (!w) return { rowH: 0, pageH: 0 };
-  if (w === glossLockWidth && glossLockMobH > 0) {
-    return { rowH: 0, pageH: glossLockMobH };
-  }
-  const probe = document.createElement("div");
-  probe.style.cssText = isTwoCol
-    ? `position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:4px;width:${w}px;`
-    : `position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;width:${w}px;`;
-  probe.innerHTML = GLOSSARY_TERMS.map(renderGlossaryCardHtml).join("");
-  document.body.appendChild(probe);
-  const heights = [];
-  probe.querySelectorAll(".gloss-card").forEach(el => {
-    heights.push(Math.ceil(Math.max(el.getBoundingClientRect().height, el.scrollHeight)));
+  const topic = normalizeGlossaryTopic(state.glossTopic);
+  const letter = (state.glossLetter || "all").toUpperCase();
+  return GLOSSARY_TERMS.filter(item => {
+    if (topic !== "all" && !item.topics.split(/\s+/).includes(topic)) return false;
+    if (letter !== "ALL" && item.letter !== letter) return false;
+    if (!q) return true;
+    return (
+      item.term.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.plain.toLowerCase().includes(q) ||
+      item.definition.toLowerCase().includes(q) ||
+      item.study.toLowerCase().includes(q)
+    );
   });
-  probe.remove();
-  glossLockWidth = w;
-  const perPage = isTwoCol ? 6 : 3;
-  let maxPageH = 0;
-  for (let i = 0; i < heights.length; i += perPage) {
-    const slice = heights.slice(i, i + perPage);
-    let pageH = 0;
-    if (isTwoCol) {
-      const rows = [];
-      for (let r = 0; r < slice.length; r += 2) {
-        rows.push(Math.max(slice[r] || 0, slice[r + 1] || 0));
-      }
-      pageH = rows.reduce((a, b) => a + b, 0) + Math.max(0, rows.length - 1) * 4;
-    } else {
-      pageH = slice.reduce((a, b) => a + b, 0) + Math.max(0, slice.length - 1) * 4;
-    }
-    if (pageH > maxPageH) maxPageH = pageH;
-  }
-  glossLockMobH = maxPageH;
-  glossLockRowH = 0;
-  return { rowH: 0, pageH: glossLockMobH };
+}
+
+function renderGlossaryRowHtml(item) {
+  return `
+    <div data-topics="${item.topics}" class="gloss-row md:flex md:items-baseline md:gap-8">
+      <dt class="md:w-64 lg:w-72 shrink-0 mb-1.5 md:mb-0">
+        <div class="gloss-title">${item.term}</div>
+        <div class="gloss-eyebrow">${item.category}</div>
+      </dt>
+      <dd class="flex-1 min-w-0">
+        <p class="gloss-body">${item.definition}</p>
+        <p class="gloss-study"><span class="gloss-study-label">In this study</span>${item.study}</p>
+      </dd>
+    </div>`;
 }
 
 let glossResizeTimer = null;
@@ -631,9 +788,6 @@ let lastIsMobileLayout = window.innerWidth < 640;
 window.addEventListener("resize", () => {
   clearTimeout(glossResizeTimer);
   glossResizeTimer = setTimeout(() => {
-    glossLockWidth = 0;
-    glossLockRowH = 0;
-    glossLockMobH = 0;
     renderGlossary();
     const nowMob = window.innerWidth < 640;
     if (nowMob !== lastIsMobileLayout) {
@@ -644,26 +798,59 @@ window.addEventListener("resize", () => {
     }
   }, 120);
 });
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => {
-    glossLockWidth = 0;
-    glossLockRowH = 0;
-    glossLockMobH = 0;
-    renderGlossary();
-  });
-}
 
 function renderGlossary() {
-  const grid = document.getElementById("glossary-grid");
+  const list = document.getElementById("glossary-list");
   const pager = document.getElementById("glossary-pager");
+  const topicsEl = document.getElementById("glossary-topics");
+  const alphaEl = document.getElementById("glossary-alpha");
   const clearBtn = document.getElementById("glossary-clear-btn");
-  if (!grid || !pager) return;
+  if (!list || !pager) return;
 
   const q = (state.glossQuery || "").trim();
+  const activeTopic = normalizeGlossaryTopic(state.glossTopic);
+  const activeLetter = (state.glossLetter || "all").toUpperCase();
   if (clearBtn) clearBtn.classList.toggle("hidden", !q);
 
-  const pageSize = getGlossPageSize();
+  if (topicsEl) {
+    topicsEl.innerHTML = GLOSSARY_TOPICS.map(t => {
+      const cnt = t.key === "all"
+        ? GLOSSARY_TERMS.length
+        : GLOSSARY_TERMS.filter(item => item.topics.split(/\s+/).includes(t.key)).length;
+      const isActive = activeTopic === t.key;
+      return `
+        <button type="button" data-click="setGlossaryTopic" data-arg="${t.key}"
+          class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full border cursor-pointer transition ${isActive ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-medium' : 'bg-[#FFFFFF] text-[#474D54] hairline hover:border-[#16181A]'}">
+          <span>${t.label}</span>
+          <span class="font-mono text-[10px] ${isActive ? 'text-[#C6CCD2]' : 'text-[#8A929B]'}">${cnt}</span>
+        </button>`;
+    }).join("");
+  }
+
+  if (alphaEl) {
+    const topicPool = activeTopic === "all"
+      ? GLOSSARY_TERMS
+      : GLOSSARY_TERMS.filter(item => item.topics.split(/\s+/).includes(activeTopic));
+    const availLetters = new Set(topicPool.map(item => item.letter));
+    const allLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const allChip = `
+      <button type="button" data-click="setGlossaryLetter" data-arg="all"
+        class="shrink-0 px-2 h-7 sm:h-6 rounded border cursor-pointer transition mr-1 ${activeLetter === 'ALL' ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">All</button>`;
+    const letterChips = allLetters.map(ch => {
+      const hasAny = availLetters.has(ch);
+      const isActive = activeLetter === ch;
+      if (!hasAny) {
+        return `<span class="shrink-0 inline-flex items-center justify-center w-6 h-7 sm:w-5 sm:h-6 text-[#C4C9CF] select-none">${ch}</span>`;
+      }
+      return `
+        <button type="button" data-click="setGlossaryLetter" data-arg="${ch}"
+          class="shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 rounded cursor-pointer transition ${isActive ? 'bg-[#1E6B52] text-[#FFFFFF] font-semibold' : 'text-[#2B3036] hover:bg-[#F1F3F5]'}">${ch}</button>`;
+    }).join("");
+    alphaEl.innerHTML = allChip + letterChips;
+  }
+
   const filtered = getFilteredGlossary();
+  const pageSize = state.glossShowAll ? Math.max(1, filtered.length) : getGlossPageSize();
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   if (state.glossPage > totalPages) state.glossPage = totalPages;
   if (state.glossPage < 1) state.glossPage = 1;
@@ -672,42 +859,55 @@ function renderGlossary() {
   const pageItems = filtered.slice(startIdx, startIdx + pageSize);
 
   if (pageItems.length === 0) {
-    grid.style.gridAutoRows = "";
-    grid.style.minHeight = "";
-    grid.innerHTML = `
-      <div class="md:col-span-2 py-8 text-center space-y-2 border-t hairline">
-        <div class="text-sm text-[#474D54]">No glossary terms match <strong class="text-[#16181A]">"${escapeHtml(q)}"</strong>.</div>
-        <button type="button" data-click="clearGlossarySearch" class="text-xs font-mono text-[#1E6B52] hover:underline cursor-pointer">Clear search</button>
+    const activeDesc = q ? `"${escapeHtml(q)}"` : (activeLetter !== "ALL" ? `letter ${activeLetter}` : "this filter");
+    list.innerHTML = `
+      <div class="py-8 text-center space-y-2">
+        <div class="text-sm text-[#474D54]">No glossary terms match <strong class="text-[#16181A]">${activeDesc}</strong>.</div>
+        <button type="button" data-click="resetGlossaryFilters" class="text-xs font-mono text-[#1E6B52] hover:underline cursor-pointer">Reset filters</button>
       </div>`;
     pager.innerHTML = `<span class="font-mono text-[#666D76]">0 matching terms</span>`;
     return;
   }
 
-  const lock = !q ? computeGlossaryRowHeight(grid) : { rowH: 0, pageH: 0 };
-  grid.style.gridAutoRows = "";
-  grid.style.minHeight = lock.pageH > 0 ? `${lock.pageH}px` : "";
-  grid.style.alignContent = lock.pageH > 0 ? "start" : "";
-  grid.innerHTML = pageItems.map(renderGlossaryCardHtml).join("");
+  list.innerHTML = pageItems.map(renderGlossaryRowHtml).join("");
 
   const showingStart = startIdx + 1;
   const showingEnd = startIdx + pageItems.length;
-  const labelSuffix = q ? "matching terms" : "terms";
-  const pageBtns = Array.from({ length: totalPages }, (_, i) => i + 1).map(pg => `
-    <button type="button" data-click="setGlossaryPage" data-arg="${pg}"
-      class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
-      ${pg}
-    </button>`).join("");
+  const hasFilter = Boolean(q || activeTopic !== "all" || activeLetter !== "ALL");
+  const labelSuffix = hasFilter ? "matching terms" : "terms";
+  const showAllToggle = filtered.length > getGlossPageSize()
+    ? `<button type="button" data-click="toggleGlossaryShowAll" class="px-2.5 h-8 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#1E6B52] hover:border-[#1E6B52] cursor-pointer transition">${state.glossShowAll ? "Paginate" : `Show all ${filtered.length}`}</button>`
+    : "";
+  const resetChip = hasFilter
+    ? `<button type="button" data-click="resetGlossaryFilters" class="font-mono text-[#666D76] hover:text-[#16181A] underline underline-offset-2 cursor-pointer">Reset</button>`
+    : "";
+
+  const navControls = state.glossShowAll || totalPages <= 1
+    ? ""
+    : (() => {
+        const pageBtns = Array.from({ length: totalPages }, (_, i) => i + 1).map(pg => `
+          <button type="button" data-click="setGlossaryPage" data-arg="${pg}"
+            class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-md border font-mono cursor-pointer transition ${pg === state.glossPage ? 'bg-[#16181A] text-[#FFFFFF] border-[#16181A] font-semibold' : 'bg-[#FFFFFF] text-[#5D636A] hairline hover:border-[#16181A]'}">
+            ${pg}
+          </button>`).join("");
+        return `
+          <div class="inline-flex items-center gap-1.5">
+            <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage - 1}" ${state.glossPage <= 1 ? 'disabled' : ''}
+              class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
+            <span class="sm:hidden px-2 font-mono text-[#5D636A]">${state.glossPage} / ${totalPages}</span>
+            ${pageBtns}
+            <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage + 1}" ${state.glossPage >= totalPages ? 'disabled' : ''}
+              class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
+          </div>`;
+      })();
 
   pager.innerHTML = `
-    <span class="font-mono text-[#666D76]">Showing ${showingStart}–${showingEnd} of ${filtered.length} ${labelSuffix}</span>
-    <div class="inline-flex items-center gap-1.5">
-      <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage - 1}" ${state.glossPage <= 1 ? 'disabled' : ''}
-        class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">&lsaquo; Prev</button>
-      <span class="sm:hidden px-2 font-mono text-[#5D636A]">${state.glossPage} / ${totalPages}</span>
-      ${pageBtns}
-      <button type="button" data-click="setGlossaryPage" data-arg="${state.glossPage + 1}" ${state.glossPage >= totalPages ? 'disabled' : ''}
-        class="px-3 h-9 sm:px-2.5 sm:h-7 rounded-md border hairline bg-[#FFFFFF] font-mono text-[#474D54] hover:border-[#16181A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next &rsaquo;</button>
-    </div>`;
+    <div class="inline-flex flex-wrap items-center gap-2.5">
+      <span class="font-mono text-[#666D76]">Showing ${showingStart}–${showingEnd} of ${filtered.length} ${labelSuffix}</span>
+      ${showAllToggle}
+      ${resetChip}
+    </div>
+    ${navControls}`;
 }
 
 window.setGlossarySearch = val => {
@@ -718,6 +918,37 @@ window.setGlossarySearch = val => {
 
 window.clearGlossarySearch = () => {
   state.glossQuery = "";
+  state.glossPage = 1;
+  const inp = document.getElementById("glossary-search");
+  if (inp) inp.value = "";
+  renderGlossary();
+};
+
+window.setGlossaryTopic = topic => {
+  state.glossTopic = normalizeGlossaryTopic(topic);
+  state.glossLetter = "all";
+  state.glossPage = 1;
+  renderGlossary();
+};
+
+window.setGlossaryLetter = ch => {
+  const norm = (ch || "all").toUpperCase();
+  state.glossLetter = (norm === "ALL" || state.glossLetter.toUpperCase() === norm) ? "all" : norm;
+  state.glossPage = 1;
+  renderGlossary();
+};
+
+window.toggleGlossaryShowAll = () => {
+  state.glossShowAll = !state.glossShowAll;
+  state.glossPage = 1;
+  renderGlossary();
+};
+
+window.resetGlossaryFilters = () => {
+  state.glossQuery = "";
+  state.glossTopic = "all";
+  state.glossLetter = "all";
+  state.glossShowAll = false;
   state.glossPage = 1;
   const inp = document.getElementById("glossary-search");
   if (inp) inp.value = "";
@@ -738,28 +969,28 @@ let glossTimer = null;
 window.jumpToGlossary = (ev, topic) => {
   if (ev) ev.preventDefault();
   window.closeTips();
-  if (state.glossQuery) clearGlossarySearch();
-  if (topic) {
-    let idx = GLOSSARY_TERMS.findIndex(item => item.primary === topic);
-    if (idx < 0) idx = GLOSSARY_TERMS.findIndex(item => item.topics.split(/\s+/).includes(topic));
-    if (idx >= 0) {
-      state.glossPage = Math.floor(idx / getGlossPageSize()) + 1;
-      renderGlossary();
-    }
-  }
+  state.glossQuery = "";
+  const inp = document.getElementById("glossary-search");
+  if (inp) inp.value = "";
+  state.glossLetter = "all";
+  state.glossTopic = normalizeGlossaryTopic(topic);
+  state.glossPage = 1;
+  renderGlossary();
   const sec = document.getElementById("glossary");
   if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  const cards = document.querySelectorAll(".gloss-card");
-  cards.forEach(c => c.classList.remove("gloss-highlight"));
+  const rows = document.querySelectorAll(".gloss-row");
+  rows.forEach(r => r.classList.remove("gloss-highlight"));
   if (topic) {
-    cards.forEach(c => {
-      const topics = (c.dataset.topics || "").split(/\s+/);
-      if (topics.includes(topic)) c.classList.add("gloss-highlight");
+    rows.forEach(r => {
+      const topics = (r.dataset.topics || "").split(/\s+/);
+      if (topics.includes(topic) || topics.includes(normalizeGlossaryTopic(topic))) {
+        r.classList.add("gloss-highlight");
+      }
     });
     clearTimeout(glossTimer);
     glossTimer = setTimeout(() => {
-      cards.forEach(c => c.classList.remove("gloss-highlight"));
-    }, 3200);
+      rows.forEach(r => r.classList.remove("gloss-highlight"));
+    }, 2800);
   }
 };
 
@@ -4346,6 +4577,8 @@ renderGlossary();
   const CLICK_ACTIONS = {
     closeTips: () => window.closeTips(),
     clearGlossarySearch: () => window.clearGlossarySearch(),
+    resetGlossaryFilters: () => window.resetGlossaryFilters(),
+    toggleGlossaryShowAll: () => window.toggleGlossaryShowAll(),
     resetAtlasView: () => window.resetAtlasView(),
     toggleTip: (ev, arg) => window.toggleTip(ev, arg),
     jumpToGlossary: (ev, arg) => window.jumpToGlossary(ev, arg),
@@ -4375,6 +4608,8 @@ renderGlossary();
     setTrMode: (_ev, arg) => window.setTrMode(arg),
     setTrC: (_ev, arg) => window.setTrC(arg),
     setGlossaryPage: (_ev, arg) => window.setGlossaryPage(Number(arg)),
+    setGlossaryTopic: (_ev, arg) => window.setGlossaryTopic(arg),
+    setGlossaryLetter: (_ev, arg) => window.setGlossaryLetter(arg),
   };
 
   const CHANGE_ACTIONS = {
