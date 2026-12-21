@@ -59,12 +59,13 @@
     "kind": {
       "experiment": "Experimento",
       "paper": "Artículo",
-      "dataset": "Conjunto de datos"
+      "dataset": "Conjunto de datos",
+      "tool": "Herramienta"
     },
     "status": {
       "inProgress": "En curso",
       "prereg": "Prerregistro",
-      "mar2026": "Mar 2026"
+      "interactive": "Interactivo"
     },
     "readTime": {
       "2min": "~2 min de lectura",
@@ -75,11 +76,10 @@
     "c1Summary": "Mapeando direcciones internas y neuronas SwiGLU detrás de la inflación de puntajes ante amenazas en pares de IA, colegas humanos y software heredado.",
     "c2Title": "Cómo el Idioma, el Código y el Interlocutor Moldean los Modelos del Mundo de la IA",
     "c2Summary": "Evaluando si hechos idénticos alteran los juicios conductuales y representaciones internas de un modelo de IA según el idioma, el protocolo y el interlocutor.",
-    "c3Title": "El Fantasma en el Interruptor: la IA Cuántica y la Muerte del «Porque»",
-    "c3Summary": "Examinando la contextualidad de Bell-Kochen-Specker para mostrar por qué el alineamiento cuántico opaco separa el logro de objetivos de la autoría humana, proponiendo Santuarios Clásicos.",
-    "c4Title": "Conjunto de Datos sobre Relatividad Lingüística y del Interlocutor en Modelos del Mundo",
-    "c4Summary": "Conjunto de datos inicial de código abierto (b4b-2026-01) con escenarios sintéticos en siete medios (M1–M7) y cuatro perfiles de interlocutor para calibración.",
+    "c3Title": "Autopreservación de Pares: Explorador Interactivo de Neuronas",
+    "c3Summary": "Inspecciona neuronas SwiGLU activadas, motivos de entrada, geometría por capas, ablaciones causales y auditorías en Qwen3-8B y OLMo-3-7B del experimento b4b-2026-02.",
     "readMore": "Leer más →",
+    "openExplorer": "Abrir explorador →",
     "emptyTitle": "Aún no hay publicaciones en esta categoría",
     "emptyDesc": "Aquí se archivan conjuntos de datos abiertos, prototipos de monitoreo y artefactos de replicación a medida que cada estudio completa su divulgación responsable.",
     "showFeatured": "Ver investigación destacada"

@@ -59,12 +59,13 @@
     "kind": {
       "experiment": "Experiment",
       "paper": "Paper",
-      "dataset": "Dataset"
+      "dataset": "Dataset",
+      "tool": "Tool"
     },
     "status": {
       "inProgress": "In Progress",
       "prereg": "Pre-Registration",
-      "mar2026": "Mar 2026"
+      "interactive": "Interactive"
     },
     "readTime": {
       "2min": "~2 min read",
@@ -75,11 +76,10 @@
     "c1Summary": "Mapping internal circuits and SwiGLU neurons behind threat-driven score inflation across AI peers, human colleagues and legacy software—and testing removal.",
     "c2Title": "How Language, Code and Counterpart Shape AI World Models",
     "c2Summary": "Testing whether identical facts shift an AI model’s behavioral judgments and internal representations across languages, protocols and counterpart entities.",
-    "c3Title": "Ghost at the Switch: Quantum AI and the Death of “Because”",
-    "c3Summary": "Examining Bell-Kochen-Specker contextuality to show why opaque quantum alignment severs goal success from human authorship, arguing for Classical Sanctuaries.",
-    "c4Title": "Linguistic & Counterpart World-Model Relativity Dataset",
-    "c4Summary": "Open-source starter dataset (b4b-2026-01) pairing synthetic world-state scenarios across seven mediums (M1–M7) and four counterpart wrappers for calibration.",
+    "c3Title": "Inside Peer-Preservation: Interactive Neuron Explorer",
+    "c3Summary": "Inspect activated SwiGLU neurons, prompt motifs, layer geometry, causal ablations and audits across Qwen3-8B and OLMo-3-7B in the b4b-2026-02 experiment.",
     "readMore": "Read More →",
+    "openExplorer": "Open Explorer →",
     "emptyTitle": "No items published in this category yet",
     "emptyDesc": "Open datasets, monitoring prototypes and replication artifacts are archived here as each study completes responsible disclosure.",
     "showFeatured": "Show Featured Research"

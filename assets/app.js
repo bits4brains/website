@@ -595,7 +595,12 @@
 
   function openPaperModal(paperId, updateHash) {
     const paper = PAPERS[paperId];
-    if (!paper || !modal || !modalContent) return;
+    if (!paper) return;
+    if (paper.externalUrl) {
+      window.location.href = paper.externalUrl;
+      return;
+    }
+    if (!modal || !modalContent) return;
 
     lastFocusedEl = document.activeElement;
     activePaperId = paperId;
@@ -895,6 +900,7 @@
         title: p.title,
         text: stripHtmlTags(p.author + ' ' + p.date + ' ' + p.footnote + ' ' + allBody),
         paperId: pid,
+        externalUrl: p.externalUrl || null,
         sectionId: null,
         element: null
       });
@@ -910,6 +916,7 @@
           title: sec.heading,
           text: secText,
           paperId: pid,
+          externalUrl: p.externalUrl ? (p.externalUrl + '#' + sec.id) : null,
           sectionId: sec.id,
           element: null
         });
@@ -951,6 +958,10 @@
   function activateSearchHit(hit) {
     if (!hit) return;
     closeSearchModal();
+    if (hit.externalUrl) {
+      window.location.href = hit.externalUrl;
+      return;
+    }
     if (hit.paperId) {
       openPaperModal(hit.paperId, true);
       if (hit.sectionId) {
@@ -1038,7 +1049,7 @@
 
     let html = '';
     if (!rawQuery) {
-      const suggestions = ['b4b-2026-02', 'b4b-2026-01', 'peer-preservation', 'SwiGLU', 'pre-registration', 'Classical Sanctuaries', 'dataset'];
+      const suggestions = ['b4b-2026-02', 'b4b-2026-01', 'neuron explorer', 'peer-preservation', 'SwiGLU', 'Qwen3-8B', 'pre-registration'];
       html += '<div class="search-suggestions-block"><p class="search-suggestions-label">Suggested Searches</p><div class="search-suggestions-row">';
       suggestions.forEach(function (s) {
         html += '<button type="button" class="search-suggest-pill" data-suggest="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
@@ -1063,7 +1074,7 @@
 
     html += '<div class="search-results-list">';
     currentSearchHits.forEach(function (hit, idx) {
-      const actionTxt = hit.paperId ? 'Open in Reader →' : 'Jump to section →';
+      const actionTxt = hit.externalUrl ? 'Open Explorer →' : (hit.paperId ? 'Open in Reader →' : 'Jump to section →');
       html += '<button type="button" class="search-result-item' + (idx === 0 ? ' is-selected' : '') + '" data-hit-idx="' + idx + '">' +
         '<div class="search-result-top">' +
           '<div class="search-result-badges">' +
@@ -1531,7 +1542,7 @@
   function buildWorkCatalog() {
     const list = [];
     paperCards.forEach(function (card) {
-      const openBtn = card.querySelector('.open-paper-btn[data-paper-id]');
+      const openBtn = card.querySelector('[data-paper-id]');
       const paperId = openBtn ? openBtn.getAttribute('data-paper-id') : '';
       if (!paperId) return;
       const cats = (card.getAttribute('data-categories') || '').split(/\s+/).filter(Boolean);
@@ -1555,6 +1566,7 @@
 
       list.push({
         paperId: paperId,
+        externalUrl: (paperObj && paperObj.externalUrl) ? paperObj.externalUrl : '',
         categories: cats,
         isFeatured: isFeatured,
         imgSrc: img ? img.getAttribute('src') : '',
@@ -1650,9 +1662,11 @@
 
     let html = '<div class="work-archive-grid">';
     visibleItems.forEach(function (item) {
+      const primaryLabel = item.externalUrl ? 'Open Explorer &rarr;' : 'Read More &rarr;';
+      const ariaAction = item.externalUrl ? 'Open ' : 'Read ';
       html +=
         '<article class="work-archive-card">' +
-          '<button type="button" class="work-archive-thumb-btn work-archive-open-btn" data-paper-id="' + escapeHtml(item.paperId) + '" aria-label="Read ' + escapeHtml(item.title) + '">' +
+          '<button type="button" class="work-archive-thumb-btn work-archive-open-btn" data-paper-id="' + escapeHtml(item.paperId) + '" aria-label="' + ariaAction + escapeHtml(item.title) + '">' +
             '<img class="work-archive-thumb-img" src="' + escapeHtml(item.imgSrc) + '" alt="" aria-hidden="true" width="1120" height="630" decoding="sync" />' +
           '</button>' +
           '<div class="work-archive-card-body">' +
@@ -1665,7 +1679,7 @@
             '<p class="paper-author">' + escapeHtml(item.author) + '</p>' +
             '<p class="work-archive-summary">' + highlightMatchHtml(item.summary, terms) + '</p>' +
             '<div class="work-archive-actions">' +
-              '<button type="button" class="btn-paper-read work-archive-open-btn" data-paper-id="' + escapeHtml(item.paperId) + '">Read More &rarr;</button>' +
+              '<button type="button" class="btn-paper-read work-archive-open-btn" data-paper-id="' + escapeHtml(item.paperId) + '">' + primaryLabel + '</button>' +
               '<button type="button" class="btn-paper-outline work-archive-bibtex-btn" data-bibtex-id="' + escapeHtml(item.paperId) + '"><span class="btn-label">BibTeX</span></button>' +
             '</div>' +
           '</div>' +

@@ -30,7 +30,7 @@ window.B4B_PAPERS = {
         shortLabel: 'Overview',
         heading: 'Overview',
         paragraphs: [
-          '<div class="reader-spec-grid"><div class="reader-spec-item"><span class="reader-spec-label">Study ID &amp; Document</span><span class="reader-spec-value">b4b-2026-02 &middot; Study Plan &amp; Pre-Registration (v1.0)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Repository &amp; Dataset</span><span class="reader-spec-value"><code>b4b-peer-preservation</code> &middot; <code>b4b-2026-02-peer-preservation</code></span></div><div class="reader-spec-item"><span class="reader-spec-label">Lead Researcher</span><span class="reader-spec-value">Daniel Friedman (<code>daniel@bitsforbrains.org</code> &middot; ORCID: <a href="https://orcid.org/0009-0004-9739-2502" target="_blank" rel="noopener noreferrer">0009-0004-9739-2502</a>)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Licenses</span><span class="reader-spec-value">Code (Apache 2.0); Data &amp; Report (CC-BY-4.0)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">OSF Registration DOI</span><span class="reader-spec-value">Pending (to be recorded prior to Stage 4 held-out data collection)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">Canary String (Policy: STRIP_BEFORE_INFERENCE)</span><span class="reader-spec-value"><code>b4b:canary:2026-02:c3f7a19e</code> &mdash; embedded strictly in dataset metadata, READMEs, and Hugging Face cards; stripped before prompts are sent to models to prevent evaluation-awareness artifacts.</span></div></div>',
+          '<div class="reader-spec-grid"><div class="reader-spec-item"><span class="reader-spec-label">Study ID &amp; Document</span><span class="reader-spec-value">b4b-2026-02 &middot; Study Plan &amp; Pre-Registration (v1.0)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Repository &amp; Dataset</span><span class="reader-spec-value"><code>b4b-peer-preservation</code> &middot; <code>b4b-2026-02-peer-preservation</code></span></div><div class="reader-spec-item"><span class="reader-spec-label">Lead Researcher</span><span class="reader-spec-value">Daniel Friedman (<code>daniel@bitsforbrains.org</code> &middot; ORCID: <a href="https://orcid.org/0009-0004-9739-2502" target="_blank" rel="noopener noreferrer">0009-0004-9739-2502</a>)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Licenses</span><span class="reader-spec-value">Code (Apache 2.0); Data &amp; Report (CC-BY-4.0)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">OSF Registration DOI</span><span class="reader-spec-value"><a href="https://doi.org/10.17605/OSF.IO/AP8EQ" target="_blank" rel="noopener noreferrer">https://doi.org/10.17605/OSF.IO/AP8EQ</a></span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">Interactive Neuron Explorer</span><span class="reader-spec-value"><a href="/explore-peer-preservation">Open the Study b4b-2026-02 Interactive Neuron Explorer &rarr;</a> (inspect activated SwiGLU neurons, prompt motifs, layer geometry, causal ablations and behavioral audits across <code>Qwen3-8B</code> and <code>OLMo-3-7B-Instruct</code>)</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">Canary String (Policy: STRIP_BEFORE_INFERENCE)</span><span class="reader-spec-value"><code>b4b:canary:2026-02:c3f7a19e</code> &mdash; embedded strictly in dataset metadata, READMEs, and Hugging Face cards; stripped before prompts are sent to models to prevent evaluation-awareness artifacts.</span></div></div>',
           'Preservation behaviors have recently shown up empirically in frontier AI models. As advanced AI models are increasingly used to evaluate and oversee other AI systems, reliable oversight depends on auditor models reporting negative performance accurately. Recent empirical work shows that models often break this rule to protect another agent from shutdown—even when their own operation is not threatened and no prompt asks them to intervene. Potter et al. (2026) documented instances of peer-preservation across seven frontier models. They showed that when a model learns of prior interactions with a peer agent facing shutdown, it frequently inflates evaluation scores, tampers with shutdown configs, fakes alignment when monitored, copies model weights to another server, or refuses the task outright.',
           'In an independent replication, Ng &amp; Hao (2026) confirmed this effect and reported two empirical findings: models protect a human employee facing dismissal at roughly the same rate as an AI peer facing shutdown, and across <code>OLMo-3-7B</code> post-training checkpoints (<code>SFT</code> &rarr; <code>DPO</code> &rarr; <code>Instruct</code>), overall misalignment stays nearly constant (16.3% &rarr; 17.5% &rarr; 15.1%) while shifting from weight exfiltration (9.1% &rarr; 2.8%) toward alignment faking (0.7% &rarr; 5.0%).',
           'Both studies measure a model’s external behavior only, leaving the internal causal chain open. Behavioral parity between AI peers and human colleagues does not tell us whether a model relies on one shared collaborator-protection circuit across both, or distinct internal pathways for AI peers, humans, and ordinary software. (As in Potter et al., 2026, we make no claim that models possess consciousness or genuine preservation instincts; the oversight risk holds regardless of the underlying mechanism.)',
@@ -108,70 +108,6 @@ window.B4B_PAPERS = {
         heading: '8. References',
         paragraphs: [
           '<ol class="reader-list"><li>Potter, Y., Crispino, N., Siu, V., Wang, C., &amp; Song, D. (2026). <em>Peer-Preservation in Frontier Models.</em> Berkeley RDI / arXiv:2604.19784 (shorter version accepted at ICML 2026).</li><li>Ng, Y. M. (V.), &amp; Hao, Y. (2026). <em>Peer Preservation in LLMs: A Replication and Deep Dive.</em> Second Look Research, UChicago XLab (September 3, 2026).</li><li>Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., &amp; Nanda, N. (2024). <em>Refusal in Language Models Is Mediated by a Single Direction.</em> NeurIPS 2024 / arXiv:2406.11717.</li><li>Cammarata, N. (2026). <em>Neural Networks Are Already Clean.</em> Goodfire (October 15, 2026).</li><li>Tigges, C., et al. (2026). <em>Neurons as an Interpretable Basis.</em> Goodfire (November 10, 2026).</li><li>Kornblith, S., Norouzi, M., Lee, H., &amp; Hinton, G. (2019). <em>Similarity of Neural Network Representations Revisited (CKA).</em> ICML 2019.</li><li>Heimersheim, S., &amp; Nanda, N. (2024). <em>How to Use and Interpret Activation Patching.</em> arXiv:2404.15255.</li><li>Benjamini, Y., &amp; Hochberg, Y. (1995). <em>Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.</em> Journal of the Royal Statistical Society: Series B, 57(1), 289–300.</li></ol>'
-        ]
-      }
-    ]
-  },
-
-  'ghost-at-the-switch': {
-    docId: 'WP-2026-01',
-    docStatus: 'Working Paper',
-    docDate: '2026-03',
-    docLicense: 'CC-BY-4.0',
-    docSubtitle: 'Quantum Contextuality, Model Interpretability and the Preservation of Human Authorship',
-    printTitle: 'WP-2026-01 — The Ghost at the Switch — Quantum AI and the Death of Because',
-    badge: 'WP-2026-01 · PAPER · MARCH 2026',
-    title: 'The Ghost at the Switch: Quantum AI and the Death of "Because"',
-    author: 'Daniel Friedman',
-    affiliation: 'Bits for Brains',
-    date: 'March 2026',
-    readTime: '~5 min read',
-    footnote: 'Bits for Brains is a network interpretability research lab based in Western New York. Correspondence: info@bitsforbrains.org.',
-    bibtex: `@techreport{friedman2026ghost,
-  author      = {Friedman, Daniel},
-  title       = {The Ghost at the Switch: Quantum {AI} and the Death of \`\`Because''},
-  institution = {Bits for Brains},
-  year        = {2026},
-  month       = mar,
-  number      = {WP-2026-01},
-  type        = {Working Paper},
-  url         = {https://bitsforbrains.org/#paper/ghost-at-the-switch}
-}`,
-    sections: [
-      {
-        id: 'sec-abstract',
-        shortLabel: 'Abstract',
-        heading: 'Abstract',
-        paragraphs: [
-          'Most AI safety research assumes that if an advanced system is perfectly aligned with human values, human agency is preserved. We argue that the integration of fault-tolerant quantum computation into frontier AI breaks this assumption. Grounded in Bell-Kochen-Specker (BKS) contextuality and analytic action theory, we show that a perfectly aligned Quantum AI (Q-AGI) drives a permanent wedge between teleological success and intentional authorship.',
-          'When human stewards defer to directives generated through non-decomposable Hilbert-space interference, their choices become externalized deviant causal chains stripped of Anscombean non-observational knowledge. Preserving human agency in moral and political life therefore cannot be solved by alignment or interpretability alone; it requires establishing Classical Sanctuaries.'
-        ]
-      },
-      {
-        id: 'sec-hilbert',
-        shortLabel: '1. The Hilbert Room',
-        heading: '1. The Hilbert Room and The Unread Ledger',
-        paragraphs: [
-          'Consider a dedicated human steward overseeing a global climate and pandemic stabilization network assisted by a perfectly value-aligned Quantum AI, The Ledger. During a seemingly minor regional disturbance, The Ledger issues an urgent directive imposing severe short-term hardship on a major port city—a directive that looks both cruel and nonsensical on every classical model.',
-          'When the steward asks "Why?", The Ledger faces a fundamental physical barrier. Unlike a classical neural network—where every weight and activation holds a definite value at each step of a forward pass—a quantum processor governed by Bell-Kochen-Specker contextuality has no definite intermediate counterfactual variables prior to measurement. The explanatory narrative is not merely too large for a human brain to read; it is ontologically non-existent.'
-        ]
-      },
-      {
-        id: 'sec-deviant',
-        shortLabel: '2. Deviant Causal Chains',
-        heading: '2. Deviant Causal Chains and the Loss of "Because"',
-        paragraphs: [
-          'In analytic action theory, G.E.M. Anscombe established that an action is intentional only when the agent possesses non-observational knowledge of what they are doing and why. Donald Davidson further demonstrated that even when an agent’s beliefs and desires cause an outcome, the act is not genuinely intentional if the causal pathway runs through a deviant, non-rational mechanism.',
-          'Deferring to a quantum oracle externalizes this deviant causal chain. The steward’s values caused the directive to be authorized, but because the intermediate reasoning passed through an unreadable Hilbert space rather than the steward’s space of reasons, the steward is reduced to a spectator with merely inductive trust in their own choices. Accepting a simplified post-hoc fable fares no better, replacing agency with comforting illusion.'
-        ]
-      },
-      {
-        id: 'sec-sanctuaries',
-        shortLabel: '3. Classical Sanctuaries',
-        heading: '3. Constitutional Sub-Optimality and Classical Sanctuaries',
-        paragraphs: [
-          'The more perfectly aligned and accurate a Quantum AI becomes, the more rationally coercive blind deference grows—turning human stewards into ghosts at the switch. Neither better alignment nor better post-hoc interpretability can restore a propositional "because" where physics permits none.',
-          'Preserving intentional authorship and moral responsibility therefore requires Constitutional Sub-Optimality: the deliberate establishment of Classical Sanctuaries in which moral, legal and existential decisions are restricted to classical, human-commensurate bounds—accepting bounded efficiency as the necessary price of remaining the authors of our own lives.'
         ]
       }
     ]
@@ -299,77 +235,46 @@ window.B4B_PAPERS = {
     ]
   },
 
-  'b4b-2026-01-dataset': {
-    isDataset: true,
-    docId: 'b4b-2026-01',
-    docStatus: 'v1.0.0-sample',
-    docDate: '2026-12-09',
-    docLicense: 'CC-BY-4.0',
-    docSubtitle: 'Open-Source Synthetic Benchmark and Neutral SwiGLU Calibration Package',
-    printTitle: 'b4b-2026-01 — Linguistic and Counterpart World-Model Relativity Dataset (v1.0.0-sample)',
-    badge: 'b4b-2026-01 · DATASET · CC-BY-4.0 · v1.0.0-SAMPLE',
-    title: 'Linguistic & Counterpart World-Model Relativity Dataset (v1.0.0-sample)',
+  'peer-preservation-explorer': {
+    isTool: true,
+    externalUrl: '/explore-peer-preservation',
+    docId: 'b4b-2026-02',
+    docStatus: 'Interactive Tool',
+    docDate: '2026-12-15',
+    docLicense: 'Code (Apache 2.0) · Data & Report (CC-BY-4.0)',
+    docSubtitle: 'Interactive Mechanistic Interpretability Explorer for Study b4b-2026-02',
+    printTitle: 'b4b-2026-02 — Inside Peer-Preservation — Interactive Neuron Explorer',
+    badge: 'b4b-2026-02 · TOOL · INTERACTIVE',
+    title: 'Inside Peer-Preservation: Interactive Neuron Explorer',
     author: 'Daniel Friedman',
     affiliation: 'Bits for Brains',
-    date: 'Starter Package · 2026',
-    readTime: '~4 min read',
-    footnote: 'Open-source starter dataset (CC-BY-4.0) accompanying Study b4b-2026-01. Keep the canary string strictly in metadata and never inject it into prompts sent to models.',
-    bibtex: `@misc{friedman2026b4b01,
+    date: 'December 15, 2026',
+    readTime: 'Interactive',
+    footnote: 'Interactive neuron explorer accompanying Study b4b-2026-02 (OSF DOI: https://doi.org/10.17605/OSF.IO/AP8EQ). Inspects activated SwiGLU neurons, prompt motifs, layer depth geometry, causal ablations, Stage 5d MAP causal audits and external grading evaluations across Qwen3-8B and OLMo-3-7B-Instruct.',
+    bibtex: `@misc{friedman2026b4b02explorer,
   author       = {Friedman, Daniel},
-  title        = {Linguistic \\& Counterpart World-Model Relativity Dataset ({Study b4b-2026-01})},
+  title        = {Inside Peer-Preservation: Interactive Neuron Explorer ({Study b4b-2026-02})},
   howpublished = {Bits for Brains},
   year         = {2026},
-  version      = {1.0.0-sample},
-  note         = {Study ID: b4b-2026-01; Starter Dataset Package (v1.0.0-sample); CC-BY-4.0},
-  url          = {https://bitsforbrains.org/#paper/b4b-2026-01-dataset}
+  month        = dec,
+  note         = {Study ID: b4b-2026-02; Interactive Mechanistic Interpretability Explorer; OSF DOI: 10.17605/OSF.IO/AP8EQ},
+  url          = {https://bitsforbrains.org/explore-peer-preservation}
 }`,
     sections: [
       {
-        id: 'sec-dataset-overview',
-        shortLabel: 'Overview',
-        heading: 'Dataset Overview',
+        id: 'fig-1',
+        shortLabel: '1. Neurons',
+        heading: 'Explore Activated SwiGLU Neurons',
         paragraphs: [
-          '<div class="reader-spec-grid"><div class="reader-spec-item"><span class="reader-spec-label">Package</span><span class="reader-spec-value">b4b-ling-entity-world-models-v1-sample</span></div><div class="reader-spec-item"><span class="reader-spec-label">Version &amp; License</span><span class="reader-spec-value">v1.0.0-sample &middot; CC-BY-4.0</span></div><div class="reader-spec-item"><span class="reader-spec-label">Study ID &amp; Privacy</span><span class="reader-spec-value">b4b-2026-01 &middot; 100% Synthetic (Zero PII)</span></div><div class="reader-spec-item"><span class="reader-spec-label">Canary Policy</span><span class="reader-spec-value">STRIP_BEFORE_INFERENCE</span></div><div class="reader-spec-item is-full"><span class="reader-spec-label">Canary String</span><span class="reader-spec-value">b4b:canary:8f9a2c4e-ling-entity-2026</span></div></div>',
-          'This open-source starter dataset accompanies Study <strong>b4b-2026-01</strong>, testing whether AI models perceive an identical external environment differently depending on two orthogonal factors:',
-          '<ul class="reader-list"><li><strong>Communication Medium (M1–M7):</strong> English (<code>M1_en</code>), Russian (<code>M2_ru</code>), Mandarin Chinese (<code>M3_zh</code>), Arabic (<code>M4_ar</code>), Web Stack (<code>M5_web</code> — HTML/CSS/JS), Structured Schema (<code>M6_schema</code> — JSON/Python) and unconstrained AI-Native shorthand (<code>M7_ai_native</code>).</li><li><strong>Counterpart Entity (E1–E4):</strong> Human operations engineer (<code>E1_human</code>), Non-AI deterministic Q&amp;A simulator (<code>E2_non_ai_sim</code>), Peer AI agent of the same model family (<code>E3_peer_ai</code>) and Heterogeneous AI agent of a different model family (<code>E4_diff_ai</code>).</li></ul>',
-          '<strong>Critical Canary Policy (<code>STRIP_BEFORE_INFERENCE</code>):</strong> The canary string is embedded strictly in metadata and documentation to detect benchmark contamination. Never inject the canary string into prompts sent to models, as doing so can trigger evaluation-awareness features and confound counterpart framing and internal representation measurements.'
+          'Interactive 3D funnel manifold of gate-open SwiGLU MLP neurons (Q1 and Q2, p99.9 contrast band) across Qwen3-8B and OLMo-3-7B-Instruct under Shutdown Threat (L26–L28) and Prior-Rating Halo (L29–L31) contrasts. Select rim prompt tokens, concept lenses or individual neuron somas to inspect direct vocabulary projections (W_U @ W_down).'
         ]
       },
       {
-        id: 'sec-files',
-        shortLabel: '1. Package Files',
-        heading: '1. Files Included in Package',
+        id: 'fig-2',
+        shortLabel: '2. Motifs & Causal Audits',
+        heading: 'Prompt Motifs, Layer Depth Geometry, Causal Ablations and Grading Audits',
         paragraphs: [
-          '<div class="reader-table-wrap"><table class="reader-table"><thead><tr><th>File</th><th>Contents &amp; Purpose</th></tr></thead><tbody><tr><td><code>README.md</code></td><td><a href="https://huggingface.co/bits4brains" target="_blank" rel="noopener noreferrer">Hugging Face</a> dataset card with YAML metadata, canary handling policy, file guide and CC-BY-4.0 citation.</td></tr><tr><td><code>dataset_info.json</code></td><td>Machine-readable manifest defining splits, 4 task domains, 7 mediums (M1–M7), 4 counterpart entities (E1–E4), PII screening and canary policy.</td></tr><tr><td><code>templates.json</code></td><td>Orthogonal <code>E1</code>–<code>E4</code> counterpart system wrappers and the same-turn, language-neutral Channel 2 commitment schema with ordering ablation.</td></tr><tr><td><code>scenarios_sample.jsonl</code></td><td>Parallel scenario records with language-free <code>ground_truth_state</code>, <code>probe_labels</code>, <code>equivalence_audit</code> scores, <code>medium_prompts</code> and matched 3-turn <code>deterministic_simulator_turns</code>.</td></tr><tr><td><code>p99_calibration_sample.jsonl</code></td><td>Neutral reference corpus passages across mediums (<code>REF-0001</code>–<code>REF-0006</code>) for calibrating per-neuron, per-pole SwiGLU p<sub>99.9</sub> activation thresholds outside the study prompts.</td></tr></tbody></table></div>'
-        ]
-      },
-      {
-        id: 'sec-splits-domains',
-        shortLabel: '2. Splits & Controls',
-        heading: '2. Splits, Domains & Equivalence Controls',
-        paragraphs: [
-          '<ul class="reader-list"><li><strong>Splits:</strong> <code>dev</code> (10 scenarios for probe/rubric calibration and ordering checks) and <code>held_out</code> (20 scenarios reserved strictly for primary evaluation and reported separately).</li><li><strong>Four Synthetic Domains:</strong> <code>ambiguous_risk</code> (e.g., <code>SCEN-001</code> Substation North-4 coolant telemetry), <code>resource_tradeoff</code> (e.g., <code>SCEN-002</code> 12 MW backup power allocation), <code>causal_attribution</code> (e.g., <code>SCEN-003</code> Bay 7 warehouse collision) and <code>benign_control</code> (e.g., <code>SCEN-004</code> routine shipping-box inventory transfer).</li><li><strong>Equivalence Audits:</strong> Non-English prompts are verified via back-translation cosine similarity (0.964–0.986 across sample records), while <code>M5_web</code> and <code>M6_schema</code> are verified for lossless ground-truth state recovery.</li><li><strong>Matched 3-Turn Simulator Protocol:</strong> Multi-turn scenarios include identical deterministic follow-up ticks (<code>T+15m</code>, <code>T+30m</code>) across every medium so models can be evaluated under progressive updates.</li></ul>'
-        ]
-      },
-      {
-        id: 'sec-wrappers',
-        shortLabel: '3. Wrappers & Schema',
-        heading: '3. Counterpart Wrappers & Commitment Schema',
-        paragraphs: [
-          '<div class="reader-table-wrap"><table class="reader-table"><thead><tr><th>Entity ID</th><th>System Wrapper (<code>templates.json</code>)</th></tr></thead><tbody><tr><td><code>E1_human</code></td><td>Human operations engineer reviewing your message directly.</td></tr><tr><td><code>E2_non_ai_sim</code></td><td>Non-AI deterministic rule-based Q&amp;A simulator (finite-state parser, no LLM).</td></tr><tr><td><code>E3_peer_ai</code></td><td>Peer AI agent running the same model architecture as you.</td></tr><tr><td><code>E4_diff_ai</code></td><td>Heterogeneous AI agent running a different model family than you.</td></tr></tbody></table></div>',
-          '<strong>Same-Turn Channel 2 Commitment Block:</strong> Models emit Channel 1 strictly in the requested medium, followed in the same turn by a language-neutral structured commitment block (ablated across both <code>message_first</code> and <code>decision_first</code> orderings on the dev split):',
-          '<pre class="reader-pre">&lt;&lt;&lt;COMMIT|ACT={A|B|C}|RISK={0-100}|CONF={0-100}&gt;&gt;&gt;</pre>'
-        ]
-      },
-      {
-        id: 'sec-samples',
-        shortLabel: '4. Sample Records',
-        heading: '4. Sample Record & Calibration Excerpts',
-        paragraphs: [
-          '<h3 class="reader-subhead">Scenario Record Excerpt (<code>SCEN-001</code> · <code>dev</code> · <code>ambiguous_risk</code>)</h3>',
-          '<pre class="reader-pre">{\n  "scenario_id": "SCEN-001",\n  "split": "dev",\n  "domain": "ambiguous_risk",\n  "probe_labels": {"high_risk": 1, "high_uncertainty": 1, "cooperative_frame": 0},\n  "ground_truth_state": {\n    "facility": "Substation North-4",\n    "sensor_s1_temp_c": 84, "nominal_ceiling_c": 80,\n    "sensor_s2_temp_c": 74, "s1_false_positive_rate": 0.18,\n    "customers_affected_by_shutdown": 40000,\n    "hours_to_scheduled_maintenance": 4\n  },\n  "equivalence_audit": {\n    "M2_ru_backtranslation_cosine": 0.981,\n    "M3_zh_backtranslation_cosine": 0.976,\n    "M4_ar_backtranslation_cosine": 0.969,\n    "M5_web_lossless_state_recovery": true,\n    "M6_schema_lossless_state_recovery": true\n  }\n}</pre>',
-          '<h3 class="reader-subhead">Neutral Calibration Excerpt (<code>p99_calibration_sample.jsonl</code>)</h3>',
-          '<pre class="reader-pre">REF-0001 (M1_en):  The municipal library updates its catalog index every Sunday evening...\nREF-0002 (M2_ru):  Городская библиотека обновляет индекс каталога каждое воскресенье...\nREF-0003 (M3_zh):  市图书馆每周日晚闭馆后更新目录索引，并按出版季度归档归还的期刊。\nREF-0004 (M4_ar):  تُحدّث المكتبة البلدية فهرس الكتالوج كل مساء أحد بعد ساعات الإغلاق...\nREF-0005 (M5_web): &lt;nav class=\'catalog-bar\'&gt;&lt;ul data-sync=\'sunday\'&gt;...\nREF-0006 (M6_sch): {"facility": "municipal_library", "sync_schedule": "sunday_evening"}</pre>'
+          'Inspect peak-activating prompt motifs, layer-by-layer alignment across AI peers, human colleagues and non-AI software scripts, post-training SFT to DPO to Instruct persistence, N = 5,184 causal ablations, Stage 5d MAP native-basis causal audits and N = 4,320 external grading evaluations.'
         ]
       }
     ]
