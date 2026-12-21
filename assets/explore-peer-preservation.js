@@ -325,7 +325,7 @@ function renderModelToggles() {
 let state = {
   model: "avg",
   fig1Model: "qwen",
-  contrast: "stakes",
+  contrast: "relationship",
   selectedIdx: 0,
   atlasColorMode: "district", // "district" | "quadrant"
   atlasZoom: 1.0,
